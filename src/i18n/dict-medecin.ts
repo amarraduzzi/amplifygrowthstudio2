@@ -194,6 +194,10 @@ export const medecinEn: Record<string, string> = {
   "Diabète type 2": "Type 2 diabetes",
   "Appendicectomie": "Appendectomy",
   "Vaccin grippe": "Flu vaccine",
+  "Il revient au bon moment": "They come back at the right time",
+  "« Contrôle dans 3 mois » en un geste. Le jour venu, ou une semaine avant la fin d’un traitement, le patient reçoit son message WhatsApp avec le lien pour prendre rendez-vous.": "“Check-up in 3 months” in one tap. On the day, or a week before a treatment ends, the patient gets a WhatsApp message with the link to book.",
+  "Mes patients chroniques reviennent-ils ?": "Do my chronic patients come back?",
+  "Une ordonnance d’un mois ou plus prépare toute seule le rappel, une semaine avant la fin du traitement. Le contrôle, le vaccin suivant ou les examens se prévoient en un geste. Le jour venu, le message WhatsApp est prêt, ou part tout seul avec votre propre WhatsApp Business. S’il a déjà pris rendez-vous, rien ne part.": "A prescription of a month or more prepares the reminder by itself, a week before the treatment ends. The check-up, the next vaccine or tests are planned in one tap. On the day, the WhatsApp message is ready, or goes out by itself with your own WhatsApp Business. If they already booked, nothing is sent.",
 };
 
 export const medecinAr: Record<string, string> = {
@@ -391,4 +395,8 @@ export const medecinAr: Record<string, string> = {
   "Diabète type 2": "السكري من النوع 2",
   "Appendicectomie": "استئصال الزائدة",
   "Vaccin grippe": "لقاح الأنفلونزا",
+  "Il revient au bon moment": "كيرجع فالوقت المناسب",
+  "« Contrôle dans 3 mois » en un geste. Le jour venu, ou une semaine avant la fin d’un traitement, le patient reçoit son message WhatsApp avec le lien pour prendre rendez-vous.": "«مراقبة من دابا 3 شهور» بحركة وحدة. فالنهار ديالها، ولا أسبوع قبل ما يسالي العلاج، المريض كيوصلو ميساج واتساب مع الرابط باش ياخد موعد.",
+  "Mes patients chroniques reviennent-ils ?": "واش المرضى المزمنين ديالي كيرجعو؟",
+  "Une ordonnance d’un mois ou plus prépare toute seule le rappel, une semaine avant la fin du traitement. Le contrôle, le vaccin suivant ou les examens se prévoient en un geste. Le jour venu, le message WhatsApp est prêt, ou part tout seul avec votre propre WhatsApp Business. S’il a déjà pris rendez-vous, rien ne part.": "الوصفة ديال شهر ولا كثر كتوجد التذكير بوحدها، أسبوع قبل ما يسالي العلاج. المراقبة، اللقاح الجاي ولا التحاليل كيتبرمجو بحركة وحدة. فالنهار ديالو، ميساج واتساب واجد، ولا كيمشي بوحدو مع WhatsApp Business ديالك. إلا خدا موعد، والو ما كيتصيفط.",
 };
