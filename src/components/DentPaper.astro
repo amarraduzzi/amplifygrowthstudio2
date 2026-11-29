@@ -7,6 +7,7 @@
 // Tap a step to jump. Plays by itself once in view, stops when touched. Demo practice, invented names.
 import { tr, langOf } from '../i18n/t';
 const tt = tr(langOf(Astro.url));
+const { med = false } = Astro.props as { med?: boolean };
 const STEPS = [tt('Les dossiers de demain'), tt('Repris dans le dossier'), tt('Le cabinet avance')];
 const TOMORROW: [string, string, string][] = [
   ['09:00', 'Khadija Amrani', '0087'], ['09:30', 'Youssef Benali', '0142'], ['10:30', 'Salma Idrissi', '0311'],
@@ -16,9 +17,9 @@ const FIELDS: [string, string, string][] = [
   ['id', tt('Téléphone'), '06 61 00 00 42'],
   ['al', tt('Alerte médicale'), tt('Allergie pénicilline')],
   ['id', tt('Prise en charge'), 'CNOPS'],
-  ['th', tt('Dent 36'), tt('Couronne')],
-  ['hi', '12/03/2019', tt('Extraction 46')],
-  ['hi', '04/09/2021', tt('Détartrage')],
+  med ? ['th', tt('Antécédent'), tt('Diabète type 2')] : ['th', tt('Dent 36'), tt('Couronne')],
+  ['hi', '12/03/2019', med ? tt('Appendicectomie') : tt('Extraction 46')],
+  ['hi', '04/09/2021', med ? tt('Vaccin grippe') : tt('Détartrage')],
 ];
 ---
 <div class="dpp" data-dpp data-s="0">

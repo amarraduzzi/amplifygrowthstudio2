@@ -11,6 +11,7 @@ import DentQueue from '../DentQueue.astro';
 import DentCheckin from '../DentCheckin.astro';
 import DentClose from '../DentClose.astro';
 import DentWatch from '../DentWatch.astro';
+import DentPaper from '../DentPaper.astro';
 import MedConsult from '../MedConsult.astro';
 import MedOrdo from '../MedOrdo.astro';
 import MedChild from '../MedChild.astro';
@@ -60,6 +61,18 @@ const docs = [
   [tt('Lettre d’orientation'), tt('Au confrère, avec le motif, la clinique et le traitement en cours déjà repris du dossier.')],
   [tt('Demande d’examens'), tt('Bilan sanguin, imagerie et autres examens cochés dans une liste, à jeun ou non.')],
   [tt('Ordonnance'), tt('Sur votre en-tête, en A5, avec le cachet et la signature à la place prévue.')],
+  [tt('Feuille de soins'), tt('Le numéro d’immatriculation, votre INPE, les actes et les montants du jour, prêts à recopier. Et la note d’honoraires pour la mutuelle.')],
+];
+const paper = [
+  ['calendar', tt('Les dossiers de demain'), tt('Chaque soir, la liste des patients de demain. La secrétaire scanne leur dossier avec son téléphone, page par page, en un seul fichier.')],
+  ['check', tt('Repris en deux minutes'), tt('À côté du scan, elle note le téléphone, les allergies, les antécédents et les traitements en cours. Rien n’entre sans être coché.')],
+  ['book', tt('Votre liste importée'), tt('Depuis votre ancien logiciel ou un fichier Excel, avec les numéros de vos dossiers papier. Et un export complet quand vous voulez.')],
+  ['users', tt('Les doublons réunis'), tt('Le même patient saisi deux fois ? Un geste réunit les deux dossiers. Consultations, paiements et documents : rien ne se perd.')],
+];
+const offer = [
+  [tt('Démarrage accompagné'), tt('1 500 DH'), tt('une fois, offert avec l’engagement d’un an'), tt('Une journée au cabinet : nous importons votre liste, réglons vos actes et vos tarifs, ajoutons votre équipe et formons votre secrétaire.')],
+  [tt('Numérisation essentielle'), tt('4 DH'), tt('par dossier actif, à partir de 500'), tt('Nous scannons vos dossiers actifs et reprenons l’identité et les alertes médicales de chaque patient. L’historique reste lisible sur le scan.')],
+  [tt('Numérisation complète'), tt('9 DH'), tt('par dossier actif'), tt('En plus : les antécédents, les traitements en cours et les vaccins, avec leur date, dans le dossier du patient.')],
 ];
 const checkin = [
   ['users', tt('Il s’annonce seul'), tt('Le QR de l’accueil l’ajoute à la salle d’attente. Plus de file devant le comptoir.')],
@@ -93,6 +106,7 @@ const faq = [
   [tt('Je suis dentiste.'), tt('Amplify Dentaire a le schéma dentaire, les devis et les plans de traitement. C’est la même base, pensée pour votre métier.')],
   [tt('Plusieurs médecins et plusieurs salles ?'), tt('C’est la formule Centre médical : un agenda par salle et chacun son code. Avec un seul médecin, la formule Cabinet suffit.')],
   [tt('Chacun voit-il tout le dossier ?'), tt('Le médecin, la secrétaire et l’accueil entrent chacun avec leur code. Le gérant voit tout.')],
+  [tt('Et la feuille de soins de la CNSS ?'), tt('Amplify ne remplace pas le formulaire de l’organisme. Il prépare tout ce que vous y recopiez : l’immatriculation du patient, votre INPE, les actes du jour et les montants, chaque ligne copiable en un geste, pour le papier comme pour le portail de la CNSS.')],
   [tt('Il me faut quel matériel ?'), tt('Une tablette ou un ordinateur au cabinet, et le téléphone de l’équipe. Rien à installer pour vos patients.')],
   [tt('J’ai des milliers de dossiers papier. Par où commencer ?'), tt('Par demain. Chaque soir, la secrétaire scanne le dossier des patients du lendemain. En quelques semaines, vos patients actifs sont dans le système. Nous pouvons aussi le faire pour vous.')],
   [tt('Qui voit les dossiers de mes patients ?'), tt('Seule votre équipe, chacun avec son code. Chaque accès est noté dans le journal du cabinet et le propriétaire reçoit chaque lundi un résumé de sécurité.')],
@@ -106,6 +120,7 @@ const toc = [
   { id: 'ordonnance', label: tt('L’ordonnance') },
   { id: 'enfants', label: tt('Enfants et vaccins') },
   { id: 'papiers', label: tt('Certificats et lettres') },
+  { id: 'papier', label: tt('Passage au numérique') },
   { id: 'accueil', label: tt('Accueil et consentement') },
   { id: 'site', label: tt('Le site du cabinet') },
   { id: 'caisse', label: tt('Caisse et contrôle') },
@@ -266,8 +281,40 @@ const H2 = 'text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]';
     </div>
   </section>
 
+  <!-- from paper to the system: tomorrow's files every evening, or we do it -->
+  <section id="papier" class="scroll-mt-20 border-y border-line bg-paper px-4 py-14 sm:px-6 md:py-24" data-tf>
+    <div class="mx-auto max-w-6xl">
+      <div class="grid items-end gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+        <h2 class={`tf ${H2}`}><span class="block">{tt('Encore sur papier ?')}</span><span class="block text-green-deep">{tt('Vous commencez demain.')}</span></h2>
+        <p class="tf text-lg text-muted" style="--d:80ms">{tt('La plupart des cabinets médicaux au Maroc travaillent encore avec des fiches papier. Avec Amplify, vous ne scannez pas des milliers de dossiers d’un coup. Chaque soir, les dossiers de demain.')}</p>
+      </div>
+      <div class="tf relative isolate mt-10 overflow-hidden rounded-[2.5rem] bg-navy px-4 py-8 sm:px-8 md:px-12 md:py-12" style="--d:140ms">
+        <span class="sl-blob sl-blob-a" aria-hidden="true"></span>
+        <span class="sl-blob sl-blob-b" aria-hidden="true"></span>
+        <div class="mx-auto max-w-4xl"><DentPaper med /></div>
+      </div>
+      <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {paper.map(([ic, h, x], i) => (
+          <li class="tf" style={`--d:${i * 90 + 100}ms`}><span class="grid size-11 place-items-center rounded-2xl bg-navy text-green"><Icon name={ic as 'clock'} class="size-5" /></span><b class="mt-3 block text-lg">{h}</b><span class="text-muted">{x}</span></li>))}
+      </ul>
+      <div class="tf mt-16 md:mt-20" style="--d:120ms">
+        <p class="text-sm font-bold uppercase tracking-[0.18em] text-green-deep">{tt('Passage au numérique')}</p>
+        <h3 class="display mt-2 text-[2.2rem] leading-[0.95] sm:text-5xl">{tt('Ou nous le faisons pour vous.')}</h3>
+        <ol class="mt-8 grid border-t-2 border-navy md:grid-cols-3">
+          {offer.map(([h, price, unit, x], i) => (
+            <li class={`border-b border-line py-6 md:border-b-0 md:py-8 ${i > 0 ? 'md:border-s md:ps-8' : ''} ${i < 2 ? 'md:pe-8' : ''}`}>
+              <p class="flex items-baseline gap-3"><span class="display text-xl text-muted" dir="ltr">0{i + 1}</span><b class="text-xl">{h}</b></p>
+              <p class="mt-4 flex flex-wrap items-baseline gap-x-2"><span class="display text-6xl text-navy" dir="ltr">{price}</span><span class="text-muted">{unit}</span></p>
+              <p class="mt-3 text-muted">{x}</p>
+            </li>))}
+        </ol>
+        <p class="mt-5 max-w-3xl text-sm text-muted">{tt('Un dossier actif, c’est un patient vu ces deux dernières années ou attendu. Nos équipes signent un engagement de confidentialité. Prix HT.')}</p>
+      </div>
+    </div>
+  </section>
+
   <!-- reception and consent -->
-  <section id="accueil" class="scroll-mt-20 border-y border-line bg-paper px-4 py-14 sm:px-6 md:py-24" data-tf>
+  <section id="accueil" class="scroll-mt-20 px-4 py-14 sm:px-6 md:py-24" data-tf>
     <div class="mx-auto max-w-6xl">
       <div class="max-w-3xl">
         <h2 class={`tf ${H2}`}><span class="block">{tt('Le patient arrive.')}</span><span class="block text-green-deep">{tt('Tout est déjà rempli.')}</span></h2>
@@ -282,8 +329,8 @@ const H2 = 'text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]';
   </section>
 
   <!-- the practice's website -->
-  <section id="site" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 md:py-24" data-tf>
-    <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+  <section id="site" class="scroll-mt-20 border-y border-line bg-paper px-4 py-14 sm:px-6 md:py-24" data-tf>
+    <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
       <div>
         <h2 class={`tf ${H2}`}><span class="block">{tt('Le site du cabinet.')}</span><span class="block text-green-deep">{tt('Le rendez-vous sans appeler.')}</span></h2>
         <p class="tf mt-5 text-lg text-muted" style="--d:80ms">{tt('Le patient cherche un médecin sur Google et tombe sur votre site : vos horaires, vos actes, vos tarifs et un bouton pour prendre rendez-vous. La secrétaire décroche moins, l’agenda se remplit quand même.')}</p>
@@ -310,7 +357,7 @@ const H2 = 'text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]';
   </section>
 
   <!-- end of the day -->
-  <section id="caisse" class="scroll-mt-20 border-y border-line bg-paper px-4 py-14 sm:px-6 md:py-24" data-tf>
+  <section id="caisse" class="scroll-mt-20 px-4 py-14 sm:px-6 md:py-24" data-tf>
     <div class="mx-auto max-w-6xl">
       <div class="max-w-3xl">
         <h2 class={`tf ${H2}`}><span class="block">{tt('La caisse se ferme.')}</span><span class="block text-green-deep">{tt('Rien ne se perd.')}</span></h2>
