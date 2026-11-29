@@ -5,11 +5,13 @@
 import Device from './Device.astro';
 import { tr, langOf } from '../i18n/t';
 const tt = tr(langOf(Astro.url));
+const { med = false } = Astro.props as { med?: boolean };
+const DR = med ? 'Dr Benali' : 'Dr Alami';
 const LOG: [string, string, string, string, boolean][] = [
   ['08:52', 'Imane', tt('a ouvert'), 'Youssef Benali · n° 0142', false],
-  ['09:10', 'Dr Bennani', tt('a changé le schéma de'), 'Youssef Benali · n° 0142', false],
+  ['09:10', med ? 'Dr Benali' : 'Dr Bennani', med ? tt('a ajouté une consultation à') : tt('a changé le schéma de'), 'Youssef Benali · n° 0142', false],
   ['11:24', 'Imane', tt('a fait lire le dossier papier de'), 'Salma Idrissi · n° 0311', false],
-  ['13:05', 'Dr Alami', tt('a fusionné un dossier dans'), 'Omar Tazi · n° 0218', false],
+  ['13:05', DR, tt('a fusionné un dossier dans'), 'Omar Tazi · n° 0218', false],
   ['22:40', 'Karim', tt('a ouvert'), 'Nadia Chraibi · n° 0456', true],
 ];
 ---
@@ -29,13 +31,13 @@ const LOG: [string, string, string, string, boolean][] = [
         <p class="dw-time">08:00</p>
         <div class="dw-note" data-note>
           <p class="dw-app"><i></i>Amplify · {tt('maintenant')}</p>
-          <b>Cabinet Dr Alami · {tt('dossiers patients, semaine passée')}</b>
+          <b>Cabinet {DR} · {tt('dossiers patients, semaine passée')}</b>
           <span>{tt('1 hors horaires · 3 dossier(s) ouverts sans visite · 1 téléchargement(s) ou fusion(s)')}</span>
         </div>
         <div class="dw-note dw-note2" data-note2>
           <p class="dw-app"><i></i>Amplify · 07:41</p>
-          <b>{tt('Rendez-vous pris en ligne')} · Cabinet Dr Alami</b>
-          <span>Sara · 02/12 10:00 · {tt('Détartrage')}</span>
+          <b>{tt('Rendez-vous pris en ligne')} · Cabinet {DR}</b>
+          <span>Sara · 02/12 10:00 · {med ? tt('Consultation') : tt('Détartrage')}</span>
         </div>
       </div>
     </Device>

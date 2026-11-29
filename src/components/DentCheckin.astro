@@ -7,6 +7,8 @@
 import Device from './Device.astro';
 import { tr, langOf } from '../i18n/t';
 const tt = tr(langOf(Astro.url));
+const { med = false } = Astro.props as { med?: boolean };
+const DR = med ? 'Dr Benali' : 'Dr Alami';
 const STEPS = [tt('Le QR'), tt('Le questionnaire'), tt('La signature'), tt('Dans le dossier')];
 // a fixed 21 x 21 pattern that looks like a QR code (three finder squares plus a pseudo-random fill)
 const N = 21, cells: [number, number][] = [];
@@ -32,7 +34,7 @@ const SIGN = 'M6 62 C 16 18, 30 14, 34 46 S 48 74, 60 36 S 80 22, 86 50 C 92 70,
             <i class="dqk-beam"></i>
           </div>
           <div class="dqk-txt">
-            <p class="dqk-k">{tt('Accueil')} · Cabinet Dr Alami</p>
+            <p class="dqk-k">{tt('Accueil')} · Cabinet {DR}</p>
             <p class="dqk-h">{tt('Scannez pour vous annoncer')}</p>
             <p class="dqk-s">{tt('Sans application, sans file au comptoir.')}</p>
           </div>
@@ -50,7 +52,7 @@ const SIGN = 'M6 62 C 16 18, 30 14, 34 46 S 48 74, 60 36 S 80 22, 86 50 C 92 70,
         <section class="dqk-t dqk-doc" data-t="2">
           <p class="dqk-k">{tt('Consentement')} · Sara L.</p>
           <div class="dqk-paper">
-            <b>{tt('Extraction de la dent 47')}</b>
+            <b>{med ? tt('Infiltration du genou') : tt('Extraction de la dent 47')}</b>
             <i></i><i></i><i class="s"></i>
             <svg viewBox="0 0 160 80" aria-hidden="true"><path d={SIGN} pathLength="1" /></svg>
             <span class="dqk-signed">✓ {tt('Signé')}</span>
@@ -91,7 +93,7 @@ const SIGN = 'M6 62 C 16 18, 30 14, 34 46 S 48 74, 60 36 S 80 22, 86 50 C 92 70,
           <!-- 2: the signature -->
           <section class="dqk-v" data-v="2">
             <p class="dqk-k2">{tt('Consentement')}</p>
-            <p class="dqk-serif dqk-h2">{tt('Extraction de la dent 47')}</p>
+            <p class="dqk-serif dqk-h2">{med ? tt('Infiltration du genou') : tt('Extraction de la dent 47')}</p>
             <div class="dqk-sig"><span>{tt('Signez avec le doigt')}</span><svg viewBox="0 0 160 80" aria-hidden="true"><path d={SIGN} pathLength="1" /></svg></div>
             <span class="dqk-btn" data-sign>{tt('Signer')}</span>
           </section>

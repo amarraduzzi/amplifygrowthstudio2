@@ -6,6 +6,8 @@
 import Device from './Device.astro';
 import { tr, langOf } from '../i18n/t';
 const tt = tr(langOf(Astro.url));
+const { med = false } = Astro.props as { med?: boolean };
+const DR = med ? 'Dr Benali' : 'Dr Alami';
 const dh = (n: number) => `${n.toLocaleString('fr-FR').replace(/ | /g, ' ')} DH`;
 const STEPS = [tt('Les encaissements'), tt('La clôture'), tt('Contrôle et rapport'), tt('L’avis Google')];
 const PAY: [string, string, string, number][] = [
@@ -65,12 +67,12 @@ const DAYS: [string, string, number][] = [[tt('Lun'), '7', 0], [tt('Mar'), '8', 
           <!-- evening report -->
           <section class="dcl-v" data-v="2">
             <p class="dcl-k2">{tt('Rapport du soir')}</p>
-            <p class="dcl-serif dcl-h">Cabinet <em>Dr Alami</em></p>
+            <p class="dcl-serif dcl-h">Cabinet <em>{DR}</em></p>
             <ul class="dcl-rp">
               <li><span>{tt('Patients vus')}</span><b>11</b></li>
               <li><span>{tt('Encaissé')}</span><b>{dh(TOTAL)}</b></li>
               <li class="g"><span>{tt('Écart de caisse')}</span><b>− {dh(20)}</b></li>
-              <li><span>{tt('Devis acceptés')}</span><b>1</b></li>
+              {med ? <li><span>{tt('Ordonnances envoyées')}</span><b>7</b></li> : <li><span>{tt('Devis acceptés')}</span><b>1</b></li>}
             </ul>
           </section>
           <!-- patient review request -->

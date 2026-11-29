@@ -6,25 +6,27 @@
 import Device from './Device.astro';
 import { tr, langOf } from '../i18n/t';
 const tt = tr(langOf(Astro.url));
+const { med = false } = Astro.props as { med?: boolean };
+const DR = med ? 'Dr Benali' : 'Dr Alami';
 const STEPS = [tt('Avant de partir'), tt('En salle d’attente'), tt('C’est à lui'), tt('Après la visite')];
 ---
 <div class="dq" data-dq data-s="0">
   <div class="dq-phone mx-auto w-[min(100%,19rem)]">
     <Device kind="phone" w={390} h={820} screenBg="#f4eee5">
       <div slot="screen" class="dq-scr" dir="ltr">
-        <div class="dq-hero"><img src="/img/photos/dent-attente.webp" alt="" width="896" height="1200" loading="lazy" decoding="async" /><span></span><p>Cabinet Dr Alami</p></div>
+        <div class="dq-hero"><img src={med ? "/img/photos/med-cabinet.webp" : "/img/photos/dent-attente.webp"} alt="" width="896" height="1200" loading="lazy" decoding="async" /><span></span><p>Cabinet {DR}</p></div>
         <div class="dq-sheet">
           <!-- 0: before leaving home -->
           <section class="dq-v" data-v="0">
             <p class="dq-k">{tt('Votre rendez-vous')}</p>
             <p class="dq-serif dq-big">{tt('Aujourd’hui')} <em>10:00</em></p>
-            <p class="dq-mute">{tt('Consultation')} · Dr Bennani</p>
+            <p class="dq-mute">{tt('Consultation')} · {med ? DR : "Dr Bennani"}</p>
             <p class="dq-live"><i></i>{tt('Le cabinet a environ 15 min de retard. Vous pouvez venir un peu plus tard.')}</p>
             <span class="dq-btn">{tt('Itinéraire')}</span>
           </section>
           <!-- 1: in the waiting room, counting down -->
           <section class="dq-v" data-v="1">
-            <p class="dq-row"><span class="dq-livek"><i></i>{tt('En direct')}</span><span>{tt('Fauteuil')} 2</span></p>
+            <p class="dq-row"><span class="dq-livek"><i></i>{tt('En direct')}</span><span>{med ? tt('Salle') : tt('Fauteuil')} 2</span></p>
             <div class="dq-count">
               <p class="dq-serif dq-n" data-n>3</p>
               <p class="dq-serif dq-before" data-before>{tt('patients avant vous')}</p>
@@ -37,7 +39,7 @@ const STEPS = [tt('Avant de partir'), tt('En salle d’attente'), tt('C’est à
           <!-- 2: his turn -->
           <section class="dq-v dq-turn" data-v="2">
             <p class="dq-serif">{tt('C’est')} <em>{tt('à vous.')}</em></p>
-            <p class="dq-go">{tt('Rendez-vous au')} <b class="dq-serif">{tt('Fauteuil')} 2</b></p>
+            <p class="dq-go">{tt('Rendez-vous au')} <b class="dq-serif">{med ? tt('Salle') : tt('Fauteuil')} 2</b></p>
           </section>
           <!-- 3: after the visit -->
           <section class="dq-v" data-v="3">

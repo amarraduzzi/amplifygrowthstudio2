@@ -2,7 +2,7 @@
 import { SITE } from '../config';
 
 export type Lang = 'fr' | 'ar' | 'en';
-export type PageKey = 'home' | 'pricing' | 'systems' | 'pos' | 'profit' | 'site' | 'features' | 'marketing' | 'restaurants' | 'salons' | 'spas' | 'pressing' | 'garage' | 'hanout' | 'immobilier' | 'immoAgent' | 'immoStay' | 'maitre' | 'bakery' | 'contact' | 'blogChiffres' | 'blogPointMort' | 'blogValeur' | 'blogVues' | 'blogCout' | 'blogPlateforme' | 'blogCouts' | 'blog' | 'bssaha' | 'livraison' | 'hotel' | 'dentaire';
+export type PageKey = 'home' | 'pricing' | 'systems' | 'pos' | 'profit' | 'site' | 'features' | 'marketing' | 'restaurants' | 'salons' | 'spas' | 'pressing' | 'garage' | 'hanout' | 'immobilier' | 'immoAgent' | 'immoStay' | 'maitre' | 'bakery' | 'contact' | 'blogChiffres' | 'blogPointMort' | 'blogValeur' | 'blogVues' | 'blogCout' | 'blogPlateforme' | 'blogCouts' | 'blog' | 'bssaha' | 'livraison' | 'hotel' | 'dentaire' | 'medecin';
 
 export const ROUTES: Record<PageKey, Record<Lang, string>> = {
   home: { fr: '/', ar: '/ar/', en: '/en/' },
@@ -24,6 +24,7 @@ export const ROUTES: Record<PageKey, Record<Lang, string>> = {
   hotel: { fr: '/hotels/', ar: '/ar/hotels/', en: '/en/hotels/' },
   // dental practices and dental centres (Amplify Dentaire)
   dentaire: { fr: '/dentistes/', ar: '/ar/dentistes/', en: '/en/dentists/' },
+  medecin: { fr: '/medecins/', ar: '/ar/medecins/', en: '/en/doctors/' },
   // garages and workshops (Amplify Garage)
   garage: { fr: '/garages/', ar: '/ar/garages/', en: '/en/garages/' },
   // corner shops and épiceries (Amplify Hanout)

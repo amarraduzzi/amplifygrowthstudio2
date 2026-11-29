@@ -17,6 +17,7 @@ import { garageEn, garageAr } from './dict-garage';
 import { hotelEn, hotelAr } from './dict-hotel';
 import { hotelPlusEn, hotelPlusAr } from './dict-hotel-plus';
 import { dentaireEn, dentaireAr } from './dict-dentaire';
+import { medecinEn, medecinAr } from './dict-medecin';
 import { hanoutEn, hanoutAr } from './dict-hanout';
 import { homeEn, homeAr } from './dict-home';
 import { metiersEn, metiersAr } from './dict-metiers';
@@ -29,7 +30,7 @@ import { livraison5En, livraison5Ar } from './dict-livraison-5';
 import { livraison6En, livraison6Ar } from './dict-livraison-6';
 import { livraison7En, livraison7Ar } from './dict-livraison-7';
 import { navEn, navAr } from './dict-nav';
-const D: Record<Lang, Record<string, string>> = { fr: {}, en: { ...navEn, ...hotelPlusEn, ...dentaireEn, ...hotelEn, ...heroStageEn, ...bakeryCateringEn, ...bakeryPlanEn, ...bakeryProduceEn, ...bakeryScaleEn, ...bakeryCakesEn, ...pressing2En, ...seoEn, ...garageEn, ...dictEn, ...venuesEn, ...immoEn, ...pressingEn, ...hanoutEn, ...homeEn, ...metiersEn, ...livraisonEn, ...livraison2En, ...livraison3En, ...livraison4En, ...livraison5En, ...livraison6En, ...livraison7En }, ar: { ...navAr, ...hotelPlusAr, ...dentaireAr, ...hotelAr, ...heroStageAr, ...bakeryCateringAr, ...bakeryPlanAr, ...bakeryProduceAr, ...bakeryScaleAr, ...bakeryCakesAr, ...pressing2Ar, ...seoAr, ...garageAr, ...dictAr, ...venuesAr, ...immoAr, ...pressingAr, ...hanoutAr, ...homeAr, ...metiersAr, ...livraisonAr, ...livraison2Ar, ...livraison3Ar, ...livraison4Ar, ...livraison5Ar, ...livraison6Ar, ...livraison7Ar } };
+const D: Record<Lang, Record<string, string>> = { fr: {}, en: { ...navEn, ...hotelPlusEn, ...medecinEn, ...dentaireEn, ...hotelEn, ...heroStageEn, ...bakeryCateringEn, ...bakeryPlanEn, ...bakeryProduceEn, ...bakeryScaleEn, ...bakeryCakesEn, ...pressing2En, ...seoEn, ...garageEn, ...dictEn, ...venuesEn, ...immoEn, ...pressingEn, ...hanoutEn, ...homeEn, ...metiersEn, ...livraisonEn, ...livraison2En, ...livraison3En, ...livraison4En, ...livraison5En, ...livraison6En, ...livraison7En }, ar: { ...navAr, ...hotelPlusAr, ...medecinAr, ...dentaireAr, ...hotelAr, ...heroStageAr, ...bakeryCateringAr, ...bakeryPlanAr, ...bakeryProduceAr, ...bakeryScaleAr, ...bakeryCakesAr, ...pressing2Ar, ...seoAr, ...garageAr, ...dictAr, ...venuesAr, ...immoAr, ...pressingAr, ...hanoutAr, ...homeAr, ...metiersAr, ...livraisonAr, ...livraison2Ar, ...livraison3Ar, ...livraison4Ar, ...livraison5Ar, ...livraison6Ar, ...livraison7Ar } };
 export const tr = (lang: Lang) => (fr: string): string => D[lang][fr] ?? fr;
 /** The language of the page being rendered, from its URL. */
 export const langOf = (url: URL): Lang => (url.pathname.startsWith('/ar/') || url.pathname === '/ar' ? 'ar' : url.pathname.startsWith('/en/') || url.pathname === '/en' ? 'en' : 'fr');

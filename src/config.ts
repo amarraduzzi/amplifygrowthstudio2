@@ -110,6 +110,8 @@ export const SECTOR = {
   hotel: { riad: 299, hotel: 499, grand: 799, riadRooms: 10, hotelRooms: 30 },
   /** Amplify Dentaire: Cabinet (one dentist) and Clinique (several dentists and chairs). Everything included in each. Sold with a demo, no free trial. */
   dentaire: { cabinet: 399, clinique: 599 },
+  /** Amplify Médecins (Dentaire in doctor mode): Cabinet (one doctor) and Centre médical (several doctors and rooms). Sold with a demo, no free trial. */
+  medecin: { cabinet: 399, centre: 599 },
   /** One-off setup for Pressing, Garage and Hanout (moving the client list and history) */
   setup: 490,
 };

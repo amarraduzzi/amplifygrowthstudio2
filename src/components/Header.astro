@@ -35,9 +35,10 @@ const SECTORS: Sector[] = [
       { k: 'salons', label: 'Salons de coiffure', short: 'Agenda et attente', icon: 'scissors', img: '/img/nav-salon.webp', text: 'L’attente en direct, l’agenda et les rappels WhatsApp.' },
       { k: 'spas', label: 'Spas et hammams', short: 'Cabines et acomptes', icon: 'leaf', img: '/img/nav-spa.webp', pos: '55% 30%', text: 'L’agenda des cabines, les acomptes et les cartes cadeaux.' },
     ], links: [], more: { k: 'pricing', label: 'Voir les tarifs' } },
-  { k: 'health', label: 'Santé', line: 'Le cabinet sans papier, du rendez-vous au paiement.', pages: ['dentaire'],
+  { k: 'health', label: 'Santé', line: 'Le cabinet sans papier, du rendez-vous au paiement.', pages: ['dentaire', 'medecin'],
     cards: [
       { k: 'dentaire', label: 'Cabinets dentaires', short: 'Devis, agenda, dossiers', icon: 'calendar', img: '/img/nav-dentaire.webp', pos: '50% 40%', text: 'Le devis part sur WhatsApp et revient accepté et payé.' },
+      { k: 'medecin', label: 'Cabinets médicaux', short: 'Consultation, ordonnance', icon: 'heart', img: '/img/nav-medecin.webp', pos: '50% 35%', text: 'L’ordonnance part sur WhatsApp, lisible et sans erreur.' },
     ], links: [], more: { k: 'pricing', label: 'Voir les tarifs' } },
   { k: 'shops', label: 'Commerce et services', line: 'Le comptoir en ordre, le client prévenu sur WhatsApp.', pages: ['pressing', 'garage', 'hanout'],
     cards: [
@@ -74,7 +75,7 @@ const LABEL: Record<Lang, string> = { fr: 'FR', ar: 'عربي', en: 'EN' };
 const SHORT: Record<Lang, string> = { fr: 'FR', ar: 'ع', en: 'EN' };
 const NAME: Record<Lang, string> = { fr: 'Français', ar: 'العربية', en: 'English' };
 // hotels and dental practices are sold with a demo and set up by us: no free trial there, the button goes to the demo block
-const demoOnly = page === 'hotel' || page === 'dentaire';
+const demoOnly = page === 'hotel' || page === 'dentaire' || page === 'medecin';
 const trial = demoOnly ? '#demo' : signupUrl(lang, page === 'profit' ? 'profit' : page === 'site' ? 'site' : page === 'pos' ? 'pos' : undefined);
 const trialLabel = demoOnly ? tt('Demander une démo') : t.nav.trial;
 ---

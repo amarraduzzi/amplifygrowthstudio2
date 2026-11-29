@@ -1,0 +1,378 @@
+---
+// Doctors page (Amplify Médecins = Amplify Dentaire in doctor mode): general practitioners, specialists and medical centres.
+// Same look as the Dentists page: a live hero, then one live demo per part of the practice's day, the prices, the FAQ.
+// Every demo copies the real screens of the app. Demo practice "Cabinet Dr Benali", invented names. No clients, reviews or results are claimed.
+import Base from '../../layouts/Base.astro';
+import WaButton from '../WaButton.astro';
+import Icon from '../Icon.astro';
+import Device from '../Device.astro';
+import CountUp from '../CountUp.astro';
+import DentQueue from '../DentQueue.astro';
+import DentCheckin from '../DentCheckin.astro';
+import DentClose from '../DentClose.astro';
+import DentWatch from '../DentWatch.astro';
+import MedConsult from '../MedConsult.astro';
+import MedOrdo from '../MedOrdo.astro';
+import MedChild from '../MedChild.astro';
+import SectorPrices from '../SectorPrices.astro';
+import Faq from '../Faq.astro';
+import Related from '../Related.astro';
+import { tr } from '../../i18n/t';
+import { ROUTES, abs, type Lang } from '../../i18n/routes';
+import { faqSchema, serviceSchema } from '../../lib/schema';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tt = tr(lang);
+const title = tt('Logiciel pour médecins au Maroc : consultation, ordonnance et site | Amplify');
+const description = tt('Amplify Médecins : l’agenda et la salle d’attente, la consultation avec les constantes, l’ordonnance envoyée sur WhatsApp, les certificats, les vaccins et le site du cabinet.');
+const wa = tt('Bonjour, je voudrais voir Amplify Médecins pour mon cabinet.');
+const specialties = [tt('Médecine générale'), tt('Pédiatrie'), tt('Gynécologie'), tt('Dermatologie'), tt('Cardiologie'), tt('ORL'), tt('Ophtalmologie'), tt('Endocrinologie'), tt('Gastro-entérologie'), tt('Pneumologie'), tt('Rhumatologie'), tt('Neurologie'), tt('Psychiatrie'), tt('Urologie'), tt('Nutrition'), tt('Médecine esthétique')];
+const kinds = [
+  ['users', tt('Cabinet'), tt('un médecin et sa secrétaire'), tt('Le médecin consulte, la secrétaire fait le reste : l’agenda, les appels, la caisse et les papiers.')],
+  ['heart', tt('Spécialiste'), tt('vos actes, vos mesures'), tt('Vos actes et vos tarifs sont posés selon votre spécialité. Le pédiatre a la courbe de croissance et le carnet de vaccins.')],
+  ['door', tt('Centre médical'), tt('plusieurs médecins et salles'), tt('Un agenda par salle, une salle d’attente partagée, chacun son code et une caisse commune.')],
+];
+const day = [
+  ['calendar', tt('Un agenda par salle'), tt('Chaque salle a sa colonne. Un rendez-vous se pose en touchant l’heure, avec l’acte et sa durée.')],
+  ['message', tt('Le rappel WhatsApp la veille'), tt('Le message est déjà écrit : la secrétaire l’envoie d’un geste, et le rendez-vous passe en Confirmé.')],
+  ['clock', tt('Le retard avant de partir'), tt('Le cabinet a 15 minutes de retard ? Le patient le voit sur son téléphone et part un peu plus tard.')],
+  ['bell', tt('Son téléphone vibre'), tt('Quand la secrétaire le fait entrer, la page lui dit à quelle salle aller.')],
+];
+const consult = [
+  ['heart', tt('Les constantes d’abord'), tt('La secrétaire ou l’infirmière note la tension, le poids et la glycémie. Le médecin les trouve en ouvrant la fiche.')],
+  ['chart', tt('L’évolution d’un regard'), tt('Chaque mesure trace sa courbe, visite après visite. Une valeur hors norme sort en couleur.')],
+  ['book', tt('Motif, examen, conduite'), tt('Le médecin écrit l’essentiel en quelques lignes. La consultation se corrige pendant 24 heures, puis elle est verrouillée.')],
+  ['shield', tt('Les antécédents sur le côté'), tt('Médicaux, chirurgicaux, familiaux, allergies et traitements en cours : toujours visibles pendant la consultation.')],
+];
+const ordo = [
+  ['search', tt('Vos médicaments en trois lettres'), tt('Vos prescriptions fréquentes reviennent en premier, avec la posologie et la durée que vous utilisez.')],
+  ['shield', tt('L’alerte avant l’erreur'), tt('Un médicament qui croise une allergie ou un traitement du dossier s’affiche en rouge avant d’être imprimé.')],
+  ['check', tt('Non substituable, à renouveler'), tt('Une touche par ligne pour le NS, et le nombre de renouvellements imprimé sur l’ordonnance.')],
+  ['message', tt('Sur le téléphone du patient'), tt('L’ordonnance part sur WhatsApp. Le patient la montre à la pharmacie, lisible, sans écriture à déchiffrer.')],
+];
+const child = [
+  ['chart', tt('La croissance mesurée'), tt('Le poids, la taille et le périmètre crânien de chaque visite, tracés en courbe par âge.')],
+  ['shield', tt('Le carnet de vaccins'), tt('Chaque vaccin avec sa dose, sa date et son lot. Ceux du carnet de santé se notent en une fois.')],
+  ['users', tt('Les parents au téléphone'), tt('Le rappel du rendez-vous et l’ordonnance arrivent sur le WhatsApp des parents.')],
+];
+const docs = [
+  [tt('Certificat médical'), tt('De bonne santé, d’aptitude au sport, de repos ou d’arrêt de travail, avec les dates.')],
+  [tt('Lettre d’orientation'), tt('Au confrère, avec le motif, la clinique et le traitement en cours déjà repris du dossier.')],
+  [tt('Demande d’examens'), tt('Bilan sanguin, imagerie et autres examens cochés dans une liste, à jeun ou non.')],
+  [tt('Ordonnance'), tt('Sur votre en-tête, en A5, avec le cachet et la signature à la place prévue.')],
+];
+const checkin = [
+  ['users', tt('Il s’annonce seul'), tt('Le QR de l’accueil l’ajoute à la salle d’attente. Plus de file devant le comptoir.')],
+  ['shield', tt('Le questionnaire avant la consultation'), tt('Allergies, médicaments, maladies : il répond tranquillement sur son téléphone.')],
+  ['check', tt('Le consentement signé'), tt('Pour un geste ou pour ses données : lu et signé avec le doigt, daté et rangé dans le dossier.')],
+  ['bell', tt('Les alertes dès son arrivée'), tt('Une allergie ou un anticoagulant apparaît en rouge sur son nom avant qu’il entre.')],
+];
+const site = [
+  ['tv', tt('Votre site à votre nom'), tt('Vos horaires, vos actes et vos tarifs, l’adresse et la photo du cabinet. Vous le modifiez dans l’app.')],
+  ['calendar', tt('Le rendez-vous en ligne'), tt('Le patient choisit un créneau libre. La demande arrive dans votre agenda et vous la confirmez.')],
+  ['users', tt('Les photos de l’équipe'), tt('Une photo par médecin, envoyée depuis l’app et recadrée toute seule. Sans photo, les initiales.')],
+  ['star', tt('L’avis Google après la visite'), tt('Le même bouton pour tout le monde, et un mot privé pour le cabinet.')],
+];
+const close = [
+  ['wallet', tt('Chaque paiement au bon endroit'), tt('Espèces, carte, chèque : chaque encaissement est noté sur le patient et sur la journée.')],
+  ['check', tt('La clôture sans calcul'), tt('La secrétaire compte les espèces. L’écart éventuel se calcule tout seul.')],
+  ['shield', tt('Rien ne se perd'), tt('Un écart reste visible dans Contrôle, avec son jour.')],
+  ['phone', tt('Le rapport du soir'), tt('Patients vus, encaissé, écart : le médecin le reçoit sur son téléphone.')],
+];
+const watch = [
+  ['search', tt('Qui a ouvert quel dossier'), tt('Chaque ouverture, chaque modification et chaque téléchargement est noté, avec la personne, l’heure et le patient.')],
+  ['bell', tt('Ce qui sort de l’ordinaire'), tt('Un dossier ouvert la nuit, trente dossiers en une journée, un dossier ouvert sans visite : Contrôle vous le montre.')],
+  ['phone', tt('Le résumé du lundi'), tt('Chaque lundi matin, le propriétaire reçoit sur son téléphone le résumé de la semaine. Même quand il n’y a rien.')],
+  ['shield', tt('Le journal pour un contrôle'), tt('Le journal d’une période se télécharge en un clic, et ce téléchargement est lui aussi noté.')],
+];
+const faq = [
+  [tt('Mes patients doivent-ils installer une application ?'), tt('Non. Ils reçoivent un lien sur WhatsApp ou scannent le QR de l’accueil : rendez-vous, salle d’attente, questionnaire, signature et ordonnance s’ouvrent dans le navigateur de leur téléphone.')],
+  [tt('La pharmacie accepte-t-elle l’ordonnance sur le téléphone ?'), tt('Le patient montre la page ou l’imprime. Vous imprimez aussi l’ordonnance au cabinet, sur votre en-tête, pour la signer et la tamponner comme d’habitude.')],
+  [tt('Le système choisit-il les médicaments à ma place ?'), tt('Non. Vous écrivez votre ordonnance. Amplify vous propose vos prescriptions habituelles et vous signale un médicament qui croise une allergie ou un traitement noté dans le dossier.')],
+  [tt('Est-ce adapté à ma spécialité ?'), tt('Vous choisissez votre spécialité au démarrage : vos actes et vos tarifs de départ suivent. Le pédiatre a la croissance et les vaccins, chacun a ses certificats, lettres et demandes d’examens.')],
+  [tt('Je suis dentiste.'), tt('Amplify Dentaire a le schéma dentaire, les devis et les plans de traitement. C’est la même base, pensée pour votre métier.')],
+  [tt('Plusieurs médecins et plusieurs salles ?'), tt('C’est la formule Centre médical : un agenda par salle et chacun son code. Avec un seul médecin, la formule Cabinet suffit.')],
+  [tt('Chacun voit-il tout le dossier ?'), tt('Le médecin, la secrétaire et l’accueil entrent chacun avec leur code. Le gérant voit tout.')],
+  [tt('Il me faut quel matériel ?'), tt('Une tablette ou un ordinateur au cabinet, et le téléphone de l’équipe. Rien à installer pour vos patients.')],
+  [tt('J’ai des milliers de dossiers papier. Par où commencer ?'), tt('Par demain. Chaque soir, la secrétaire scanne le dossier des patients du lendemain. En quelques semaines, vos patients actifs sont dans le système. Nous pouvons aussi le faire pour vous.')],
+  [tt('Qui voit les dossiers de mes patients ?'), tt('Seule votre équipe, chacun avec son code. Chaque accès est noté dans le journal du cabinet et le propriétaire reçoit chaque lundi un résumé de sécurité.')],
+  [tt('Puis-je récupérer mes données ?'), tt('Oui, à tout moment : le registre complet de vos patients se télécharge depuis le back-office, dans un fichier que vous pouvez réimporter ailleurs.')],
+  [tt('En quelles langues ?'), tt('Le cabinet et les pages du patient sont en français, en arabe et en anglais.')],
+];
+const toc = [
+  { id: 'pour-qui', label: tt('Pour qui') },
+  { id: 'file', label: tt('La salle d’attente') },
+  { id: 'consultation', label: tt('La consultation') },
+  { id: 'ordonnance', label: tt('L’ordonnance') },
+  { id: 'enfants', label: tt('Enfants et vaccins') },
+  { id: 'papiers', label: tt('Certificats et lettres') },
+  { id: 'accueil', label: tt('Accueil et consentement') },
+  { id: 'site', label: tt('Le site du cabinet') },
+  { id: 'caisse', label: tt('Caisse et contrôle') },
+  { id: 'securite', label: tt('Sécurité des dossiers') },
+  { id: 'tarifs', label: tt('Tarifs') },
+  { id: 'faq', label: 'FAQ' },
+  { id: 'demo', label: tt('Démo') },
+];
+const schema = [serviceSchema('Amplify Médecins', description, abs(ROUTES.medecin[lang])), faqSchema(faq)].filter(Boolean) as Record<string, unknown>[];
+const H2 = 'text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]';
+---
+<Base lang={lang} page="medecin" title={title} description={description} wa={wa} schema={schema} toc={toc} image="/img/photos/med-cabinet.webp">
+  <!-- hero: the practice photo, the morning's patients and what happened while the doctor consulted -->
+  <section class="relative">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-10 pt-8 sm:px-6 md:pt-14 lg:grid-cols-[1fr_1.15fr] lg:gap-12 lg:pb-14">
+      <div>
+        <p class="fade-up inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-sm font-semibold ring-1 ring-line"><span class="sl-live size-2 rounded-full bg-green"></span>{tt('Cabinets médicaux et spécialistes')}</p>
+        <h1 class="mt-5 text-[clamp(2.8rem,5.8vw,5rem)]">
+          <span class="block overflow-hidden pb-[0.04em]"><span class="rise inline-block" style="--d:80ms">{tt('Moins de papier.')}</span></span>
+          <span class="block overflow-hidden pb-[0.04em]"><span class="rise relative inline-block text-green-deep" style="--d:200ms">{tt('Plus de patients.')}<span class="draw absolute inset-x-0 -bottom-[0.01em] h-[0.06em] origin-left rounded-full bg-green rtl:origin-right" style="--d:700ms" aria-hidden="true"></span></span></span>
+        </h1>
+        <p class="fade-up mt-5 max-w-xl text-lg text-muted md:text-xl" style="--d:300ms">{tt('L’agenda et le rappel WhatsApp la veille, la consultation avec les constantes et leur courbe, l’ordonnance envoyée sur le téléphone du patient, les certificats en un geste et votre site. Le patient arrive avec son questionnaire rempli.')}</p>
+        <div class="fade-up mt-7 flex flex-wrap items-center gap-3" style="--d:400ms">
+          <WaButton text={wa} label={tt('Demander une démo')} where="medecin-hero" class="px-7 text-lg" />
+          <a href="#pour-qui" class="inline-flex min-h-12 items-center rounded-full px-5 text-lg font-semibold ring-1 ring-line hover:bg-paper">{tt('Voir comment ça marche')}</a>
+        </div>
+      </div>
+
+      <div class="relative isolate aspect-[4/3.7] overflow-hidden rounded-[1.75rem] bg-navy lg:aspect-[5/4.7] lg:rounded-[2.25rem]">
+        <img src="/img/photos/med-cabinet.webp" alt={tt('Cabinet médical lumineux avec bureau et table d’examen')} width="1376" height="768" fetchpriority="high" decoding="async" class="absolute inset-0 -z-20 h-full w-full object-cover" style="object-position:45% 50%" />
+        <span class="absolute inset-0 -z-10 bg-linear-to-t from-navy/70 via-navy/10 to-transparent" aria-hidden="true"></span>
+        <!-- the morning, as on the tablet -->
+        <div class="land absolute bottom-[5%] start-[4%] w-[min(78%,22rem)] rounded-2xl bg-[#FAF8F3] p-3 text-navy shadow-2xl sm:p-4" style="--d:400ms" dir="ltr">
+          <p class="flex items-center justify-between text-[0.65rem] font-extrabold uppercase tracking-wider text-muted"><span>{tt('Aujourd’hui')} · Dr Benali</span><span class="flex items-center gap-1.5"><i class="sl-live size-1.5 rounded-full bg-green"></i>{tt('En direct')}</span></p>
+          <ul class="mt-2 space-y-1.5 text-[0.78rem] sm:text-sm">
+            {[['09:00', 'Karim Tazi', tt('Contrôle tension'), tt('Vu')], ['09:30', 'Adam Benjelloun', tt('Vaccin 13 mois'), tt('Vu')], ['10:00', 'Fatima Zahra El Idrissi', tt('Suivi diabète'), tt('En consultation')], ['10:30', 'Youssef Amrani', tt('Certificat sport'), tt('En salle d’attente')]].map(([h, n, m, s], i) => (
+              <li class="tf flex items-center gap-2.5 rounded-lg bg-white px-2.5 py-1.5 ring-1 ring-line" style={`--d:${700 + i * 220}ms`}>
+                <b class="tabular-nums text-muted">{h}</b><span class="min-w-0 flex-1"><b class="block truncate">{n}</b><span class="block truncate text-[0.7rem] text-muted">{m}</span></span>
+                <span class={`shrink-0 rounded-md px-1.5 py-0.5 text-[0.6rem] font-extrabold ${i === 2 ? 'bg-green text-navy' : i === 3 ? 'bg-amber-100 text-amber-800' : 'bg-chalk text-muted'}`}>{s}</span></li>))}
+          </ul>
+        </div>
+        <div class="absolute start-[4%] top-[4%] z-10"><div class="tf-float"><p class="chat-in flex items-center gap-2 rounded-full bg-paper py-1.5 pe-3.5 ps-1.5 text-[0.7rem] font-semibold text-navy shadow-lg sm:text-sm" style="--d:2400ms" aria-hidden="true"><span class="grid size-6 place-items-center rounded-full bg-[#25D366] text-white sm:size-7"><Icon name="message" class="size-3.5 sm:size-4" /></span>{tt('Ordonnance envoyée à Karim')}</p></div></div>
+        <div class="absolute end-[4%] top-[16%] z-10 hidden sm:block"><div class="tf-float" style="--d:1200ms"><p class="chat-in flex items-center gap-2 rounded-full bg-green py-1.5 pe-3.5 ps-3 text-[0.7rem] font-semibold text-navy shadow-lg sm:text-sm" style="--d:4200ms" aria-hidden="true"><span class="sl-live size-2 rounded-full bg-navy"></span>{tt('Youssef est arrivé avec le QR')}</p></div></div>
+      </div>
+    </div>
+
+    <div class="border-y border-line bg-paper">
+      <ul class="mx-auto grid max-w-6xl grid-cols-3 gap-3 px-4 py-5 sm:px-6 md:py-6">
+        {[['1', tt('dossier par patient : consultations, constantes, ordonnances et paiements')], ['16', tt('spécialités, avec leurs actes de départ')], ['3', tt('langues : français, arabe et anglais')]].map(([n, l]) => (
+          <li class="flex flex-col gap-1 md:flex-row md:items-center md:gap-4"><span class="display text-5xl text-navy md:text-6xl" data-count={n} dir="ltr">{n}</span><span class="text-[0.78rem] leading-snug text-muted md:max-w-[13rem] md:text-[0.95rem]">{l}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- for whom: three sizes, and the specialties as a running list -->
+  <section id="pour-qui" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 md:py-24" data-tf>
+    <div class="grid items-end gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+      <h2 class={`tf ${H2}`}><span class="block">{tt('Généraliste ou spécialiste.')}</span><span class="block text-green-deep">{tt('Votre métier, vos papiers.')}</span></h2>
+      <p class="tf text-lg text-muted" style="--d:80ms">{tt('Au démarrage, vous choisissez votre spécialité. Vos actes, vos tarifs de départ, vos certificats et vos mesures suivent. Tout se règle ensuite dans l’app.')}</p>
+    </div>
+    <ol class="mt-10 grid border-t-2 border-navy md:grid-cols-3">
+      {kinds.map(([ic, h, who, x], i) => (
+        <li class={`tf border-b border-line py-6 md:border-b-0 md:py-8 ${i > 0 ? 'md:border-s md:ps-8' : ''} ${i < 2 ? 'md:pe-8' : ''}`} style={`--d:${i * 100 + 120}ms`}>
+          <p class="flex items-center gap-3"><span class="grid size-11 place-items-center rounded-2xl bg-navy text-green"><Icon name={ic as 'users'} class="size-5" /></span><span><b class="block text-xl">{h}</b><span class="text-sm text-muted">{who}</span></span></p>
+          <p class="mt-4 text-muted">{x}</p>
+        </li>))}
+    </ol>
+    <div class="tf mt-10 overflow-hidden" style="--d:300ms" aria-label={tt('Spécialités')}>
+      <div class="med-run flex w-max gap-x-8 text-2xl font-bold text-navy/80 md:text-3xl">
+        {[...specialties, ...specialties].map((s, i) => <span class="flex items-center gap-8 whitespace-nowrap" aria-hidden={i >= specialties.length ? 'true' : undefined}>{s}<i class="size-2 rounded-full bg-green"></i></span>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- the waiting room on the patient's phone -->
+  <section id="file" class="scroll-mt-20 border-y border-line bg-paper px-4 py-14 sm:px-6 md:py-24" data-tf>
+    <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <div>
+        <h2 class={`tf ${H2}`}><span class="block">{tt('Le patient attend où il veut.')}</span><span class="block text-green-deep">{tt('Son téléphone le prévient.')}</span></h2>
+        <p class="tf mt-5 max-w-xl text-lg text-muted" style="--d:80ms">{tt('La salle d’attente d’un médecin déborde souvent. Ici, le patient scanne le QR ou ouvre le lien de son rendez-vous, sans application, et sa page lui dit quand c’est à lui.')}</p>
+        <ul class="mt-8 grid gap-5 sm:grid-cols-2">
+          {day.map(([ic, h, x], i) => (
+            <li class="tf flex gap-4" style={`--d:${i * 90 + 140}ms`}><span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-navy text-green"><Icon name={ic as 'clock'} class="size-5" /></span><span><b class="block text-lg">{h}</b><span class="text-muted">{x}</span></span></li>))}
+        </ul>
+      </div>
+      <div class="tf" style="--d:160ms"><DentQueue med /></div>
+    </div>
+  </section>
+
+  <!-- the consultation: vitals, the curve, the note -->
+  <section id="consultation" class="scroll-mt-20 px-4 py-14 sm:px-6 md:py-24" data-tf>
+    <div class="tf relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-navy px-5 pb-16 pt-10 text-white sm:px-8 md:px-14 md:pb-20 md:pt-14">
+      <span class="sl-blob sl-blob-a" aria-hidden="true"></span>
+      <span class="sl-blob sl-blob-b" aria-hidden="true"></span>
+      <div class="grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+        <div>
+          <h2 class={H2}><span class="block">{tt('La consultation.')}</span><span class="block text-green">{tt('Les chiffres parlent seuls.')}</span></h2>
+          <p class="mt-5 text-lg text-white/75">{tt('La tension de Karim, visite après visite. Le médecin voit d’un coup d’œil que le traitement marche, et l’écrit en trois lignes.')}</p>
+          <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+            {consult.map(([ic, h, x]) => (
+              <li class="flex gap-4"><span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/10 text-green"><Icon name={ic as 'clock'} class="size-5" /></span><span><b class="block text-lg">{h}</b><span class="text-white/70">{x}</span></span></li>))}
+          </ul>
+        </div>
+        <div class="lg:pt-4"><MedConsult /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- the prescription: favourites, the warning, WhatsApp -->
+  <section id="ordonnance" class="mx-auto max-w-6xl scroll-mt-20 px-4 pb-14 sm:px-6 md:pb-24" data-tf>
+    <div class="max-w-3xl">
+      <h2 class={`tf ${H2}`}><span class="block">{tt('L’ordonnance part sur WhatsApp.')}</span><span class="block text-green-deep">{tt('Lisible, et vérifiée.')}</span></h2>
+      <p class="tf mt-5 text-lg text-muted" style="--d:80ms">{tt('Abdellah prend un anticoagulant. Le médecin tape « ibu » : l’alerte apparaît avant l’impression, il choisit un gel, et l’ordonnance arrive sur le téléphone d’Abdellah.')}</p>
+    </div>
+    <div class="tf mt-10" style="--d:140ms"><MedOrdo /></div>
+    <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {ordo.map(([ic, h, x], i) => (
+        <li class="tf" style={`--d:${i * 90 + 100}ms`}><span class="grid size-11 place-items-center rounded-2xl bg-mint text-green-deep"><Icon name={ic as 'clock'} class="size-5" /></span><b class="mt-3 block text-lg">{h}</b><span class="text-muted">{x}</span></li>))}
+    </ul>
+  </section>
+
+  <!-- children: growth and vaccines -->
+  <section id="enfants" class="scroll-mt-20 border-y border-line bg-paper px-4 py-14 sm:px-6 md:py-24" data-tf>
+    <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      <div>
+        <h2 class={`tf ${H2}`}><span class="block">{tt('Les enfants grandissent.')}</span><span class="block text-green-deep">{tt('Leur dossier aussi.')}</span></h2>
+        <p class="tf mt-5 max-w-xl text-lg text-muted" style="--d:80ms">{tt('Adam a 13 mois. Chaque visite ajoute un point à sa courbe, chaque vaccin s’ajoute à son carnet. Les parents n’ont plus à apporter le carnet pour savoir où ils en sont.')}</p>
+        <ul class="mt-8 grid gap-5">
+          {child.map(([ic, h, x], i) => (
+            <li class="tf flex gap-4" style={`--d:${i * 90 + 140}ms`}><span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-navy text-green"><Icon name={ic as 'clock'} class="size-5" /></span><span><b class="block text-lg">{h}</b><span class="text-muted">{x}</span></span></li>))}
+        </ul>
+      </div>
+      <div class="tf" style="--d:160ms"><MedChild /></div>
+    </div>
+  </section>
+
+  <!-- the papers: certificates, letters, tests, the prescription. A fanned stack of real-looking A5 sheets -->
+  <section id="papiers" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 md:py-24" data-tf>
+    <div class="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
+      <div class="med-stack relative mx-auto aspect-[4/5] w-[min(100%,24rem)]" aria-hidden="true" dir="ltr">
+        {docs.map(([h], i) => (
+          <div class="med-sheet absolute inset-x-[6%] top-[4%] h-[88%] rounded-md bg-white p-[7%] text-navy shadow-[0_20px_40px_-24px_rgb(0_30_62/.45)] ring-1 ring-line" style={`--i:${i};--r:${(i - 1.5) * 5}deg`}>
+            <p class="border-b border-navy pb-2 text-[0.6rem] leading-tight"><b class="block text-[0.8rem]">Dr Nadia Benali</b>{tt('Médecine générale')} · Rabat</p>
+            <p class="mt-4 text-center text-[0.8rem] font-extrabold uppercase tracking-wider">{h}</p>
+            <div class="mt-4 space-y-2">{[90, 75, 82, 60, 70].map((w) => <span class="block h-1.5 rounded-full bg-chalk" style={`width:${w}%`}></span>)}</div>
+            <p class="absolute bottom-[8%] end-[8%] text-[0.55rem] text-muted">{tt('Cachet et signature')}</p>
+          </div>))}
+      </div>
+      <div>
+        <h2 class={`tf ${H2}`}><span class="block">{tt('Le certificat.')}</span><span class="block text-green-deep">{tt('En dix secondes.')}</span></h2>
+        <p class="tf mt-5 text-lg text-muted" style="--d:80ms">{tt('Le nom, l’âge et la date sont déjà là. Vous choisissez le type, ajoutez une ligne si besoin, et vous imprimez sur votre en-tête. Ou vous l’envoyez sur WhatsApp.')}</p>
+        <ol class="mt-8 border-t-2 border-navy">
+          {docs.map(([h, x], i) => (
+            <li class="tf flex gap-4 border-b border-line py-4" style={`--d:${i * 90 + 140}ms`}><span class="display text-xl text-muted" dir="ltr">0{i + 1}</span><span><b class="block text-lg">{h}</b><span class="text-muted">{x}</span></span></li>))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- reception and consent -->
+  <section id="accueil" class="scroll-mt-20 border-y border-line bg-paper px-4 py-14 sm:px-6 md:py-24" data-tf>
+    <div class="mx-auto max-w-6xl">
+      <div class="max-w-3xl">
+        <h2 class={`tf ${H2}`}><span class="block">{tt('Le patient arrive.')}</span><span class="block text-green-deep">{tt('Tout est déjà rempli.')}</span></h2>
+        <p class="tf mt-5 text-lg text-muted" style="--d:80ms">{tt('Il scanne le QR à l’accueil, répond au questionnaire médical et signe son consentement sur son téléphone. La secrétaire n’a plus de papier à scanner.')}</p>
+      </div>
+      <div class="tf mt-10" style="--d:140ms"><DentCheckin med /></div>
+      <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {checkin.map(([ic, h, x], i) => (
+          <li class="tf" style={`--d:${i * 90 + 100}ms`}><span class="grid size-11 place-items-center rounded-2xl bg-navy text-green"><Icon name={ic as 'clock'} class="size-5" /></span><b class="mt-3 block text-lg">{h}</b><span class="text-muted">{x}</span></li>))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- the practice's website -->
+  <section id="site" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 md:py-24" data-tf>
+    <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+      <div>
+        <h2 class={`tf ${H2}`}><span class="block">{tt('Le site du cabinet.')}</span><span class="block text-green-deep">{tt('Le rendez-vous sans appeler.')}</span></h2>
+        <p class="tf mt-5 text-lg text-muted" style="--d:80ms">{tt('Le patient cherche un médecin sur Google et tombe sur votre site : vos horaires, vos actes, vos tarifs et un bouton pour prendre rendez-vous. La secrétaire décroche moins, l’agenda se remplit quand même.')}</p>
+        <ul class="mt-8 grid gap-6 sm:grid-cols-2">
+          {site.map(([ic, h, x], i) => (
+            <li class="tf" style={`--d:${i * 90 + 100}ms`}><span class="grid size-11 place-items-center rounded-2xl bg-mint text-green-deep"><Icon name={ic as 'clock'} class="size-5" /></span><b class="mt-3 block text-lg">{h}</b><span class="text-muted">{x}</span></li>))}
+        </ul>
+      </div>
+      <div class="tf mx-auto w-[min(100%,19rem)]" style="--d:160ms">
+        <Device kind="phone" w={390} h={844} screenBg="#f4eee5">
+          <div slot="screen" class="text-[#2b2520]" dir="ltr">
+            <div class="relative h-56 overflow-hidden"><img src="/img/photos/med-consultation.webp" alt="" width="896" height="1200" loading="lazy" decoding="async" class="h-full w-full object-cover" style="object-position:50% 35%" /><span class="absolute inset-0 bg-linear-to-t from-black/60 to-transparent"></span>
+              <p class="absolute bottom-3 start-4 text-white"><span class="block text-[0.6rem] font-semibold uppercase tracking-[0.2em] opacity-80">{tt('Médecine générale')} · Rabat</span><span class="font-serif text-2xl">Cabinet <em>Dr Benali</em></span></p></div>
+            <div class="space-y-2 p-4 text-[0.75rem]">
+              {[[tt('Consultation'), '250 DH'], [tt('Certificat médical'), '150 DH'], [tt('Vaccination'), '100 DH']].map(([a, p]) => <p class="flex justify-between border-b border-black/10 pb-1.5"><span>{a}</span><b>{p}</b></p>)}
+              <p class="pt-1 text-[0.65rem] uppercase tracking-wider opacity-60">{tt('Prochain créneau libre')}</p>
+              <div class="flex gap-1.5">{['14:30', '15:00', '16:30'].map((h, i) => <span class={`flex-1 rounded-full py-1.5 text-center font-semibold ${i === 1 ? 'bg-[#2b2520] text-[#f4eee5]' : 'ring-1 ring-black/20'}`}>{h}</span>)}</div>
+              <span class="mt-2 block rounded-full bg-[#2b2520] py-2.5 text-center font-semibold text-[#f4eee5]">{tt('Prendre rendez-vous')}</span>
+            </div>
+          </div>
+        </Device>
+      </div>
+    </div>
+  </section>
+
+  <!-- end of the day -->
+  <section id="caisse" class="scroll-mt-20 border-y border-line bg-paper px-4 py-14 sm:px-6 md:py-24" data-tf>
+    <div class="mx-auto max-w-6xl">
+      <div class="max-w-3xl">
+        <h2 class={`tf ${H2}`}><span class="block">{tt('La caisse se ferme.')}</span><span class="block text-green-deep">{tt('Rien ne se perd.')}</span></h2>
+        <p class="tf mt-5 text-lg text-muted" style="--d:80ms">{tt('Chaque consultation payée est notée, la journée se clôture en une minute et un écart de caisse se voit tout de suite. Le soir, le médecin reçoit un résumé, et les patients la demande d’avis Google.')}</p>
+      </div>
+      <div class="tf mt-10 pb-6 md:pb-16" style="--d:140ms"><DentClose med /></div>
+      <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {close.map(([ic, h, x], i) => (
+          <li class="tf" style={`--d:${i * 90 + 100}ms`}><span class="grid size-11 place-items-center rounded-2xl bg-navy text-green"><Icon name={ic as 'clock'} class="size-5" /></span><b class="mt-3 block text-lg">{h}</b><span class="text-muted">{x}</span></li>))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- security -->
+  <section id="securite" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 md:py-24" data-tf>
+    <div class="max-w-3xl">
+      <h2 class={`tf ${H2}`}><span class="block">{tt('Chaque dossier ouvert est noté.')}</span><span class="block text-green-deep">{tt('Le lundi, vous savez tout.')}</span></h2>
+      <p class="tf mt-5 text-lg text-muted" style="--d:80ms">{tt('Les dossiers de vos patients sont des données de santé. Amplify note qui les ouvre, vous signale ce qui sort de l’ordinaire et vous envoie le résumé de la semaine. Pensé pour la loi 09-08.')}</p>
+    </div>
+    <div class="tf mt-10" style="--d:140ms"><DentWatch med /></div>
+    <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {watch.map(([ic, h, x], i) => (
+        <li class="tf" style={`--d:${i * 90 + 100}ms`}><span class="grid size-11 place-items-center rounded-2xl bg-mint text-green-deep"><Icon name={ic as 'clock'} class="size-5" /></span><b class="mt-3 block text-lg">{h}</b><span class="text-muted">{x}</span></li>))}
+    </ul>
+  </section>
+
+  <SectorPrices lang={lang} k="medecin" trial={false} setup={false} />
+
+  <Faq lang={lang} items={faq} wa={wa} />
+
+  <section id="demo" class="scroll-mt-20 px-4 pb-14 sm:px-6 md:pb-24" data-tf>
+    <div class="tf relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-navy px-6 py-14 text-white md:px-14">
+      <span class="sl-blob sl-blob-a" aria-hidden="true"></span>
+      <span class="sl-blob sl-blob-b" aria-hidden="true"></span>
+      <img src="/img/photos/med-consultation.webp" alt="" width="896" height="1200" loading="lazy" decoding="async" class="pointer-events-none absolute inset-y-0 end-0 -z-20 hidden h-full w-1/2 object-cover opacity-40 [mask-image:linear-gradient(to_left,#000_40%,transparent)] md:block" />
+      <h2 class="text-[2.8rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]"><span class="block">{tt('Voyez-le avec votre cabinet.')}</span><span class="block text-green">{tt('En 15 minutes.')}</span></h2>
+      <p class="mt-5 max-w-xl text-lg text-white/75">{tt('Écrivez-nous sur WhatsApp. Nous vous montrons un cabinet de démo complet, puis nous mettons vos actes et vos tarifs, votre en-tête et votre équipe, et nous formons votre secrétaire.')}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <WaButton text={wa} label={tt('Demander une démo')} where="medecin-final" class="px-8 text-lg" />
+      </div>
+    </div>
+  </section>
+  <Related links={[[tt('Dentistes'), ROUTES.dentaire[lang]], [tt('Amplify Site : votre site à votre nom'), ROUTES.site[lang]], [tt('Tous nos systèmes'), ROUTES.systems[lang]], [tt('Tarifs'), ROUTES.pricing[lang]]]} />
+  <CountUp />
+</Base>
+
+<style>
+  .med-run { animation: med-run 48s linear infinite; }
+  :global([dir="rtl"]) .med-run { animation-direction: reverse; }
+  @keyframes med-run { to { transform: translateX(-50%); } }
+  .med-sheet { transform: rotate(0deg) translateY(0); transition: transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 120ms); }
+  :global(.js [data-tf].in) .med-sheet { transform: rotate(var(--r)) translateX(calc((var(--i) - 1.5) * 9%)); }
+  :global(html:not(.js)) .med-sheet { transform: rotate(var(--r)) translateX(calc((var(--i) - 1.5) * 9%)); }
+  @media (prefers-reduced-motion: reduce) { .med-run { animation: none; flex-wrap: wrap; width: auto; } .med-sheet { transition: none; } }
+</style>
+
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const roots = [...document.querySelectorAll<HTMLElement>('[data-tf]')];
+  if (still || !('IntersectionObserver' in window)) roots.forEach((r) => r.classList.add('in'));
+  else {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.18 });
+    roots.forEach((r) => io.observe(r));
+  }
+</script>
