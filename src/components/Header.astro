@@ -5,42 +5,69 @@ import { copy } from '../i18n';
 import { tr } from '../i18n/t';
 import { loginUrl, signupUrl } from '../config';
 import { ROUTES, liveLanguages, type Lang, type PageKey } from '../i18n/routes';
-import { featuresOf } from '../i18n/content';
 import Icon from './Icon.astro';
 interface Props { lang: Lang; page: PageKey; wa: string; langs?: Lang[]; toc?: { id: string; label: string }[] }
 const { lang, page, wa, langs: langsProp, toc } = Astro.props;
 const tt = tr(lang);
 const t = copy(lang);
-// Main menu: two panels (Products, Features) and plain links (Pricing, Blog, Contact).
-const PRODUCTS = [
-  { k: 'pos', short: 'Caisse et menu QR', icon: 'till', img: '/img/nav-pos.webp', pos: '60% 60%', text: 'La caisse, le menu QR et les commandes.' },
-  { k: 'profit', short: 'Marges et stock', icon: 'chart', img: '/img/nav-profit.webp', pos: '70% 65%', text: 'Food cost, marges et stock, plat par plat.' },
-  { k: 'site', short: 'Votre site web', icon: 'store', img: '/img/nav-site.webp', pos: '60% 45%', text: 'Le site de votre restaurant, fait pour vous.' },
-  { k: 'marketing', short: 'Plus de clients', icon: 'megaphone', img: '/img/nav-clients.webp', pos: '50% 55%', text: 'Du marketing qui amène des clients à table.' },
-] as const;
-const MODULE_ICON: Record<string, string> = { bakery: 'cake', pos: 'till', waiter: 'phone', qr: 'qr', online: 'bag', loyalty: 'heart', margins: 'chart', stock: 'box', team: 'users', money: 'coins', trust: 'shield' };
-const fx = featuresOf(lang);
-const fxTotal = fx.modules.reduce((n, m) => n + m.items.length, 0);
-// The 11 modules in three groups. The group heading carries the meaning, so every icon has the same calm brand colour.
-const CHIP = 'bg-mint text-green-deep ring-1 ring-green/30';
-const DOT = 'bg-green';
-const GROUPS = [
-  { k: 'sell', label: 'Vendre', chip: CHIP, dot: DOT, keys: ['pos', 'waiter', 'qr', 'online', 'loyalty'] },
-  { k: 'make', label: 'Produire et acheter', chip: CHIP, dot: DOT, keys: ['margins', 'stock', 'bakery'] },
-  { k: 'steer', label: 'Piloter', chip: CHIP, dot: DOT, keys: ['team', 'money', 'trust'] },
-] as const;
-const groups = GROUPS.map(g => ({ ...g, label: tt(g.label), modules: g.keys.map(k => fx.modules.find(m => m.key === k)).filter((m): m is (typeof fx.modules)[number] => !!m) }));
-const fxLeft = fx.modules.filter(m => !GROUPS.some(g => (g.keys as readonly string[]).includes(m.key)));   // a module added later still shows up
-if (fxLeft.length) groups[groups.length - 1].modules.push(...fxLeft);
-const products = PRODUCTS.map(p => ({ ...p, label: t.nav[p.k], href: ROUTES[p.k][lang] }));
-const productPages = ['pos', 'profit', 'site', 'marketing', 'restaurants', 'systems'];
+// Main menu: one "Solutions" panel (sectors on the left, their cards on the right) and plain links (Pricing, Blog, Contact).
+// A sector shows its cards when hovered or tapped; the panel opens on the sector of the page you are on.
+type Card = { k: PageKey; label?: string; short: string; icon: string; img: string; pos?: string; text: string };
+type Sector = { k: string; label: string; line: string; pages: PageKey[]; cards: Card[]; links: { k: PageKey; label: string }[]; more: { k: PageKey; label: string } };
+const SECTORS: Sector[] = [
+  { k: 'resto', label: 'Restauration', line: 'Deux systèmes qui se parlent, et un marketing qui remplit la salle.',
+    pages: ['pos', 'profit', 'site', 'marketing', 'restaurants', 'systems', 'features', 'maitre', 'bakery', 'livraison', 'bssaha'],
+    cards: [
+      { k: 'pos', short: 'Caisse et menu QR', icon: 'till', img: '/img/nav-pos.webp', pos: '60% 60%', text: 'La caisse, le menu QR et les commandes.' },
+      { k: 'profit', short: 'Marges et stock', icon: 'chart', img: '/img/nav-profit.webp', pos: '70% 65%', text: 'Food cost, marges et stock, plat par plat.' },
+      { k: 'site', short: 'Votre site web', icon: 'store', img: '/img/nav-site.webp', pos: '60% 45%', text: 'Le site de votre restaurant, fait pour vous.' },
+      { k: 'marketing', short: 'Plus de clients', icon: 'megaphone', img: '/img/nav-clients.webp', pos: '50% 55%', text: 'Du marketing qui amène des clients à table.' },
+    ],
+    links: [{ k: 'bakery', label: 'Pâtisseries' }, { k: 'livraison', label: 'Livraison' }, { k: 'maitre', label: 'Fine dining' }, { k: 'features', label: t.nav.features }],
+    more: { k: 'restaurants', label: t.nav.restaurants } },
+  { k: 'stay', label: 'Hébergement', line: 'Réservations, réception et caisse dans un seul système.', pages: ['hotel'],
+    cards: [
+      { k: 'hotel', label: 'Hôtels et riads', short: 'Réception et réservations', icon: 'door', img: '/img/nav-hotel.webp', text: 'La réception, les réservations en ligne et la caisse.' },
+      { k: 'immoStay', label: 'Location courte durée', short: 'Appartements à la nuit', icon: 'pin', img: '/img/nav-stay.webp', text: 'Vos appartements loués à la nuit, sans stress.' },
+    ], links: [], more: { k: 'pricing', label: 'Voir les tarifs' } },
+  { k: 'beauty', label: 'Beauté et bien-être', line: 'Moins de rendez-vous oubliés, plus de clients qui reviennent.', pages: ['salons', 'spas'],
+    cards: [
+      { k: 'salons', label: 'Salons de coiffure', short: 'Agenda et attente', icon: 'scissors', img: '/img/nav-salon.webp', text: 'L’attente en direct, l’agenda et les rappels WhatsApp.' },
+      { k: 'spas', label: 'Spas et hammams', short: 'Cabines et acomptes', icon: 'leaf', img: '/img/nav-spa.webp', text: 'L’agenda des cabines, les acomptes et les cartes cadeaux.' },
+    ], links: [], more: { k: 'pricing', label: 'Voir les tarifs' } },
+  { k: 'health', label: 'Santé', line: 'Le cabinet sans papier, du rendez-vous au paiement.', pages: ['dentaire'],
+    cards: [
+      { k: 'dentaire', label: 'Cabinets dentaires', short: 'Devis, agenda, dossiers', icon: 'calendar', img: '/img/nav-dentaire.webp', text: 'Le devis part sur WhatsApp et revient accepté et payé.' },
+    ], links: [], more: { k: 'pricing', label: 'Voir les tarifs' } },
+  { k: 'shops', label: 'Commerce et services', line: 'Le comptoir en ordre, le client prévenu sur WhatsApp.', pages: ['pressing', 'garage', 'hanout'],
+    cards: [
+      { k: 'pressing', label: 'Pressings', short: 'Dépôts et suivi', icon: 'shirt', img: '/img/nav-pressing.webp', text: 'Une étiquette par pièce, le client prévenu sur WhatsApp.' },
+      { k: 'garage', label: 'Garages', short: 'Devis et rappels', icon: 'clock', img: '/img/nav-garage.webp', text: 'Le devis accepté sur WhatsApp et le rappel vidange.' },
+      { k: 'hanout', label: 'Hanouts', short: 'Kridi, caisse, stock', icon: 'bag', img: '/img/nav-hanout.webp', text: 'Le cahier de kridi dans votre téléphone.' },
+    ], links: [], more: { k: 'pricing', label: 'Voir les tarifs' } },
+  { k: 'immo', label: 'Immobilier', line: 'Un seul système pour les agences, la location et les syndics.', pages: ['immobilier', 'immoAgent', 'immoStay'],
+    cards: [
+      { k: 'immobilier', label: 'Agences immobilières', short: 'Biens et clients', icon: 'briefcase', img: '/img/nav-agence.webp', text: 'Les biens, les clients, la location et le syndic.' },
+      { k: 'immoAgent', label: 'Agent indépendant', short: 'Biens et visites', icon: 'phone', img: '/img/nav-agent.webp', text: 'Vos biens et le bon de visite signé sur le téléphone.' },
+      { k: 'immoStay', label: 'Location courte durée', short: 'Appartements à la nuit', icon: 'pin', img: '/img/nav-stay.webp', text: 'Vos appartements loués à la nuit, sans stress.' },
+    ], links: [], more: { k: 'pricing', label: 'Voir les tarifs' } },
+];
+const navLabel = (k: string) => (t.nav as Record<string, string>)[k];
+const sectors = SECTORS.map(s => ({
+  ...s, label: tt(s.label), line: tt(s.line),
+  cards: s.cards.map(c => ({ ...c, label: c.label ? tt(c.label) : navLabel(c.k), short: tt(c.short), text: tt(c.text), href: ROUTES[c.k][lang], pos: c.pos ?? '50% 50%' })),
+  links: s.links.map(l => ({ label: tt(l.label), href: ROUTES[l.k][lang] })),
+  more: { label: tt(s.more.label), href: ROUTES[s.more.k][lang] },
+}));
+const current = sectors.find(s => s.pages.includes(page));
+const openSector = (current ?? sectors[0]).k;
 const links = [
   { k: 'pricing', label: tt('Tarifs'), href: ROUTES.pricing[lang] },
   ...(lang === 'fr' ? [{ k: 'blog', label: 'Blog', href: ROUTES.blog[lang] }] : []),
   { k: 'contact', label: t.nav.contact, href: ROUTES.contact[lang] },
 ];
-const activeProducts = productPages.includes(page);
-const activeFeatures = page === 'features';
+const activeProducts = !!current;
+const COLS: Record<number, string> = { 1: 'grid-cols-1', 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-4' };
 const active = (k: string) => k === page;
 const langs = langsProp ?? liveLanguages();
 const LABEL: Record<Lang, string> = { fr: 'FR', ar: 'عربي', en: 'EN' };
@@ -55,59 +82,46 @@ const trialLabel = demoOnly ? tt('Demander une démo') : t.nav.trial;
   <div class="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 max-[380px]:gap-1 max-[380px]:px-3 md:gap-4 sm:px-6 2xl:max-w-7xl">
     <a href={ROUTES.home[lang]} aria-label="Amplify Growth Studio" class="me-auto"><Logo /></a>
     <nav class="hidden items-center gap-1 text-[0.95rem] xl:flex" aria-label="Navigation">
-      <!-- Products panel -->
+      <!-- Solutions panel: sectors on the left, the cards of the chosen sector on the right -->
       <div class="group" data-nav-panel>
-        <button type="button" aria-haspopup="true" aria-expanded="false" data-nav-btn class={`flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 transition-colors hover:text-green-deep group-focus-within:text-green-deep group-data-[open]:text-green-deep ${activeProducts ? 'font-semibold text-green-deep' : 'text-navy'}`}>{tt('Produits')}<svg viewBox="0 0 24 24" class="size-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180 group-data-[open]:rotate-180" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button type="button" aria-haspopup="true" aria-expanded="false" data-nav-btn class={`flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 transition-colors hover:text-green-deep group-focus-within:text-green-deep group-data-[open]:text-green-deep ${activeProducts ? 'font-semibold text-green-deep' : 'text-navy'}`}>{tt('Solutions')}<svg viewBox="0 0 24 24" class="size-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180 group-data-[open]:rotate-180" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="invisible absolute inset-x-0 top-full border-b border-line bg-chalk opacity-0 shadow-[0_30px_60px_-30px_rgba(0,30,62,0.35)] transition-[opacity,visibility] duration-150 group-focus-within:visible group-focus-within:opacity-100 group-data-[open]:visible group-data-[open]:opacity-100 group-hover:visible group-hover:opacity-100">
-          <div class="mx-auto grid max-w-6xl gap-3 px-6 py-6 lg:grid-cols-4 2xl:max-w-7xl">
-            {products.map(p => (
-              <a href={p.href} class="group/c relative isolate flex h-56 flex-col justify-end overflow-hidden rounded-[1.4rem] bg-navy p-5 text-white shadow-[0_18px_40px_-24px_rgba(0,30,62,0.6)] transition-transform duration-300 hover:-translate-y-0.5">
-                <img src={p.img} alt="" width="800" height="597" loading="lazy" decoding="async" class="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 ease-out group-hover/c:scale-105" style={`object-position:${p.pos}`} />
-                <span class="absolute inset-0 -z-10 bg-linear-to-t from-navy/90 via-navy/35 to-transparent" aria-hidden="true"></span>
-                <span class="absolute start-4 top-4 grid size-10 place-items-center rounded-xl bg-white/20 text-white ring-1 ring-white/30 backdrop-blur-md"><Icon name={p.icon} class="size-5" /></span>
-                <span class="display text-[1.7rem] leading-none">{p.label}</span>
-                <span class="mt-1.5 text-sm leading-snug text-white/85">{tt(p.text)}</span>
-                <span class="absolute end-4 top-4 grid size-8 place-items-center rounded-full bg-green text-navy opacity-0 transition-opacity duration-300 group-hover/c:opacity-100" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-4 rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-              </a>
-            ))}
-          </div>
-          <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 border-t border-line px-6 py-3 text-sm 2xl:max-w-7xl">
-            <span class="text-muted">{tt('Deux systèmes qui se parlent, et un marketing qui remplit la salle.')}</span>
-            <a href={ROUTES.restaurants[lang]} class="font-semibold text-green-deep underline underline-offset-4">{t.nav.restaurants} →</a>
-          </div>
-        </div>
-      </div>
-      <!-- Features panel -->
-      <div class="group" data-nav-panel>
-        <button type="button" aria-haspopup="true" aria-expanded="false" data-nav-btn class={`flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 transition-colors hover:text-green-deep group-focus-within:text-green-deep group-data-[open]:text-green-deep ${activeFeatures ? 'font-semibold text-green-deep' : 'text-navy'}`}>{t.nav.features}<svg viewBox="0 0 24 24" class="size-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180 group-data-[open]:rotate-180" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="invisible absolute inset-x-0 top-full border-b border-line bg-chalk opacity-0 shadow-[0_30px_60px_-30px_rgba(0,30,62,0.35)] transition-[opacity,visibility] duration-150 group-focus-within:visible group-focus-within:opacity-100 group-data-[open]:visible group-data-[open]:opacity-100 group-hover:visible group-hover:opacity-100">
-          <div class="mx-auto grid max-w-6xl gap-6 px-6 py-6 lg:grid-cols-[15rem_1fr] 2xl:max-w-7xl">
-            <a href={ROUTES.features[lang]} class="group/all relative isolate flex min-h-80 flex-col justify-between overflow-hidden rounded-[1.4rem] bg-navy p-6 text-white shadow-[0_18px_40px_-24px_rgba(0,30,62,0.6)] transition-transform duration-300 hover:-translate-y-0.5">
-              <img src="/img/nav-features.webp" alt="" width="540" height="720" loading="lazy" decoding="async" class="absolute inset-0 -z-20 size-full object-cover object-[50%_40%] transition-transform duration-700 ease-out group-hover/all:scale-105" />
-              <span class="absolute inset-0 -z-10 bg-linear-to-t from-navy/95 via-navy/60 to-navy/80" aria-hidden="true"></span>
-              <span class="display text-[4.5rem] leading-none text-green">{fxTotal}</span>
-              <span>
-                <span class="display block text-2xl leading-tight">{tt('fonctionnalités')}</span>
-                <span class="mt-2 block text-sm leading-snug text-white/85">{tt('Tout est inclus, sans option payante.')}</span>
-                <span class="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-green px-5 text-[0.95rem] font-semibold text-navy transition-transform group-hover/all:translate-x-0.5 rtl:group-hover/all:-translate-x-0.5">{tt('Tout voir')} <span aria-hidden="true" class="rtl:-scale-x-100">→</span></span>
-              </span>
-            </a>
-            <div class="grid grid-cols-3 gap-x-5">
-              {groups.map(g => (
-                <div>
-                  <p class="mb-2 flex items-center gap-2 px-3 text-xs font-bold uppercase tracking-wider text-muted"><span class={`size-2 rounded-full ${g.dot}`} aria-hidden="true"></span>{g.label}</p>
-                  <ul class="space-y-0.5">
-                    {g.modules.map(m => (
-                      <li><a href={`${ROUTES.features[lang]}#${m.key}`} class="flex items-center gap-3 rounded-xl px-3 py-2 transition-colors hover:bg-paper">
-                        <span class={`grid size-9 shrink-0 place-items-center rounded-lg ${g.chip}`}><Icon name={MODULE_ICON[m.key] as any} class="size-5" /></span>
-                        <span class="min-w-0 text-[0.95rem] font-medium leading-tight">{m.title}<span class="block text-xs font-normal text-muted">{m.items.length} {tt('fonctions')}</span></span>
-                      </a></li>
-                    ))}
-                  </ul>
+          <div class="mx-auto grid max-w-6xl gap-5 px-6 py-6 lg:grid-cols-[13.5rem_1fr] 2xl:max-w-7xl">
+            <ul class="space-y-0.5 border-e border-line pe-4">
+              {sectors.map(s => (
+                <li><button type="button" data-sector-tab={s.k} aria-pressed={String(s.k === openSector)}
+                  class="group/t flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-3.5 text-start text-[0.97rem] font-medium text-muted transition-colors hover:bg-paper hover:text-navy aria-pressed:bg-paper aria-pressed:font-semibold aria-pressed:text-navy aria-pressed:ring-1 aria-pressed:ring-line">
+                  <span class="flex items-center gap-2.5"><span class="size-2 rounded-full bg-line transition-colors group-aria-pressed/t:bg-green" aria-hidden="true"></span>{s.label}</span>
+                  <svg viewBox="0 0 24 24" class="size-4 text-green-deep opacity-0 transition-opacity group-aria-pressed/t:opacity-100 rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </button></li>
+              ))}
+            </ul>
+            <div>
+              {sectors.map(s => (
+                <div data-sector-pane={s.k} hidden={s.k !== openSector} class={`grid gap-3 ${COLS[s.cards.length]}`}>
+                  {s.cards.map(p => (
+                    <a href={p.href} class="group/c relative isolate flex h-56 flex-col justify-end overflow-hidden rounded-[1.4rem] bg-navy p-5 text-white shadow-[0_18px_40px_-24px_rgba(0,30,62,0.6)] transition-transform duration-300 hover:-translate-y-0.5">
+                      <img src={p.img} alt="" width="800" height="597" loading="lazy" decoding="async" class="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 ease-out group-hover/c:scale-105" style={`object-position:${p.pos}`} />
+                      <span class="absolute inset-0 -z-10 bg-linear-to-t from-navy/90 via-navy/35 to-transparent" aria-hidden="true"></span>
+                      <span class="absolute start-4 top-4 grid size-10 place-items-center rounded-xl bg-white/20 text-white ring-1 ring-white/30 backdrop-blur-md"><Icon name={p.icon as any} class="size-5" /></span>
+                      <span class="display text-[1.7rem] leading-none">{p.label}</span>
+                      <span class="mt-1.5 text-sm leading-snug text-white/85">{p.text}</span>
+                      <span class="absolute end-4 top-4 grid size-8 place-items-center rounded-full bg-green text-navy opacity-0 transition-opacity duration-300 group-hover/c:opacity-100" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-4 rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                    </a>
+                  ))}
                 </div>
               ))}
             </div>
           </div>
+          {sectors.map(s => (
+            <div data-sector-pane={s.k} hidden={s.k !== openSector} class="mx-auto flex max-w-6xl items-center justify-between gap-6 border-t border-line px-6 py-3 text-sm 2xl:max-w-7xl">
+              <span class="truncate text-muted">{s.line}</span>
+              <span class="flex shrink-0 items-center gap-5">
+                {s.links.map(l => <a href={l.href} class="font-medium text-navy hover:text-green-deep">{l.label}</a>)}
+                <a href={s.more.href} class="font-semibold text-green-deep underline underline-offset-4">{s.more.label} <span aria-hidden="true" class="inline-block rtl:-scale-x-100">→</span></a>
+              </span>
+            </div>
+          ))}
         </div>
       </div>
       {links.map(n => <a href={n.href} aria-current={active(n.k) ? 'page' : undefined}
@@ -141,38 +155,32 @@ const trialLabel = demoOnly ? tt('Demander une démo') : t.nav.trial;
       <nav class="absolute inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-chalk px-4 pb-6 pt-2 shadow-2xl sm:px-6" aria-label="Navigation">
         <div class="mx-auto max-w-5xl">
         <details class="group/m border-b border-line" open>
-          <summary class="display flex cursor-pointer list-none items-center justify-between py-4 text-3xl [&::-webkit-details-marker]:hidden">{tt('Produits')}<svg viewBox="0 0 24 24" class="size-5 transition-transform group-open/m:rotate-180" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-          <div class="grid grid-cols-2 gap-2.5 pb-4 md:grid-cols-4 md:gap-3">
-            {products.map(p => (
-              <a href={p.href} class="relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[1.25rem] bg-navy p-3.5 text-white active:scale-[0.98] md:aspect-auto md:h-48 md:p-4">
-                <img src={p.img} alt="" width="800" height="597" loading="lazy" decoding="async" class="absolute inset-0 -z-20 size-full object-cover" style={`object-position:${p.pos}`} />
-                <span class="absolute inset-0 -z-10 bg-linear-to-t from-navy/90 via-navy/25 to-transparent" aria-hidden="true"></span>
-                <span class="absolute start-3 top-3 grid size-9 place-items-center rounded-xl bg-white/20 ring-1 ring-white/30 backdrop-blur-md"><Icon name={p.icon} class="size-[1.15rem]" /></span>
-                <span class="display text-[1.35rem] leading-none md:text-[1.5rem]">{p.label.replace('Amplify ', '')}</span>
-                <span class="mt-1 text-[0.8rem] leading-tight text-white/85 md:text-[0.85rem]">{tt(p.short)}</span>
-              </a>
-            ))}
-          </div>
-          <a href={ROUTES.restaurants[lang]} class="mb-4 flex min-h-12 items-center justify-between rounded-full bg-paper px-5 font-semibold ring-1 ring-line md:max-w-sm">{t.nav.restaurants}<span class="text-green-deep" aria-hidden="true">→</span></a>
-        </details>
-        <details class="group/m border-b border-line">
-          <summary class="display flex cursor-pointer list-none items-center justify-between py-4 text-3xl [&::-webkit-details-marker]:hidden">{t.nav.features}<svg viewBox="0 0 24 24" class="size-5 transition-transform group-open/m:rotate-180" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-          <div class="space-y-4 pb-3 md:grid md:grid-cols-3 md:gap-5 md:space-y-0">
-            {groups.map(g => (
-              <div>
-                <p class="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted"><span class={`size-2 rounded-full ${g.dot}`} aria-hidden="true"></span>{g.label}</p>
-                <div class="grid grid-cols-2 gap-2 md:grid-cols-1">
-                  {g.modules.map(m => (
-                    <a href={`${ROUTES.features[lang]}#${m.key}`} class="flex items-start gap-2.5 rounded-2xl bg-paper p-3 ring-1 ring-line active:bg-mint">
-                      <span class={`grid size-9 shrink-0 place-items-center rounded-lg ${g.chip}`}><Icon name={MODULE_ICON[m.key] as any} class="size-[1.15rem]" /></span>
-                      <span class="min-w-0 text-[0.88rem] font-semibold leading-tight">{m.title}<span class="mt-0.5 block text-xs font-normal text-muted">{m.items.length} {tt('fonctions')}</span></span>
+          <summary class="display flex cursor-pointer list-none items-center justify-between py-4 text-3xl [&::-webkit-details-marker]:hidden">{tt('Solutions')}<svg viewBox="0 0 24 24" class="size-5 transition-transform group-open/m:rotate-180" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="pb-4">
+            {sectors.map(s => (
+              <details class="group/s border-t border-line first:border-t-0" open={s.k === openSector}>
+                <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                  <span class="flex items-center gap-2.5"><span class="size-2 rounded-full bg-line group-open/s:bg-green" aria-hidden="true"></span>{s.label}</span>
+                  <svg viewBox="0 0 24 24" class="size-4 text-muted transition-transform group-open/s:rotate-180" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="grid grid-cols-2 gap-2.5 pb-3 md:grid-cols-4 md:gap-3">
+                  {s.cards.map(p => (
+                    <a href={p.href} class={`relative isolate flex flex-col justify-end overflow-hidden rounded-[1.25rem] bg-navy p-3.5 text-white active:scale-[0.98] md:aspect-auto md:h-48 md:p-4 ${s.cards.length === 1 ? 'col-span-2 aspect-[16/10]' : 'aspect-[4/5]'}`}>
+                      <img src={p.img} alt="" width="800" height="597" loading="lazy" decoding="async" class="absolute inset-0 -z-20 size-full object-cover" style={`object-position:${p.pos}`} />
+                      <span class="absolute inset-0 -z-10 bg-linear-to-t from-navy/90 via-navy/25 to-transparent" aria-hidden="true"></span>
+                      <span class="absolute start-3 top-3 grid size-9 place-items-center rounded-xl bg-white/20 ring-1 ring-white/30 backdrop-blur-md"><Icon name={p.icon as any} class="size-[1.15rem]" /></span>
+                      <span class="display text-[1.35rem] leading-none md:text-[1.5rem]">{p.label.replace('Amplify ', '')}</span>
+                      <span class="mt-1 text-[0.8rem] leading-tight text-white/85 md:text-[0.85rem]">{p.short}</span>
                     </a>
                   ))}
                 </div>
-              </div>
+                <div class="flex flex-wrap gap-2 pb-4">
+                  {s.links.map(l => <a href={l.href} class="inline-flex min-h-10 items-center rounded-full bg-paper px-4 text-[0.95rem] font-semibold ring-1 ring-line active:bg-mint">{l.label}</a>)}
+                  <a href={s.more.href} class="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-green px-4 text-[0.95rem] font-semibold text-navy">{s.more.label}<span aria-hidden="true" class="rtl:-scale-x-100">→</span></a>
+                </div>
+              </details>
             ))}
           </div>
-          <a href={ROUTES.features[lang]} class="mb-4 mt-2 grid min-h-12 place-items-center rounded-full bg-green px-5 font-semibold text-navy md:mt-4 md:max-w-sm">{tt('Voir les {n} fonctionnalités').replace('{n}', String(fxTotal))} →</a>
         </details>
         <div class="md:flex md:gap-10 md:border-b md:border-line">
           {links.map(n => <a href={n.href} class="display block border-b border-line py-4 text-3xl md:border-b-0 md:text-[1.7rem]">{n.label}</a>)}
@@ -217,6 +225,18 @@ const trialLabel = demoOnly ? tt('Demander une démo') : t.nav.trial;
   });
   document.addEventListener('click', (e) => { if (!panels.some((p) => p.contains(e.target as Node))) closeAll(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+  // sector tabs inside the Solutions panel: hover (mouse), tap or keyboard focus shows that sector's cards
+  const tabs = Array.from(document.querySelectorAll<HTMLElement>('[data-sector-tab]'));
+  const show = (k: string) => {
+    tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.sectorTab === k)));
+    document.querySelectorAll<HTMLElement>('[data-sector-pane]').forEach((p) => { p.hidden = p.dataset.sectorPane !== k; });
+  };
+  tabs.forEach((t) => {
+    const k = t.dataset.sectorTab!;
+    t.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(k); });
+    t.addEventListener('focus', () => show(k));
+    t.addEventListener('click', (e) => { e.stopPropagation(); show(k); });
+  });
 </script>
 <script>
   // the in-page index closes the menu, then the page scrolls to the section
