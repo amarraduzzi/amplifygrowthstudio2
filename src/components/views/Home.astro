@@ -89,7 +89,7 @@ const TRADES = [
   { k: 'hanout', name: 'Hanouts', line: 'Le kridi, la caisse et le stock, sur le téléphone.', img: '/img/photos/hanout-comptoir-800.webp', pos: '62% 45%', cls: '' },
   { k: 'hotel', name: 'Hôtels et riads', line: 'La réception, Airbnb et Booking, le ménage.', img: '/img/photos/hotel-patio-800.webp', pos: '50% 55%', cls: 'lg:col-span-2' },
   { k: 'immobilier', name: 'Immobilier', line: 'Les biens, les visites et les loyers.', img: '/img/photos/immo-agent-rue-800.webp', pos: '62% 40%', cls: 'lg:col-span-2' },
-  { k: 'dentaire', name: 'Dentistes', line: 'L’agenda des fauteuils, le dossier, le devis et le site du cabinet.', img: '/img/photos/dent-cabinet.webp', pos: '50% 50%', cls: '' },
+  { k: 'dentaire', name: 'Dentistes', line: 'L’agenda des fauteuils, le dossier, le devis et le site du cabinet.', img: '/img/photos/dent-home.webp', pos: '30% 45%', cls: '' },
   { k: 'medecin', name: 'Médecins', line: 'La consultation, l’ordonnance et les certificats, sans papier.', img: '/img/photos/med-tension.webp', pos: '82% 40%', cls: '' },
 ] as const;
 const trades = TRADES.map(x => ({ ...x, href: ROUTES[x.k][lang] }));
