@@ -1,0 +1,177 @@
+---
+// The X-rays of the practice's own imaging software, played live on the PC of the X-ray room: on the left the imaging
+// software shows a fresh panoramic, the assistant clicks Export as she always does; on the right Amplify has the patient
+// file open, the new X-ray shows up in "Nouvelles radios sur ce PC" (the file name carries the patient's number, so it says
+// "Ce patient ?"), one click on Ajouter and it lands first among the photos and X-rays of the file.
+// Plays once in view; reduced motion: the finished file. Demo patient, invented name. The imaging window is generic on
+// purpose: no brand's screens are copied.
+import { tr, langOf } from '../i18n/t';
+const tt = tr(langOf(Astro.url));
+// a panoramic drawn in SVG: two arches of teeth, roots, the jaw, a filling and an implant
+const arch = (lower: boolean) => Array.from({ length: 14 }, (_, i) => {
+  const t = (i - 6.5) / 6.5;                       // -1 .. 1 across the jaw
+  const x = 200 + t * 150;
+  const y = lower ? 118 + t * t * -26 : 82 + t * t * 26;
+  const w = Math.abs(t) > 0.55 ? 17 : Math.abs(t) > 0.3 ? 13 : 11;
+  const h = Math.abs(t) > 0.55 ? 26 : 30;
+  const dir = lower ? 1 : -1;
+  const crown = `<rect x="${(x - w / 2).toFixed(1)}" y="${(lower ? y : y - 12).toFixed(1)}" width="${w}" height="12" rx="4"/>`;
+  const root = `<path d="M${(x - w / 4).toFixed(1)} ${(lower ? y + 11 : y - 11).toFixed(1)}q${(w / 8).toFixed(1)} ${dir * h} ${(w / 4).toFixed(1)} ${dir * h}q${(w / 8).toFixed(1)} 0 ${(w / 4).toFixed(1)} ${-dir * h}"/>`;
+  return `<g class="${lower && i === 3 ? 'pano-imp' : !lower && i === 10 ? 'pano-fill' : ''}">${root}${crown}</g>`;
+}).join('');
+const pano = `<svg viewBox="0 0 400 200" aria-hidden="true">
+  <defs><radialGradient id="dx-glow" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#3b4655"/><stop offset="1" stop-color="#0a0d12"/></radialGradient>
+  <filter id="dx-soft"><feGaussianBlur stdDeviation=".9"/></filter></defs>
+  <rect width="400" height="200" fill="url(#dx-glow)"/>
+  <path d="M30 70q170 -60 340 0M40 150q160 60 320 0" class="pano-bone" filter="url(#dx-soft)"/>
+  <ellipse cx="62" cy="92" rx="26" ry="38" class="pano-ram"/><ellipse cx="338" cy="92" rx="26" ry="38" class="pano-ram"/>
+  <g class="pano-teeth" filter="url(#dx-soft)">${arch(false)}${arch(true)}</g>
+</svg>`;
+// the photos already in the file: two older X-rays and three intraoral photos (drawn, not real patients)
+const OLD = ['xray', 'mouth', 'mouth', 'xray', 'mouth'];
+const HIST: [string, string][] = [
+  ['26/11', tt('Implant 46 posé, acompte payé par carte')],
+  ['19/11', tt('Devis n° 14 accepté : implant 46 et couronne')],
+  ['12/11', tt('Consultation et radio panoramique')],
+];
+---
+<div class="dx" data-dx>
+  <div class="dx-pc">
+    <div class="dx-scr" dir="ltr">
+      <!-- the imaging software, unchanged -->
+      <div class="dx-win dx-img">
+        <div class="dx-bar"><i></i><i></i><i></i><b>{tt('Logiciel de radio')}</b><span>Benali Youssef · 0142</span></div>
+        <div class="dx-tools"><span>{tt('Acquisition')}</span><span>{tt('Luminosité')}</span><span>{tt('Mesure')}</span><span class="dx-exp" data-exp>{tt('Exporter')} JPEG</span></div>
+        <div class="dx-view"><div class="dx-pano" set:html={pano} /><i class="dx-scan"></i></div>
+        <p class="dx-saved"><b>{tt('Exporté')}</b> C:\Radios\Benali_0142_pano.jpg</p>
+      </div>
+      <!-- Amplify, the patient file open -->
+      <div class="dx-win dx-amp">
+        <div class="dx-bar dx-bar-amp"><i class="dx-logo"></i><b>Amplify Dentaire</b><span>{tt('Fauteuil 2')}</span></div>
+        <div class="dx-pat"><span class="dx-av">YB</span><span><b>Youssef Benali</b><small>{tt('Dossier')} n° 0142</small></span><em>{tt('Anticoagulant')}</em></div>
+        <p class="dx-h">{tt('Photos et radios')}</p>
+        <div class="dx-tray">
+          <p class="dx-tray-h"><i></i>{tt('Nouvelles radios sur ce PC')} <span>1</span></p>
+          <div class="dx-card">
+            <div class="dx-thumb" set:html={pano} />
+            <em>{tt('Ce patient ?')}</em>
+            <p>Benali_0142_pano.jpg</p>
+            <span class="dx-add" data-add>✓ {tt('Ajouter')}</span>
+          </div>
+        </div>
+        <div class="dx-grid">
+          <div class="dx-new" set:html={pano} />
+          {OLD.map((k, i) => k === 'xray' ? <span class="xray" set:html={pano} /> : <span class={`mouth m${i}`}><i></i></span>)}
+        </div>
+        <p class="dx-h dx-h2">{tt('Historique')}</p>
+        <ul class="dx-hist">{HIST.map(([d, x]) => <li><time>{d}</time>{x}</li>)}</ul>
+        <p class="dx-toast">✓ {tt('1 radio ajoutée au dossier')}</p>
+      </div>
+      <!-- the flying file and the mouse -->
+      <span class="dx-file">JPG</span>
+      <svg class="dx-cur" viewBox="0 0 16 24" aria-hidden="true"><path d="M1 1v19l5-5 3.5 7.5 3-1.4L9 13.6h6.5z" fill="#fff" stroke="#000" stroke-width="1.2"/></svg>
+    </div>
+  </div>
+  <span class="dx-stand" aria-hidden="true"></span>
+</div>
+
+<style is:global>
+  .dx { --g: #05B962; --n: #020F20; }
+  .dx-pc { border-radius: 1.2rem; background: #0B1422; padding: .7rem; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .55); }
+  .dx-stand { display: block; width: 22%; height: 1.4rem; margin: 0 auto; background: linear-gradient(#1c2533, #0B1422); clip-path: polygon(30% 0, 70% 0, 85% 100%, 15% 100%); }
+  .dx-scr { --u: 1cqw; container-type: inline-size; position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 1.4cqw; padding: 1.4cqw; border-radius: .7rem; overflow: hidden; aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #1b4f7a 0%, #0d2440 100%); font-size: calc(var(--u) * 1.35); color: #0b1a2e; }
+  .dx-win { position: relative; display: flex; flex-direction: column; min-height: 0; border-radius: .8cqw; overflow: hidden; background: #f4f6f9; box-shadow: 0 1.2cqw 3cqw -1cqw rgba(0, 0, 0, .5); }
+  .dx-bar { display: flex; align-items: center; gap: .6cqw; padding: .7cqw 1cqw; background: #dfe4eb; font-size: calc(var(--u) * 1.2); white-space: nowrap; }
+  .dx-bar i { width: .9cqw; height: .9cqw; border-radius: 50%; background: #c3cad4; }
+  .dx-bar b { margin-inline-start: .4cqw; } .dx-bar span { margin-inline-start: auto; color: #5b6b80; overflow: hidden; text-overflow: ellipsis; }
+  .dx-tools { display: flex; gap: .6cqw; padding: .7cqw 1cqw; background: #ecf0f4; border-bottom: 1px solid #d5dbe3; }
+  .dx-tools span { padding: .45cqw .9cqw; border-radius: .4cqw; background: #fff; box-shadow: inset 0 0 0 1px #d0d7e0; font-size: calc(var(--u) * 1.15); white-space: nowrap; }
+  .dx-tools .dx-exp { margin-inline-start: auto; background: #1f6feb; color: #fff; box-shadow: none; font-weight: 700; transition: transform .15s, filter .15s; }
+  .dx[data-step="2"] .dx-exp { transform: scale(.94); filter: brightness(.85); }
+  .dx-view { position: relative; flex: 1; min-height: 0; background: #07090c; display: grid; place-items: center; overflow: hidden; }
+  .dx-pano { width: 94%; } .dx-pano svg, .dx-thumb svg, .dx-new svg { display: block; width: 100%; height: auto; }
+  .pano-bone { fill: none; stroke: #6d7787; stroke-width: 14; opacity: .55; }
+  .pano-ram { fill: #3d4654; opacity: .5; }
+  .pano-teeth rect, .pano-teeth path { fill: #c9d1dc; stroke: #9aa5b4; stroke-width: 1; }
+  .pano-teeth path { fill: #8a95a5; }
+  .pano-fill rect { fill: #ffffff; stroke: #fff; }
+  .pano-imp path { fill: #f2f5f9; stroke: #fff; stroke-dasharray: 2 2; }
+  .dx-pano { clip-path: inset(0 100% 0 0); transition: clip-path 1.4s linear; }
+  .dx[data-step] .dx-pano { clip-path: inset(0 0 0 0); }
+  .dx-scan { position: absolute; top: 0; bottom: 0; left: 3%; width: .5cqw; background: linear-gradient(90deg, transparent, rgba(120, 200, 255, .9), transparent); opacity: 0; }
+  .dx[data-step="1"] .dx-scan { animation: dx-scan 1.4s linear; }
+  @keyframes dx-scan { 0% { left: 3%; opacity: 1; } 100% { left: 97%; opacity: 1; } }
+  .dx-saved { position: absolute; bottom: 1cqw; inset-inline: 1cqw; padding: .7cqw 1cqw; border-radius: .5cqw; background: #0b1a2e; color: #dfe8f4; font-size: calc(var(--u) * 1.15); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    opacity: 0; transform: translateY(1cqw); transition: opacity .35s, transform .35s; }
+  .dx-saved b { color: var(--g); margin-inline-end: .6cqw; }
+  .dx[data-step="3"] .dx-saved, .dx[data-step="4"] .dx-saved { opacity: 1; transform: none; }
+
+  .dx-amp { background: #071B36; color: #ECF2FA; }
+  .dx-bar-amp { background: #020F20; color: #ECF2FA; } .dx-bar-amp span { color: #8CA0BE; }
+  .dx-logo { width: 1.2cqw !important; height: 1.2cqw !important; border-radius: .3cqw !important; background: var(--g) !important; }
+  .dx-pat { display: flex; align-items: center; gap: .9cqw; padding: 1cqw 1.2cqw; }
+  .dx-av { display: grid; place-items: center; width: 3.2cqw; height: 3.2cqw; border-radius: 50%; background: var(--g); color: var(--n); font-weight: 800; }
+  .dx-pat b { display: block; } .dx-pat small { color: #8CA0BE; font-size: calc(var(--u) * 1.1); }
+  .dx-pat em { margin-inline-start: auto; font-style: normal; font-weight: 800; font-size: calc(var(--u) * 1.05); background: #E5484D; color: #fff; border-radius: .4cqw; padding: .35cqw .7cqw; }
+  .dx-h { padding: 0 1.2cqw; font-weight: 800; font-size: calc(var(--u) * 1.5); }
+  .dx-tray { margin: .8cqw 1.2cqw 0; border-radius: .7cqw; background: rgba(5, 185, 98, .12); box-shadow: inset 0 0 0 1px rgba(5, 185, 98, .45); padding: .8cqw;
+    max-height: 0; opacity: 0; overflow: hidden; padding-block: 0; transition: max-height .5s, opacity .4s, padding .5s; }
+  .dx[data-step="4"] .dx-tray, .dx[data-step="5"] .dx-tray { max-height: 34cqw; opacity: 1; padding-block: .8cqw; }
+  .dx-tray-h { display: flex; align-items: center; gap: .6cqw; font-weight: 800; font-size: calc(var(--u) * 1.2); }
+  .dx-tray-h i { width: .9cqw; height: .9cqw; border-radius: 50%; background: var(--g); animation: dx-pulse 1.2s infinite; }
+  .dx-tray-h span { color: #8CA0BE; }
+  @keyframes dx-pulse { 50% { opacity: .3; } }
+  .dx-card { position: relative; width: 15cqw; margin-top: .7cqw; border-radius: .5cqw; overflow: hidden; background: #0b1a2e; }
+  .dx-thumb { background: #000; filter: grayscale(1); }
+  .dx-card em { position: absolute; top: .4cqw; inset-inline-start: .4cqw; font-style: normal; font-weight: 800; font-size: calc(var(--u) * .95); background: var(--g); color: #000; border-radius: .3cqw; padding: .2cqw .5cqw; }
+  .dx-card p { padding: .4cqw .6cqw 0; font-size: calc(var(--u) * .95); color: #c9d4e4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dx-add { display: block; margin: .4cqw .6cqw .6cqw; border-radius: .4cqw; background: var(--g); color: var(--n); text-align: center; font-weight: 800; font-size: calc(var(--u) * 1.05); padding: .4cqw; transition: transform .15s; }
+  .dx[data-step="5"] .dx-add { transform: scale(.92); }
+  .dx-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5cqw; padding: 1cqw 1.2cqw; }
+  .dx-grid > * { aspect-ratio: 1; border-radius: .4cqw; overflow: hidden; }
+  .dx-grid .xray { display: grid; place-items: center; background: #000; filter: grayscale(1) brightness(.8); opacity: .85; }
+  .dx-grid .xray svg { width: 160%; max-width: none; }
+  .dx-grid .mouth { position: relative; background: radial-gradient(70% 55% at 50% 60%, #7a2b2e 0%, #b8605c 55%, #e3a59b 100%); }
+  .dx-grid .mouth i { position: absolute; inset: 34% 16% 40%; border-radius: 40% 40% 30% 30%; background: repeating-linear-gradient(90deg, #f6f1ea 0 14%, #d9cfc3 14% 16%); box-shadow: 0 .3cqw .6cqw rgba(0, 0, 0, .25); }
+  .dx-grid .m2 i { inset: 30% 10% 44%; } .dx-grid .m4 { filter: hue-rotate(-8deg) saturate(.9); } .dx-grid .m4 i { inset: 38% 22% 34%; }
+  .dx-h2 { margin-top: .4cqw; font-size: calc(var(--u) * 1.3); }
+  .dx-hist { display: grid; gap: .5cqw; padding: .6cqw 1.2cqw 5cqw; }
+  .dx-hist li { display: flex; gap: .9cqw; border-radius: .5cqw; background: #0b2448; padding: .7cqw .9cqw; font-size: calc(var(--u) * 1.1); color: #c9d4e4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dx-hist time { color: #8CA0BE; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .dx-new { display: grid; place-items: center; background: #000; filter: grayscale(1); box-shadow: 0 0 0 .3cqw var(--g); width: 0; opacity: 0; transition: width .5s, opacity .5s; }
+  .dx[data-step="6"] .dx-new { width: 100%; opacity: 1; }
+  .dx-grid { grid-template-columns: auto repeat(5, 1fr); } .dx-grid > span { min-width: 0; }
+  .dx[data-step="6"] .dx-grid { grid-template-columns: repeat(6, 1fr); }
+  .dx-toast { position: absolute; bottom: 1cqw; inset-inline: 1.2cqw; padding: .8cqw 1cqw; border-radius: .6cqw; background: var(--g); color: var(--n); font-weight: 800; font-size: calc(var(--u) * 1.25);
+    opacity: 0; transform: translateY(1cqw); transition: opacity .35s, transform .35s; }
+  .dx[data-step="6"] .dx-toast { opacity: 1; transform: none; }
+
+  .dx-file { position: absolute; left: 44%; top: 30%; padding: .5cqw .8cqw; border-radius: .4cqw; background: #fff; color: #1f6feb; font-weight: 800; font-size: calc(var(--u) * 1.1); box-shadow: 0 .6cqw 1.5cqw rgba(0, 0, 0, .4); opacity: 0; }
+  .dx[data-step="3"] .dx-file { animation: dx-fly 1s cubic-bezier(.5, 0, .3, 1) forwards; }
+  @keyframes dx-fly { 0% { opacity: 0; transform: none; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(14cqw, 6cqw) scale(.7); } }
+  .dx-cur { position: absolute; width: 1.6cqw; left: 30%; top: 70%; transition: left .9s cubic-bezier(.5, 0, .2, 1), top .9s cubic-bezier(.5, 0, .2, 1); filter: drop-shadow(0 .2cqw .3cqw rgba(0, 0, 0, .5)); }
+  .dx[data-step="2"] .dx-cur, .dx[data-step="3"] .dx-cur { left: 44%; top: 15.5%; }
+  .dx[data-step="4"] .dx-cur, .dx[data-step="5"] .dx-cur { left: 63%; top: 61%; }
+  .dx[data-step="6"] .dx-cur { left: 80%; top: 80%; }
+  @media (prefers-reduced-motion: reduce) { .dx *, .dx *::before { transition: none !important; animation: none !important; } }
+  @media (max-width: 640px) { .dx-scr { grid-template-columns: 1fr; aspect-ratio: auto; } .dx-view { aspect-ratio: 2 / 1; } .dx-cur, .dx-file { display: none; } .dx-scr { --u: 2cqw; } .dx-toast { position: static; margin: 0 1.2cqw 1.2cqw; } .dx-hist { padding-bottom: 1cqw; } .dx-saved { display: none; } }
+</style>
+
+<script>
+  // the scene in six steps: the X-ray appears, Export, the file is saved and travels, it shows up in Amplify, Ajouter, in the file
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-dx]').forEach((root) => {
+    const at = (s: number) => root.setAttribute('data-step', String(s));
+    if (still || !('IntersectionObserver' in window)) { at(6); return; }
+    const play = () => [[1, 200], [2, 2300], [3, 3000], [4, 4300], [5, 6000], [6, 6600]].forEach(([s, ms]) => window.setTimeout(() => at(s), ms));
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      play();
+      // plays again every 14 s while on screen, so a visitor who arrives late still sees it
+      window.setInterval(() => { const r = root.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) { root.removeAttribute('data-step'); window.setTimeout(play, 400); } }, 14000);
+    }, { threshold: 0.35 });
+    io.observe(root);
+  });
+</script>
