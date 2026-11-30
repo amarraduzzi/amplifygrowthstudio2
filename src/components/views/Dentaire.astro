@@ -20,6 +20,7 @@ import DentClose from '../DentClose.astro';
 import DentPaper from '../DentPaper.astro';
 import DentWatch from '../DentWatch.astro';
 import DentXray from '../DentXray.astro';
+import DentLab from '../DentLab.astro';
 import SectorPrices from '../SectorPrices.astro';
 import Faq from '../Faq.astro';
 import Related from '../Related.astro';
@@ -55,6 +56,12 @@ const xray = [
   ['check', tt('La bonne radio, le bon patient'), tt('Les nouvelles radios du PC s’affichent dans le dossier ouvert. Si le nom ou le numéro du patient est dans le fichier, Amplify le signale. Rien n’entre sans un clic de l’assistante.')],
   ['shield', tt('Jamais deux fois'), tt('Une radio ajoutée est reconnue sur tous les PC du cabinet. Mise sur le mauvais patient, le gérant la retire et elle peut aller au bon dossier.')],
   ['users', tt('Installé par nous'), tt('Un petit programme Amplify sur le PC de radio, réglé en quinze minutes pendant le démarrage. Sans programme, la radio se glisse aussi dans le dossier à la main.')],
+];
+const lab = [
+  ['message', tt('Un lien, pas une application'), tt('Le labo reçoit son lien sur WhatsApp. Il l’ouvre sur son téléphone, sans compte et sans mot de passe.')],
+  ['check', tt('Il répond en un toucher'), tt('Reçu, En production, Expédié, ou un petit message. Vous le voyez sur votre écran et dans le dossier du patient.')],
+  ['camera', tt('Le scan et la teinte avec'), tt('Le fichier STL de votre scanner intra-oral, un ZIP ou un PDF, et les photos de la teinte prises au fauteuil. Le labo les télécharge.')],
+  ['shield', tt('Le nom du patient reste chez vous'), tt('Le labo voit le numéro de dossier et les initiales, jamais le nom ni le téléphone. Un nouveau lien coupe l’ancien.')],
 ];
 const quote = [
   ['tag', tt('Le devis en une minute'), tt('Vos actes et vos prix sont déjà là. Les dents, l’acte, la séance : le total se fait seul, avec la remise.')],
@@ -104,7 +111,8 @@ const faq = [
   [tt('Les rendez-vous pris sur le site sont-ils confirmés tout seuls ?'), tt('Non. La demande arrive dans l’agenda et le cabinet la confirme. Le patient ne reçoit pas de faux rendez-vous.')],
   [tt('J’ai plusieurs dentistes et plusieurs fauteuils.'), tt('C’est la formule Clinique : un agenda par fauteuil et chacun son code. Avec un seul dentiste, la formule Cabinet suffit.')],
   [tt('Chacun voit-il tout le dossier ?'), tt('Le dentiste, l’assistante et l’accueil entrent chacun avec leur code. Le gérant voit tout.')],
-  [tt('Amplify fonctionne-t-il avec Carestream ou mon logiciel de radio ?'), tt('Oui, sans rien changer à votre logiciel. Il exporte la radio dans un dossier du PC, et elle apparaît dans le dossier du patient ouvert sur Amplify. Un clic de l’assistante la range au bon patient. Nous installons le petit programme Amplify sur le PC de radio pendant le démarrage.')],
+  [tt('Amplify fonctionne-t-il avec mon logiciel de radio ?'), tt('Oui, sans rien changer à votre logiciel : Carestream, Vatech, Planmeca, Sirona, Dürr ou un autre. Il exporte la radio dans un dossier du PC, en JPEG ou en DICOM, et elle apparaît dans le dossier du patient ouvert sur Amplify. Un clic de l’assistante la range au bon patient. Nous installons le petit programme Amplify sur le PC de radio pendant le démarrage.')],
+  [tt('Comment travaille-t-on avec le prothésiste ?'), tt('Chaque labo reçoit son propre lien sur WhatsApp. Il y voit les travaux que vous lui confiez, avec les dents, la teinte, votre note, la date de retour et les fichiers (scan STL, photos), et répond en un toucher : reçu, en production, expédié. Le patient n’y apparaît que par son numéro de dossier et ses initiales.')],
   [tt('Il me faut quel matériel ?'), tt('Une tablette ou un ordinateur au cabinet, et le téléphone de l’équipe. Rien à installer pour vos patients.')],
   [tt('J’ai des milliers de dossiers papier. Par où commencer ?'), tt('Par demain. Chaque soir, l’assistante scanne le dossier des patients du lendemain, en dix minutes. En quelques semaines, vos patients actifs sont dans le système, et les anciens arrivent le jour où ils reviennent.')],
   [tt('Pouvez-vous numériser nos dossiers pour nous ?'), tt('Oui. Nous venons au cabinet et scannons vos dossiers actifs : 4 DH par dossier avec l’identité et les alertes, 9 DH avec le schéma et tous les soins passés.')],
@@ -122,6 +130,7 @@ const toc = [
   { id: 'radios', label: tt('Vos radios') },
   { id: 'papier', label: tt('Fin du papier') },
   { id: 'devis', label: tt('Devis et paiement') },
+  { id: 'labo', label: tt('Le labo') },
   { id: 'accueil', label: tt('Accueil et consentement') },
   { id: 'site', label: tt('Le site du cabinet') },
   { id: 'caisse', label: tt('Caisse et contrôle') },
@@ -224,16 +233,16 @@ const schema = [serviceSchema('Amplify Dentaire', description, abs(ROUTES.dentai
     </div>
   </section>
 
-  <!-- the X-rays of the practice's own imaging software (Carestream CS Imaging or any other), into the patient file -->
+  <!-- the X-rays of the practice's own imaging software (Carestream, Vatech, Planmeca, Sirona, Dürr… JPEG or DICOM), into the patient file -->
   <section id="radios" class="mx-auto max-w-6xl scroll-mt-20 px-4 pb-14 sm:px-6 md:pb-24" data-tf>
     <div class="grid items-end gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
       <h2 class="tf text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]"><span class="block">{tt('Gardez votre logiciel de radio.')}</span><span class="block text-green-deep">{tt('La radio arrive dans le dossier.')}</span></h2>
-      <p class="tf text-lg text-muted" style="--d:80ms">{tt('Carestream, ou tout autre logiciel de radio : vous ne changez rien. L’assistante exporte la radio, elle apparaît aussitôt dans le dossier du patient ouvert sur Amplify, et un clic la range. Fini la clé USB, la capture d’écran et la radio introuvable.')}</p>
+      <p class="tf text-lg text-muted" style="--d:80ms">{tt('Carestream, Vatech, Planmeca, Sirona ou un autre : vous ne changez rien. L’assistante exporte la radio, en JPEG ou en DICOM, elle apparaît aussitôt dans le dossier du patient ouvert sur Amplify, et un clic la range. Fini la clé USB, la capture d’écran et la radio introuvable.')}</p>
     </div>
     <!-- the X-ray corner of a practice: the panoramic and the PC, where the X-ray leaves for the file -->
     <figure class="tf relative mt-10 overflow-hidden rounded-[2.5rem]" style="--d:120ms">
       <img src="/img/photos/dent-radio-salle.webp" alt={tt('Coin radio d’un cabinet dentaire : appareil panoramique et ordinateur avec une radio à l’écran')} width="1376" height="768" loading="lazy" decoding="async" class="block aspect-[4/3] w-full object-cover object-[70%_50%] sm:aspect-[16/8]" />
-      <div class="absolute end-[4%] top-[6%] z-10 hidden sm:block"><div class="tf-float"><p class="flex items-center gap-2 rounded-full bg-paper py-1.5 pe-3.5 ps-1.5 text-sm font-semibold text-navy shadow-lg"><span class="grid size-7 place-items-center rounded-full bg-navy text-green"><Icon name="camera" class="size-4" /></span>{tt('Radio exportée en JPEG')}</p></div></div>
+      <div class="absolute end-[4%] top-[6%] z-10 hidden sm:block"><div class="tf-float"><p class="flex items-center gap-2 rounded-full bg-paper py-1.5 pe-3.5 ps-1.5 text-sm font-semibold text-navy shadow-lg"><span class="grid size-7 place-items-center rounded-full bg-navy text-green"><Icon name="camera" class="size-4" /></span>{tt('Radio exportée en JPEG ou DICOM')}</p></div></div>
       <div class="absolute bottom-[6%] start-[4%] z-10"><div class="tf-float" style="--d:1200ms"><p class="flex items-center gap-2 rounded-full bg-green py-1.5 pe-3.5 ps-3 text-[0.75rem] font-semibold text-navy shadow-lg sm:text-sm"><span class="sl-live size-2 rounded-full bg-navy"></span>{tt('Dans le dossier de Youssef en un clic')}</p></div></div>
     </figure>
     <div class="tf mt-8" style="--d:140ms"><DentXray /></div>
@@ -244,7 +253,7 @@ const schema = [serviceSchema('Amplify Dentaire', description, abs(ROUTES.dentai
           <li class="tf" style={`--d:${i * 90 + 100}ms`}><span class="grid size-11 place-items-center rounded-2xl bg-mint text-green-deep"><Icon name={ic as 'clock'} class="size-5" /></span><b class="mt-3 block text-lg">{h}</b><span class="text-muted">{x}</span></li>))}
       </ul>
     </div>
-    <p class="tf mt-8 max-w-3xl text-sm text-muted">{tt('Fonctionne avec tout logiciel de radio qui exporte ses images en JPEG ou PNG dans un dossier du PC, dont Carestream (CS Imaging). Le PC doit être sous Windows. Les radios restent aussi dans votre logiciel de radio.')}</p>
+    <p class="tf mt-8 max-w-3xl text-sm text-muted">{tt('Fonctionne avec tout logiciel de radio qui exporte ses images dans un dossier du PC, en JPEG, PNG ou DICOM : Carestream (CS Imaging), Vatech (EzDent-i), Planmeca (Romexis), Dentsply Sirona (Sidexis), Dürr (VistaSoft). Le DICOM compressé en JPEG 2000 n’est pas lu : exportez alors en JPEG. Le PC doit être sous Windows. Les radios restent aussi dans votre logiciel de radio.')}</p>
   </section>
 
   <!-- from paper to the system: tomorrow's files, taking them over, the progress, and the service that does it for you -->
@@ -292,6 +301,31 @@ const schema = [serviceSchema('Amplify Dentaire', description, abs(ROUTES.dentai
       {quote.map(([ic, h, x], i) => (
         <li class="tf" style={`--d:${i * 90 + 100}ms`}><span class="grid size-11 place-items-center rounded-2xl bg-mint text-green-deep"><Icon name={ic as 'clock'} class="size-5" /></span><b class="mt-3 block text-lg">{h}</b><span class="text-muted">{x}</span></li>))}
     </ul>
+  </section>
+
+  <!-- the prosthetics lab: its own link, it answers by itself, the scan and the shade go along -->
+  <section id="labo" class="mx-auto max-w-6xl scroll-mt-20 px-4 pb-14 sm:px-6 md:pb-24" data-tf>
+    <div>
+      <div class="grid items-end gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+        <h2 class="tf text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]"><span class="block">{tt('Où en est la couronne ?')}</span><span class="block text-green-deep">{tt('Le labo vous le dit lui-même.')}</span></h2>
+        <p class="tf text-lg text-muted" style="--d:80ms">{tt('Chaque prothésiste reçoit son lien. Il voit vos travaux, télécharge le scan et la teinte, et répond en un toucher. Plus d’appels pour savoir si la couronne est prête, plus de patient assis au fauteuil alors que son travail n’est pas revenu.')}</p>
+      </div>
+      <!-- the lab's bench: the crown being finished, the phone that tells the practice -->
+      <figure class="tf relative mt-10 overflow-hidden rounded-[2.5rem]" style="--d:120ms">
+        <img src="/img/photos/dent-labo-atelier.webp" alt={tt('Établi d’un laboratoire de prothèse dentaire : un prothésiste finit une couronne, son téléphone posé à côté')} width="1376" height="768" loading="lazy" decoding="async" class="block aspect-[4/3] w-full object-cover object-[72%_50%] sm:aspect-[16/8]" />
+        <div class="absolute end-[4%] top-[6%] z-10 hidden sm:block"><div class="tf-float"><p class="flex items-center gap-2 rounded-full bg-paper py-1.5 pe-3.5 ps-1.5 text-sm font-semibold text-navy shadow-lg"><span class="grid size-7 place-items-center rounded-full bg-navy text-green"><Icon name="camera" class="size-4" /></span>{tt('Scan STL et teinte A2 reçus')}</p></div></div>
+        <div class="absolute bottom-[6%] start-[4%] z-10"><div class="tf-float" style="--d:1200ms"><p class="flex items-center gap-2 rounded-full bg-green py-1.5 pe-3.5 ps-3 text-[0.75rem] font-semibold text-navy shadow-lg sm:text-sm"><span class="sl-live size-2 rounded-full bg-navy"></span>{tt('Couronne 36 : en production')}</p></div></div>
+      </figure>
+      <div class="tf mt-10" style="--d:140ms"><DentLab /></div>
+      <div class="mt-12 grid items-center gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-14">
+        <img src="/img/photos/dent-labo-telephone.webp" alt={tt('Le prothésiste indique au cabinet que le travail est en production')} width="896" height="1200" loading="lazy" decoding="async" class="tf block aspect-[4/3] w-full rounded-[2rem] object-cover object-[50%_45%] lg:aspect-[3/4]" />
+        <ul class="grid gap-8 sm:grid-cols-2">
+          {lab.map(([ic, h, x], i) => (
+            <li class="tf" style={`--d:${i * 90 + 100}ms`}><span class="grid size-11 place-items-center rounded-2xl bg-mint text-green-deep"><Icon name={ic as 'clock'} class="size-5" /></span><b class="mt-3 block text-lg">{h}</b><span class="text-muted">{x}</span></li>))}
+        </ul>
+      </div>
+      <p class="tf mt-8 max-w-3xl text-sm text-muted">{tt('Avec ou sans le lien, le cabinet suit chaque travail : à envoyer, au labo, revenu, posé. Un retard passe en rouge, et Amplify prévient si le rendez-vous de pose tombe avant le retour du labo.')}</p>
+    </div>
   </section>
 
   <!-- reception and consent: the QR, the questionnaire and the signature on the patient's phone -->

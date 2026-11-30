@@ -1,0 +1,154 @@
+---
+// The lab's own link, played live. On the left the practice's lab board in Amplify: a zirconia crown for tooth 36 is
+// "Au labo". On the right the lab's phone: the link the practice sent on WhatsApp opens the lab's page (file number and
+// initials only, the shade, the note, the scan and the shade photo to download). The lab taps "Reçu", then "En production":
+// the practice's board follows by itself, and the line lands in the patient's file. No call, no "where is my crown?".
+// Plays once in view, again every 15 s while on screen; reduced motion: the finished scene. Demo practice and lab, invented.
+import { tr, langOf } from '../i18n/t';
+const tt = tr(langOf(Astro.url));
+const STEPS = [tt('Reçu'), tt('En production'), tt('Expédié')];
+---
+<div class="dl" data-dl>
+  <div class="dl-stage">
+    <!-- the practice: Amplify, the lab board -->
+    <div class="dl-pc">
+      <div class="dl-scr" dir="ltr">
+        <div class="dl-bar"><i class="dl-logo"></i><b>Amplify Dentaire</b><span>{tt('Travaux de labo')}</span></div>
+        <div class="dl-cols">
+          <div class="dl-col"><p class="dl-ch"><i class="c1"></i>{tt('À envoyer')} <span>1</span></p>
+            <div class="dl-job dl-dim"><b>Salma Idrissi</b><small>{tt('Gouttière')}</small></div></div>
+          <div class="dl-col"><p class="dl-ch"><i class="c2"></i>{tt('Au labo')} <span>2</span></p>
+            <div class="dl-job dl-main">
+              <b>Youssef Benali <em>00142</em></b>
+              <small>{tt('Couronne zircone')} · 36 · A2</small>
+              <small class="dl-mute">Labo Atlas · {tt('retour jeu. 4 déc.')}</small>
+              <p class="dl-ans dl-a1">✓ {tt('Reçu par le labo')} <span>09:12</span></p>
+              <p class="dl-ans dl-a2">✓ {tt('En production')} <span>10:40</span></p>
+              <p class="dl-msg">“{tt('Essayage armature possible mercredi')}”</p>
+              <span class="dl-clip">📎 2</span>
+            </div>
+            <div class="dl-job dl-dim"><b>Karim Alaoui</b><small>{tt('Bridge')} · 14-16</small></div></div>
+          <div class="dl-col dl-hide-sm"><p class="dl-ch"><i class="c3"></i>{tt('Revenus')} <span>1</span></p>
+            <div class="dl-job dl-dim"><b>Nadia Berrada</b><small>{tt('Facette')} · 11</small></div></div>
+        </div>
+        <p class="dl-toast">Labo Atlas : {tt('en production')} · {tt('Couronne zircone')} 36</p>
+      </div>
+    </div>
+
+    <!-- the lab: its phone, the page from the practice's link -->
+    <div class="dl-phone">
+      <div class="dl-ph">
+        <p class="dl-wa"><b>Cabinet Dr Benjelloun</b><span>{tt('Voici l’espace de nos travaux.')}</span><u>menu.amplify…/?labo=…</u></p>
+        <div class="dl-page">
+          <p class="dl-eye">{tt('Espace labo')} · Labo Atlas</p>
+          <p class="dl-h1">{tt('2 travaux en cours')}</p>
+          <div class="dl-card">
+            <small dir="ltr">{tt('Dossier')} 00142 · Y.B.</small>
+            <p class="dl-kind">{tt('Couronne zircone')}</p>
+            <p class="dl-sub">{tt('Dents')} 36 · {tt('Teinte')} A2</p>
+            <p class="dl-note">« {tt('Épaulement net, contact serré')} »</p>
+            <div class="dl-files"><span class="dl-f">scan-36.stl</span><span class="dl-shade"><i></i><i></i><i></i></span></div>
+            <ol class="dl-steps">{STEPS.map((s, i) => <li class={`s${i + 1}`}><span>✓</span>{s}</li>)}</ol>
+          </div>
+        </div>
+        <span class="dl-tap" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .dl { --g: #05B962; --n: #020F20; --amber: #c8902e; }
+  .dl-stage { position: relative; display: grid; grid-template-columns: 1fr 15rem; align-items: end; gap: 2rem; }
+  .dl-pc { border-radius: 1.2rem; background: #0B1422; padding: .7rem; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .55); }
+  .dl-scr { --u: 1cqw; container-type: inline-size; position: relative; aspect-ratio: 16 / 7.6; border-radius: .7rem; overflow: hidden; background: #071B36; color: #ECF2FA; font-size: calc(var(--u) * 1.5); }
+  .dl-bar { display: flex; align-items: center; gap: .8cqw; padding: 1cqw 1.4cqw; background: #020F20; white-space: nowrap; }
+  .dl-bar span { margin-inline-start: auto; color: #8CA0BE; }
+  .dl-logo { width: 1.4cqw; height: 1.4cqw; border-radius: .3cqw; background: var(--g); }
+  .dl-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2cqw; padding: 1.4cqw; }
+  .dl-col { border-radius: 1cqw; background: #0b2448; padding: 1cqw; min-width: 0; }
+  .dl-ch { display: flex; align-items: center; gap: .7cqw; font-weight: 800; font-size: calc(var(--u) * 1.7); margin-bottom: 1cqw; }
+  .dl-ch i { width: 1cqw; height: 1cqw; border-radius: 50%; } .dl-ch .c1 { background: #5aa9ff; } .dl-ch .c2 { background: var(--amber); } .dl-ch .c3 { background: var(--g); }
+  .dl-ch span { color: #8CA0BE; }
+  .dl-job { position: relative; display: grid; gap: .3cqw; border-radius: .8cqw; background: #12305a; padding: 1cqw; margin-bottom: .9cqw; }
+  .dl-job b { font-size: calc(var(--u) * 1.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dl-job em { font-style: normal; color: #8CA0BE; font-weight: 700; font-size: calc(var(--u) * 1.2); }
+  .dl-job small { color: #c9d4e4; font-size: calc(var(--u) * 1.25); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dl-job .dl-mute { color: #8CA0BE; }
+  .dl-dim { opacity: .55; }
+  .dl-main { box-shadow: inset 0 0 0 .2cqw rgba(5, 185, 98, 0); transition: box-shadow .4s; }
+  .dl[data-step="3"] .dl-main, .dl[data-step="5"] .dl-main { box-shadow: inset 0 0 0 .25cqw var(--g); }
+  .dl-ans, .dl-msg { font-weight: 800; font-size: calc(var(--u) * 1.25); color: var(--g); max-height: 0; opacity: 0; overflow: hidden; transition: max-height .4s, opacity .4s; }
+  .dl-ans span { color: #8CA0BE; font-weight: 600; }
+  .dl-msg { color: #ECF2FA; font-weight: 600; font-style: italic; }
+  .dl[data-step="3"] .dl-a1, .dl[data-step="4"] .dl-a1, .dl[data-step="5"] .dl-a1, .dl[data-step="6"] .dl-a1,
+  .dl[data-step="5"] .dl-a2, .dl[data-step="6"] .dl-a2, .dl[data-step="5"] .dl-msg, .dl[data-step="6"] .dl-msg { max-height: 4cqw; opacity: 1; }
+  .dl-clip { position: absolute; top: 1cqw; inset-inline-end: 1cqw; font-size: calc(var(--u) * 1.2); font-weight: 800; color: var(--g); }
+  .dl-toast { position: absolute; bottom: 1.4cqw; inset-inline: 1.4cqw; padding: 1cqw 1.2cqw; border-radius: .8cqw; background: var(--g); color: var(--n); font-weight: 800;
+    opacity: 0; transform: translateY(1cqw); transition: opacity .35s, transform .35s; }
+  .dl[data-step="5"] .dl-toast { opacity: 1; transform: none; }
+
+  .dl-phone { justify-self: center; width: 15rem; border-radius: 2.2rem; background: #0B1422; padding: .55rem; box-shadow: 0 40px 70px -25px rgba(0, 0, 0, .55); transform: translateY(1rem); }
+  .dl-ph { position: relative; height: 23rem; border-radius: 1.75rem; overflow: hidden; background: #f4efe6; color: #1d2a2a; font-size: .8rem; }
+  .dl-wa { position: absolute; inset: 0; z-index: 2; display: grid; align-content: start; gap: .4rem; padding: 2.8rem .8rem; background: #e7dfd3; font-size: .78rem; transition: opacity .4s, transform .4s; }
+  .dl-wa b { display: block; font-size: .72rem; color: #0e3b3a; padding: 0 .3rem; }
+  .dl-wa span, .dl-wa u { display: block; background: #fff; border-radius: .7rem; padding: .5rem .65rem; box-shadow: 0 1px 1px rgba(0, 0, 0, .08); }
+  .dl-wa u { color: #1f6feb; word-break: break-all; }
+  .dl[data-step="2"] .dl-wa, .dl[data-step="3"] .dl-wa, .dl[data-step="4"] .dl-wa, .dl[data-step="5"] .dl-wa, .dl[data-step="6"] .dl-wa { opacity: 0; transform: translateY(-1rem); pointer-events: none; }
+  .dl-page { padding: 1.6rem .9rem 1rem; }
+  .dl-eye { font-size: .65rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #0e3b3a; opacity: .7; }
+  .dl-h1 { margin-top: .2rem; font-family: var(--font-display, Georgia, serif); font-size: 1.5rem; line-height: 1.05; }
+  .dl-card { margin-top: .9rem; border-top: 2px solid #1d2a2a; padding-top: .7rem; }
+  .dl-card small { color: #6b6257; }
+  .dl-kind { font-family: var(--font-display, Georgia, serif); font-size: 1.15rem; line-height: 1.1; }
+  .dl-sub { font-weight: 700; margin-top: .15rem; }
+  .dl-note { margin-top: .45rem; border-inline-start: 3px solid var(--amber); padding-inline-start: .5rem; font-style: italic; font-size: .72rem; }
+  .dl-files { display: flex; gap: .4rem; margin-top: .6rem; }
+  .dl-f { flex: 1; border-block: 1px solid rgba(0, 0, 0, .12); padding: .35rem 0; font-weight: 700; font-size: .7rem; }
+  .dl-f::before { content: '⬇ '; color: #0e3b3a; }
+  .dl-shade { display: flex; gap: 2px; align-items: end; padding: .2rem; background: #ddd5c9; border-radius: 3px; }
+  .dl-shade i { width: .45rem; height: 1.2rem; border-radius: 0 0 40% 40%; background: linear-gradient(#f6f0e2, #e6d6b6); }
+  .dl-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: .3rem; margin-top: .8rem; }
+  .dl-steps li { display: grid; place-items: center; gap: .1rem; height: 3rem; border-top: 3px solid rgba(0, 0, 0, .12); font-size: .62rem; font-weight: 800; text-align: center; color: #9a9187; transition: color .3s, border-color .3s, background .3s; }
+  .dl-steps li span { opacity: 0; color: #0a7a46; transition: opacity .3s; }
+  .dl-steps .s1 { border-color: #1d2a2a; color: #1d2a2a; background: rgba(0, 0, 0, .04); }
+  .dl[data-step="3"] .s1, .dl[data-step="4"] .s1, .dl[data-step="5"] .s1, .dl[data-step="6"] .s1 { border-color: #0a7a46; color: #0a7a46; background: none; }
+  .dl[data-step="3"] .s1 span, .dl[data-step="4"] .s1 span, .dl[data-step="5"] .s1 span, .dl[data-step="6"] .s1 span { opacity: 1; }
+  .dl[data-step="3"] .s2, .dl[data-step="4"] .s2 { border-color: #1d2a2a; color: #1d2a2a; background: rgba(0, 0, 0, .04); }
+  .dl[data-step="5"] .s2, .dl[data-step="6"] .s2 { border-color: #0a7a46; color: #0a7a46; }
+  .dl[data-step="5"] .s2 span, .dl[data-step="6"] .s2 span { opacity: 1; }
+  .dl[data-step="5"] .s3, .dl[data-step="6"] .s3 { border-color: #1d2a2a; color: #1d2a2a; background: rgba(0, 0, 0, .04); }
+  /* the lab's finger */
+  .dl-tap { position: absolute; z-index: 3; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: rgba(5, 185, 98, .35); box-shadow: 0 0 0 2px rgba(5, 185, 98, .8);
+    left: 60%; top: 40%; opacity: 0; transform: scale(.6); transition: left .7s cubic-bezier(.5, 0, .2, 1), top .7s cubic-bezier(.5, 0, .2, 1), opacity .3s, transform .2s; }
+  .dl[data-step="1"] .dl-tap { left: 40%; top: 37%; opacity: 1; transform: scale(1); }
+  .dl[data-step="2"] .dl-tap, .dl[data-step="3"] .dl-tap { left: 12%; top: 86%; opacity: 1; transform: scale(1); }
+  .dl[data-step="3"] .dl-tap { transform: scale(.75); }
+  .dl[data-step="4"] .dl-tap, .dl[data-step="5"] .dl-tap { left: 42%; top: 86%; opacity: 1; transform: scale(1); }
+  .dl[data-step="5"] .dl-tap { transform: scale(.75); }
+  .dl[data-step="6"] .dl-tap { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .dl *, .dl *::before { transition: none !important; animation: none !important; } }
+  @media (max-width: 760px) {
+    .dl-stage { grid-template-columns: 1fr; gap: 1.5rem; }
+    .dl-scr { --u: 1.8cqw; aspect-ratio: auto; } .dl-cols { grid-template-columns: 1fr 1fr; } .dl-hide-sm { display: none; }
+    .dl-toast { position: static; margin: 0 1.4cqw 1.4cqw; }
+    .dl-phone { transform: none; }
+  }
+</style>
+
+<script>
+  // the scene: the WhatsApp link opens the lab's page, "Reçu" (the practice sees it), "En production" with a message
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-dl]').forEach((root) => {
+    const at = (s: number) => root.setAttribute('data-step', String(s));
+    if (still || !('IntersectionObserver' in window)) { at(6); return; }
+    const play = () => [[1, 300], [2, 1600], [3, 3200], [4, 5200], [5, 6400], [6, 10500]].forEach(([s, ms]) => window.setTimeout(() => at(s), ms));
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      play();
+      window.setInterval(() => { const r = root.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) { root.removeAttribute('data-step'); window.setTimeout(play, 400); } }, 15000);
+    }, { threshold: 0.35 });
+    io.observe(root);
+  });
+</script>
