@@ -478,6 +478,10 @@ export const dentaireEn: Record<string, string> = {
   "Ce patient ?": "This patient?",
   "Ajouter": "Add",
   "1 radio ajoutée au dossier": "1 X-ray added to the file",
+  "Coin radio d’un cabinet dentaire : appareil panoramique et ordinateur avec une radio à l’écran": "X-ray corner of a dental practice: panoramic unit and a computer with an X-ray on screen",
+  "Radio exportée en JPEG": "X-ray exported as JPEG",
+  "Dans le dossier de Youssef en un clic": "In Youssef’s file in one click",
+  "L’assistante ajoute la radio au dossier du patient": "The assistant adds the X-ray to the patient file",
 };
 export const dentaireAr: Record<string, string> = {
   "Accueil d’un centre dentaire avec banquette et fauteuil au fond": "استقبال مركز لطب الأسنان مع أريكة وكرسي العلاج في الخلف",
@@ -957,4 +961,8 @@ export const dentaireAr: Record<string, string> = {
   "Ce patient ?": "هاد المريض؟",
   "Ajouter": "زيد",
   "1 radio ajoutée au dossier": "راديو وحدة تزادت للملف",
+  "Coin radio d’un cabinet dentaire : appareil panoramique et ordinateur avec une radio à l’écran": "ركن الراديو ف عيادة الأسنان: جهاز البانوراميك والحاسوب فيه راديو",
+  "Radio exportée en JPEG": "الراديو تصدّرات ب JPEG",
+  "Dans le dossier de Youssef en un clic": "ف الملف ديال يوسف بكليك وحدة",
+  "L’assistante ajoute la radio au dossier du patient": "المساعدة كتزيد الراديو لملف المريض",
 };

@@ -230,11 +230,20 @@ const schema = [serviceSchema('Amplify Dentaire', description, abs(ROUTES.dentai
       <h2 class="tf text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]"><span class="block">{tt('Gardez votre logiciel de radio.')}</span><span class="block text-green-deep">{tt('La radio arrive dans le dossier.')}</span></h2>
       <p class="tf text-lg text-muted" style="--d:80ms">{tt('Carestream, ou tout autre logiciel de radio : vous ne changez rien. L’assistante exporte la radio, elle apparaît aussitôt dans le dossier du patient ouvert sur Amplify, et un clic la range. Fini la clé USB, la capture d’écran et la radio introuvable.')}</p>
     </div>
-    <div class="tf mt-10" style="--d:140ms"><DentXray /></div>
-    <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {xray.map(([ic, h, x], i) => (
-        <li class="tf" style={`--d:${i * 90 + 100}ms`}><span class="grid size-11 place-items-center rounded-2xl bg-mint text-green-deep"><Icon name={ic as 'clock'} class="size-5" /></span><b class="mt-3 block text-lg">{h}</b><span class="text-muted">{x}</span></li>))}
-    </ul>
+    <!-- the X-ray corner of a practice: the panoramic and the PC, where the X-ray leaves for the file -->
+    <figure class="tf relative mt-10 overflow-hidden rounded-[2.5rem]" style="--d:120ms">
+      <img src="/img/photos/dent-radio-salle.webp" alt={tt('Coin radio d’un cabinet dentaire : appareil panoramique et ordinateur avec une radio à l’écran')} width="1376" height="768" loading="lazy" decoding="async" class="block aspect-[4/3] w-full object-cover object-[70%_50%] sm:aspect-[16/8]" />
+      <div class="absolute end-[4%] top-[6%] z-10 hidden sm:block"><div class="tf-float"><p class="flex items-center gap-2 rounded-full bg-paper py-1.5 pe-3.5 ps-1.5 text-sm font-semibold text-navy shadow-lg"><span class="grid size-7 place-items-center rounded-full bg-navy text-green"><Icon name="camera" class="size-4" /></span>{tt('Radio exportée en JPEG')}</p></div></div>
+      <div class="absolute bottom-[6%] start-[4%] z-10"><div class="tf-float" style="--d:1200ms"><p class="flex items-center gap-2 rounded-full bg-green py-1.5 pe-3.5 ps-3 text-[0.75rem] font-semibold text-navy shadow-lg sm:text-sm"><span class="sl-live size-2 rounded-full bg-navy"></span>{tt('Dans le dossier de Youssef en un clic')}</p></div></div>
+    </figure>
+    <div class="tf mt-8" style="--d:140ms"><DentXray /></div>
+    <div class="mt-12 grid items-center gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-14">
+      <img src="/img/photos/dent-radio-souris.webp" alt={tt('L’assistante ajoute la radio au dossier du patient')} width="896" height="1200" loading="lazy" decoding="async" class="tf block aspect-[4/3] w-full rounded-[2rem] object-cover object-[50%_75%] lg:aspect-[3/4]" />
+      <ul class="grid gap-8 sm:grid-cols-2">
+        {xray.map(([ic, h, x], i) => (
+          <li class="tf" style={`--d:${i * 90 + 100}ms`}><span class="grid size-11 place-items-center rounded-2xl bg-mint text-green-deep"><Icon name={ic as 'clock'} class="size-5" /></span><b class="mt-3 block text-lg">{h}</b><span class="text-muted">{x}</span></li>))}
+      </ul>
+    </div>
     <p class="tf mt-8 max-w-3xl text-sm text-muted">{tt('Fonctionne avec tout logiciel de radio qui exporte ses images en JPEG ou PNG dans un dossier du PC, dont Carestream (CS Imaging). Le PC doit être sous Windows. Les radios restent aussi dans votre logiciel de radio.')}</p>
   </section>
 
