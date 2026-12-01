@@ -12,6 +12,7 @@ import Faq from '../Faq.astro';
 import LogoBand from '../LogoBand.astro';
 import ZaynaProof from '../ZaynaProof.astro';
 import LeakCalc from '../LeakCalc.astro';
+import CaseBaFares from '../CaseBaFares.astro';
 import PartnerChain from '../PartnerChain.astro';
 import DeliveryBand from '../DeliveryBand.astro';
 import { SITE, CONTACT } from '../../config';
@@ -287,6 +288,9 @@ const img = (k: string) => `/img/hanout-${k}-${lang === 'ar' ? 'ar' : 'fr'}.webp
 
   <!-- PARTNER: the trade's system, the site, the clients, drawn as a chain (PartnerChain.astro) -->
   <PartnerChain partner={partner} />
+
+  <!-- CASE: Ba Fares, a story that travelled without paid ads (CaseBaFares.astro) -->
+  <CaseBaFares where="home" />
 
   <!-- METHOD: we come by, we set up, we train, we stay -->
   <section id="methode" class="scroll-mt-20 px-4 pb-14 sm:px-6 md:pb-24" data-tf>

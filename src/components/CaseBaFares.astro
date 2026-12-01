@@ -1,0 +1,127 @@
+---
+// Client case: Ba Fares (Rabat, since 1957). A storytelling concept for social media: the first video, with no
+// money paid to Instagram and no influencer, passed 179 000 views and is still climbing. Shown on the marketing
+// page (right after the convictions: "Zéro vue achetée") and on the home page (after the partner chain).
+// The views are not sold as the goal: they show that a true concept travels on its own.
+// Update VIEWS and AT when the number moves. Images: screenshots of the reel and its cover (replace with the
+// original video frames when available, same file names).
+import Device from './Device.astro';
+import WaButton from './WaButton.astro';
+import { tr, langOf } from '../i18n/t';
+import { ROUTES } from '../i18n/routes';
+interface Props { where: 'home' | 'marketing' }
+const { where } = Astro.props;
+const lang = langOf(Astro.url);
+const tt = tr(lang);
+const VIEWS = 179000;
+const AT = 'Au 1er décembre 2026';
+const fmt = (n: number) => n.toLocaleString('fr-FR').replace(/[  ]/g, ' ');
+const wa = 'Bonjour, je voudrais raconter l’histoire de mon commerce avec Amplify.';
+const stats = [['0', 'payés à Instagram', 'DH'], ['0', 'influenceur', ''], ['1957', 'une histoire vraie', '']];
+---
+<section id="ba-fares" class="scroll-mt-20 px-4 py-14 sm:px-6 md:py-24" data-bf>
+  <div class="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-navy p-6 text-white md:p-12">
+    <span class="sl-blob sl-blob-a" aria-hidden="true"></span>
+    <span class="bf-sun" aria-hidden="true"></span>
+
+    <div class="grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14">
+      <div>
+        <p class="bf-in inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-sm font-semibold ring-1 ring-white/15"><span class="size-2 rounded-full bg-[#F5C343]"></span>Cas client : Ba Fares, Rabat</p>
+        <h2 class="bf-in mt-5 text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]" style="--d:100ms"><span class="block">Une histoire.</span><span class="block text-green">Zéro dirham de pub.</span></h2>
+        <p class="bf-in mt-5 max-w-xl text-lg text-white/75" style="--d:200ms">Ba Fares sert Rabat depuis 1957. Nous n’avons pas filmé un plat de plus : nous avons raconté son histoire. Une première vidéo, sans payer Instagram, sans influenceur. Rabat l’a partagée.</p>
+
+        <ul class="mt-8 grid grid-cols-3 gap-2 sm:gap-3">
+          {stats.map(([n, l, u], k) => (
+            <li class="bf-in rounded-[1.3rem] bg-white/[0.06] p-3 ring-1 ring-white/10 sm:p-4" style={`--d:${300 + k * 100}ms`}>
+              <p class={`display text-3xl leading-none sm:text-5xl ${k === 2 ? 'text-[#F5C343]' : 'text-green'}`} dir="ltr">{n}{u && <span class="ms-1 text-xl sm:text-2xl">{u}</span>}</p>
+              <p class="mt-1.5 text-[0.8rem] leading-snug text-white/70 sm:text-sm">{l}</p>
+            </li>
+          ))}
+        </ul>
+
+        <p class="bf-in mt-6 rounded-2xl bg-white/[0.07] p-4 text-white/85 ring-1 ring-green/35" style="--d:600ms">Les vues ne sont pas le but. Elles sont venues toutes seules, parce que le concept est vrai. Le but reste le même : des clients au comptoir.</p>
+
+        <div class="bf-in mt-7 flex flex-wrap items-center gap-3" style="--d:700ms">
+          <WaButton text={wa} label={tt('Racontons votre histoire')} where={`bafares-${where}`} class="whitespace-nowrap px-6 text-base sm:px-7 sm:text-lg" />
+          {where === 'home' && <a href={ROUTES.marketing[lang]} class="inline-flex min-h-12 items-center whitespace-nowrap rounded-full px-5 text-base font-semibold sm:text-lg ring-1 ring-white/25 hover:bg-white/10">Voir Amplify Clients</a>}
+        </div>
+      </div>
+
+      <!-- the reel on a phone, its cover behind it, and the counter -->
+      <div class="bf-stage relative mx-auto aspect-[1/1.32] w-full max-w-[30rem] sm:aspect-[1/1.08]" aria-hidden="true">
+        <div class="bf-cover absolute start-0 top-[8%] w-[46%]">
+          <div class="relative overflow-hidden rounded-[1.2rem] ring-1 ring-white/15 shadow-[0_30px_60px_-30px_rgba(0,0,0,.8)]">
+            <img src="/img/cases/bafares-cover.webp" alt="" width="273" height="400" loading="lazy" decoding="async" class="block h-auto w-full" />
+            <p class="absolute top-2 start-2 flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 text-xs font-bold text-white backdrop-blur" dir="ltr"><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-bf-k>0</span></p>
+          </div>
+        </div>
+
+        <div class="bf-phone absolute end-[2%] top-0 w-[54%]">
+          <Device kind="phone" w={600} h={1298} screenBg="#000">
+            <div slot="screen" class="bf-reel relative aspect-[9/17.5] overflow-hidden bg-black">
+              <img src="/img/cases/bafares-reel.webp" alt="" width="372" height="637" loading="lazy" decoding="async" class="bf-kb absolute inset-0 size-full object-cover" />
+              <span class="bf-prog" aria-hidden="true"><i></i></span>
+              <span class="bf-wave"><i></i><i></i><i></i><i></i></span>
+            </div>
+          </Device>
+        </div>
+
+        <div class="bf-count absolute bottom-0 start-[4%] z-10">
+          <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-navy/60"><span class="bf-live size-2 rounded-full bg-[#E5484D]"></span>Vues sur la première vidéo</p>
+          <p class="mt-1 display text-[2.6rem] leading-none tabular-nums text-navy sm:text-6xl" dir="ltr"><span data-bf-n data-to={VIEWS}>{fmt(VIEWS)}</span></p>
+          <p class="mt-1.5 text-sm font-semibold text-green-deep">Et ça monte encore.</p><p class="text-xs text-navy/55">{AT}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .bf-sun { position: absolute; z-index: -1; inset-inline-end: -12%; bottom: -30%; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(245, 195, 67, .32), transparent); pointer-events: none; }
+  .js [data-bf] .bf-in { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .7s cubic-bezier(.2, .9, .25, 1); transition-delay: var(--d, 0ms); }
+  .js [data-bf].in .bf-in { opacity: 1; transform: none; }
+  .js [data-bf] .bf-phone { opacity: 0; transform: translateY(40px) rotate(4deg); transition: opacity .7s .2s, transform .9s .2s cubic-bezier(.2, .9, .3, 1.1); }
+  .js [data-bf] .bf-cover { opacity: 0; transform: translateX(30px) rotate(0deg); transition: opacity .7s .5s, transform .9s .5s cubic-bezier(.2, .9, .3, 1.1); }
+  .js [data-bf] .bf-count { opacity: 0; transform: translateY(20px) scale(.95); transition: opacity .5s .9s, transform .7s .9s cubic-bezier(.3, 1.4, .5, 1); }
+  .js [data-bf].in .bf-phone { opacity: 1; transform: rotate(3deg); }
+  .js [data-bf].in .bf-cover { opacity: 1; transform: rotate(-6deg); }
+  .js [data-bf].in .bf-count { opacity: 1; transform: none; }
+  .bf-count { padding: 1rem 1.2rem 1.1rem; border-radius: 1.4rem; background: #FFFDF8; box-shadow: 0 30px 60px -25px rgba(0, 0, 0, .7), 0 0 0 .2rem #05B962; }
+  .bf-live { animation: bf-live 1.4s ease-in-out infinite; }
+  @keyframes bf-live { 50% { opacity: .35; } }
+  [data-bf].in .bf-kb { animation: bf-kb 12s ease-in-out infinite alternate; }
+  @keyframes bf-kb { from { transform: scale(1); } to { transform: scale(1.12) translateY(-2%); } }
+  .bf-prog { position: absolute; inset: .5em .6em auto; height: 3px; border-radius: 9px; background: rgba(255, 255, 255, .35); overflow: hidden; }
+  .bf-prog i { display: block; height: 100%; width: 0; background: #fff; }
+  [data-bf].in .bf-prog i { animation: bf-prog 12s linear infinite; }
+  @keyframes bf-prog { to { width: 100%; } }
+  .bf-wave { position: absolute; bottom: .9em; inset-inline-end: .8em; display: flex; align-items: flex-end; gap: 2px; height: 14px; }
+  .bf-wave i { width: 3px; height: 30%; border-radius: 2px; background: #fff; }
+  [data-bf].in .bf-wave i { animation: bf-wave .9s ease-in-out infinite alternate; } .bf-wave i:nth-child(2) { animation-delay: .2s !important; } .bf-wave i:nth-child(3) { animation-delay: .4s !important; } .bf-wave i:nth-child(4) { animation-delay: .1s !important; }
+  @keyframes bf-wave { to { height: 100%; } }
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-bf] .bf-in, .js [data-bf] .bf-phone, .js [data-bf] .bf-cover, .js [data-bf] .bf-count { opacity: 1; transition: none; }
+    [data-bf] *, .bf-live { animation: none !important; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-bf]').forEach((root) => {
+    const n = root.querySelector<HTMLElement>('[data-bf-n]')!, k = root.querySelector<HTMLElement>('[data-bf-k]')!;
+    const to = Number(n.dataset.to);
+    const fmt = (v: number) => Math.round(v).toLocaleString('fr-FR').replace(/[  ]/g, ' ');
+    const short = (v: number) => `${Math.floor(v / 1000)}K`;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const run = () => {
+      root.classList.add('in');
+      if (still) { n.textContent = fmt(to); k.textContent = short(to); return; }
+      n.textContent = '0'; k.textContent = '0';
+      const t0 = performance.now() + 900, dur = 2200;
+      const f = (t: number) => { const p = Math.max(0, Math.min(1, (t - t0) / dur)); const v = to * (1 - Math.pow(1 - p, 4)); n.textContent = fmt(v); k.textContent = short(v); if (p < 1) requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    };
+    if (!('IntersectionObserver' in window)) { run(); return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { run(); io.disconnect(); } }, { threshold: 0.3 });
+    io.observe(root);
+  });
+</script>
