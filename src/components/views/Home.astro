@@ -28,7 +28,7 @@ const t = copy(lang);
 const c = t.home;
 const wa = tt('Bonjour, je voudrais un diagnostic gratuit pour mon commerce.');
 const faq = [
-  ['Pour quels commerces ?', 'Restaurants, cafés et snacks, pâtisseries, fine dining, coiffeurs et barbiers, spas et instituts, pressings, hanouts et agences immobilières. Chaque métier a son propre système, pensé pour lui.'],
+  ['Pour quels commerces ?', 'Restaurants, cafés et snacks, pâtisseries, fine dining, coiffeurs et barbiers, spas et instituts, pressings, garages, hanouts, hôtels et riads, agences immobilières, dentistes et médecins. Chaque métier a son propre système, pensé pour lui.'],
   ['Je ne suis pas à Rabat.', 'Nous passons sur place à Rabat et Salé. Ailleurs au Maroc, nous installons et formons votre équipe en appel vidéo.'],
   ['Il me faut quel matériel ?', 'Souvent rien de plus que ce que vous avez : un téléphone, une tablette ou un ordinateur. Pour une caisse ou des tickets, nous vous conseillons le matériel qui convient.'],
   ['Vos systèmes sont en arabe ?', 'Oui. Nos systèmes sont en arabe et en français, et les messages à vos clients partent dans leur langue.'],
@@ -87,8 +87,9 @@ const TRADES = [
   { k: 'spas', name: 'Spas et instituts', line: 'Les cabines, les soins et les forfaits.', img: '/img/photos/spa-cabine-800.webp', pos: '55% 50%', cls: '' },
   { k: 'pressing', name: 'Pressings', line: 'Une étiquette par pièce, le client prévenu.', img: '/img/nav-pressing.webp', pos: '55% 45%', cls: '' },
   { k: 'hanout', name: 'Hanouts', line: 'Le kridi, la caisse et le stock, sur le téléphone.', img: '/img/photos/hanout-comptoir-800.webp', pos: '62% 45%', cls: '' },
-  { k: 'hotel', name: 'Hôtels et riads', line: 'La réception, Airbnb et Booking, le ménage.', img: '/img/photos/hotel-patio-800.webp', pos: '50% 55%', cls: 'lg:col-span-2' },
-  { k: 'immobilier', name: 'Immobilier', line: 'Les biens, les visites et les loyers.', img: '/img/photos/immo-agent-rue-800.webp', pos: '62% 40%', cls: 'lg:col-span-2' },
+  { k: 'garage', name: 'Garages', line: 'L’ordre de réparation, le devis sur WhatsApp et le rappel vidange.', img: '/img/photos/garage-atelier-1200.webp', pos: '50% 50%', cls: '' },
+  { k: 'hotel', name: 'Hôtels et riads', line: 'La réception, Airbnb et Booking, le ménage.', img: '/img/photos/hotel-patio-800.webp', pos: '50% 55%', cls: '' },
+  { k: 'immobilier', name: 'Immobilier', line: 'Les biens, les visites et les loyers.', img: '/img/photos/immo-agent-rue-800.webp', pos: '62% 40%', cls: 'col-span-2' },
   { k: 'dentaire', name: 'Dentistes', line: 'L’agenda des fauteuils, le dossier, le devis et le site du cabinet.', img: '/img/photos/dent-home.webp', pos: '30% 45%', cls: '' },
   { k: 'medecin', name: 'Médecins', line: 'La consultation, l’ordonnance et les certificats, sans papier.', img: '/img/photos/med-tension.webp', pos: '82% 40%', cls: '' },
 ] as const;
@@ -106,7 +107,7 @@ const picker = [
 const leaks = [
   ['coins', 'L’argent qui fuit', 'Une portion trop généreuse, un produit périmé, une caisse qui ne tombe pas juste. Petit chaque jour, énorme sur l’année.', ['Restaurant : 10 g de fromage en trop par pizza', 'Hanout : le yaourt périmé au fond du frigo', 'Tous : l’écart de caisse du soir']],
   ['clock', 'L’argent qui dort', 'Ce qu’on vous doit, mais que personne ne vient régler. Écrit dans un cahier, ou pas écrit du tout.', ['Hanout : le kridi qui ne revient pas', 'Pressing : les costumes jamais récupérés', 'Immobilier : le loyer en retard']],
-  ['users', 'Les clients qui ne reviennent pas', 'Un client content qui oublie de revenir, un rendez-vous manqué, un nouveau client qui ne vous trouve pas sur Google.', ['Salon : le rendez-vous oublié', 'Restaurant : l’habitué qu’on ne relance jamais', 'Tous : pas de site, pas de fiche Google']],
+  ['users', 'Les clients qui ne reviennent pas', 'Un client content qui oublie de revenir, un rendez-vous manqué, un nouveau client qui ne vous trouve pas sur Google.', ['Salon : le rendez-vous oublié', 'Garage : la vidange faite ailleurs', 'Tous : pas de site, pas de fiche Google']],
 ] as const;
 // one calculator per trade: three sliders, one formula, the visitor's own numbers
 const calcs = [
@@ -118,6 +119,8 @@ const calcs = [
     s: [['Dépôts par semaine', 10, 400, 10, 60], ['Prix moyen d’un dépôt (DH)', 30, 600, 10, 120], ['Dépôts récupérés en retard sur 100', 0, 40, 1, 8]] },
   { k: 'salon', tab: 'Salon', out: 'Ce que coûtent les rendez-vous manqués, chaque mois', how: 'Calcul : rendez-vous par semaine × 4,3 semaines × la part de rendez-vous manqués × prix moyen.', with: 'Avec Amplify Agenda, le client reçoit un rappel WhatsApp la veille, envoyé en un geste.',
     s: [['Rendez-vous par semaine', 10, 300, 5, 80], ['Prix moyen d’une prestation (DH)', 30, 800, 10, 120], ['Rendez-vous manqués sur 100', 0, 30, 1, 10]] },
+  { k: 'garage', tab: 'Garage', out: 'Le chiffre qui ne revient pas à votre atelier, chaque mois', how: 'Calcul : voitures par semaine × 4,3 semaines × clients qui oublient de revenir × facture moyenne.', with: 'Avec Amplify Garage, les clients à prévenir sont listés par date ou par kilométrage, avec un WhatsApp prêt à envoyer.',
+    s: [['Voitures par semaine', 5, 200, 5, 30], ['Facture moyenne (DH)', 100, 3000, 50, 600], ['Clients qui oublient de revenir sur 100', 0, 40, 1, 10]] },
 ] as const;
 const partner = [
   ['till', 'Le système de votre métier', 'La caisse, l’agenda, le kridi ou les dépôts : l’outil de tous les jours, pensé pour votre métier.', ROUTES.systems[lang], 'Voir nos systèmes'],

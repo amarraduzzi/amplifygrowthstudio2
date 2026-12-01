@@ -12,7 +12,7 @@ interface Calc {
 interface Props { calcs: readonly Calc[] }
 const { calcs } = Astro.props;
 // every trade's result is the product of its three sliders times a constant (weeks or days in a month, per 100)
-const COEF: Record<string, number> = { resto: 30, hanout: 1, pressing: 4.3, salon: 4.3 };
+const COEF: Record<string, number> = { resto: 30, hanout: 1, pressing: 4.3, salon: 4.3, garage: 4.3 };
 const month = (c: Calc, at: 'def' | 'max') => c.s.reduce((a, r) => a * (at === 'def' ? r[4] : r[2]), 1) * COEF[c.k] / 100;
 const level = (c: Calc) => Math.min(1, Math.log10(1 + month(c, 'def')) / Math.log10(1 + month(c, 'max')));
 const fmt = (n: number) => Math.round(n).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g, ' ');

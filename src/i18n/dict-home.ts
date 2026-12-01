@@ -1,8 +1,14 @@
 // Texts of the home page (Amplify for every Moroccan trade). The French text is the key, as in dict-en.ts and dict-ar.ts.
 export const homeEn: Record<string, string> = {
+  "Garage : la vidange faite ailleurs": "Garage: the oil change done somewhere else",
+  "L’ordre de réparation, le devis sur WhatsApp et le rappel vidange.": "The repair order, the quote on WhatsApp and the oil change reminder.",
+  "Le chiffre qui ne revient pas à votre atelier, chaque mois": "The revenue that doesn't come back to your workshop, every month",
+  "Calcul : voitures par semaine × 4,3 semaines × clients qui oublient de revenir × facture moyenne.": "Calculation: cars per week × 4.3 weeks × clients who forget to come back × average bill.",
+  "Avec Amplify Garage, les clients à prévenir sont listés par date ou par kilométrage, avec un WhatsApp prêt à envoyer.": "With Amplify Garage, the clients to remind are listed by date or by mileage, with a WhatsApp ready to send.",
+  "Garage": "Garage",
   "Bonjour, je voudrais un diagnostic gratuit pour mon commerce.": "Hello, I would like a free diagnosis for my business.",
   "Pour quels commerces ?": "Which businesses is it for?",
-  "Restaurants, cafés et snacks, pâtisseries, fine dining, coiffeurs et barbiers, spas et instituts, pressings, hanouts et agences immobilières. Chaque métier a son propre système, pensé pour lui.": "Restaurants, cafés and snack bars, pastry shops, fine dining, hairdressers and barbers, spas and beauty institutes, dry cleaners, corner shops and estate agencies. Every trade has its own system, designed for it.",
+  "Restaurants, cafés et snacks, pâtisseries, fine dining, coiffeurs et barbiers, spas et instituts, pressings, garages, hanouts, hôtels et riads, agences immobilières, dentistes et médecins. Chaque métier a son propre système, pensé pour lui.": "Restaurants, cafés and snack bars, pastry shops, fine dining, hairdressers and barbers, spas and beauty institutes, dry cleaners, garages, corner shops, hotels and riads, estate agencies, dentists and doctors. Every trade has its own system, designed for it.",
   "Je ne suis pas à Rabat.": "I'm not in Rabat.",
   "Nous passons sur place à Rabat et Salé. Ailleurs au Maroc, nous installons et formons votre équipe en appel vidéo.": "We come to you in Rabat and Salé. Elsewhere in Morocco, we set up and train your team by video call.",
   "Souvent rien de plus que ce que vous avez : un téléphone, une tablette ou un ordinateur. Pour une caisse ou des tickets, nous vous conseillons le matériel qui convient.": "Often nothing more than what you have: a phone, a tablet or a computer. For a till or tickets, we advise you on the right equipment.",
@@ -132,9 +138,15 @@ export const homeEn: Record<string, string> = {
 };
 
 export const homeAr: Record<string, string> = {
+  "Garage : la vidange faite ailleurs": "ورشة: تغيير الزيت تمّ عند غيرك",
+  "L’ordre de réparation, le devis sur WhatsApp et le rappel vidange.": "أمر الإصلاح، عرض السعر على واتساب وتذكير تغيير الزيت.",
+  "Le chiffre qui ne revient pas à votre atelier, chaque mois": "المداخيل التي لا تعود إلى ورشتك، كل شهر",
+  "Calcul : voitures par semaine × 4,3 semaines × clients qui oublient de revenir × facture moyenne.": "الحساب: السيارات في الأسبوع × 4,3 أسابيع × الزبناء الذين ينسون العودة × متوسط الفاتورة.",
+  "Avec Amplify Garage, les clients à prévenir sont listés par date ou par kilométrage, avec un WhatsApp prêt à envoyer.": "مع Amplify Garage، يُدرَج الزبناء الواجب تذكيرهم حسب التاريخ أو الكيلومترات، مع رسالة واتساب جاهزة للإرسال.",
+  "Garage": "ورشة",
   "Bonjour, je voudrais un diagnostic gratuit pour mon commerce.": "مرحبا، أريد تشخيصا مجانيا لمحلي.",
   "Pour quels commerces ?": "لأي نوع من المحلات؟",
-  "Restaurants, cafés et snacks, pâtisseries, fine dining, coiffeurs et barbiers, spas et instituts, pressings, hanouts et agences immobilières. Chaque métier a son propre système, pensé pour lui.": "المطاعم والمقاهي والسناكات، محلات الحلويات، المطاعم الراقية، الحلاقون ومصففو الشعر، السبا ومعاهد التجميل، المصبنات، الحوانت والوكالات العقارية. لكل مهنة نظامها الخاص، مصمم لها.",
+  "Restaurants, cafés et snacks, pâtisseries, fine dining, coiffeurs et barbiers, spas et instituts, pressings, garages, hanouts, hôtels et riads, agences immobilières, dentistes et médecins. Chaque métier a son propre système, pensé pour lui.": "المطاعم والمقاهي والسناكات، محلات الحلويات، المطاعم الراقية، الحلاقون ومصففو الشعر، السبا ومعاهد التجميل، المصبنات، ورشات السيارات، الحوانت، الفنادق والرياضات، الوكالات العقارية، أطباء الأسنان والأطباء. لكل مهنة نظامها الخاص، مصمم لها.",
   "Je ne suis pas à Rabat.": "لست في الرباط.",
   "Nous passons sur place à Rabat et Salé. Ailleurs au Maroc, nous installons et formons votre équipe en appel vidéo.": "نزوركم في الرباط وسلا. وفي باقي المغرب، نقوم بالتثبيت وتكوين فريقكم عبر مكالمة فيديو.",
   "Souvent rien de plus que ce que vous avez : un téléphone, une tablette ou un ordinateur. Pour une caisse ou des tickets, nous vous conseillons le matériel qui convient.": "غالبا لا شيء أكثر مما لديكم: هاتف أو لوحة أو حاسوب. وللصندوق أو التذاكر، ننصحكم بالمعدات المناسبة.",
