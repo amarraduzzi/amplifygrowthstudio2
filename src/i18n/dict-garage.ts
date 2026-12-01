@@ -1,6 +1,7 @@
 // Texts of the garages page (Amplify Garage). The French text is the key, as in dict-en.ts and dict-ar.ts.
 // Spread FIRST in t.ts and middleware.ts: a key that already has a translation elsewhere keeps that one.
 export const garageEn: Record<string, string> = {
+  "Code du manager": "Manager code",
   "Le rideau se lève. La première voiture arrive.": "The shutter goes up. The first car arrives.",
   "Au comptoir": "At the counter",
   "Le client voit tout. Avant de payer.": "The client sees everything. Before paying.",
@@ -251,6 +252,7 @@ export const garageEn: Record<string, string> = {
 };
 
 export const garageAr: Record<string, string> = {
+  "Code du manager": "رمز المسير",
   "Le rideau se lève. La première voiture arrive.": "يُرفع الباب. تصل أول سيارة.",
   "Au comptoir": "عند الكونطوار",
   "Le client voit tout. Avant de payer.": "الزبون يرى كل شيء. قبل أن يدفع.",

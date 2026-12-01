@@ -14,6 +14,7 @@ import GarageHeroPhone from '../GarageHeroPhone.astro';
 import Device from '../Device.astro';
 import GarageDay from '../GarageDay.astro';
 import PhotoBand from '../PhotoBand.astro';
+import LeakCalc from '../LeakCalc.astro';
 import GarageBoard from '../GarageBoard.astro';
 import GarageReminder from '../GarageReminder.astro';
 import { tr } from '../../i18n/t';
@@ -37,6 +38,10 @@ const withUs = [
   'Les rappels vidange et visite technique, par date ou par kilométrage.',
   'Tout ce qui est à l’atelier, et ce qu’il reste à encaisser, d’un coup d’œil.',
 ];
+const calc = [
+  { k: 'garage', tab: 'Garage', out: 'Le chiffre qui ne revient pas à votre atelier, chaque mois', how: 'Calcul : voitures par semaine × 4,3 semaines × clients qui oublient de revenir × facture moyenne.', with: 'Avec Amplify Garage, les clients à prévenir sont listés par date ou par kilométrage, avec un WhatsApp prêt à envoyer.',
+    s: [['Voitures par semaine', 5, 200, 5, 30], ['Facture moyenne (DH)', 100, 3000, 50, 600], ['Clients qui oublient de revenir sur 100', 0, 40, 1, 10]] },
+] as const;
 const faq = [
   ['Mes clients doivent-ils installer une application ?', 'Non. Ils reçoivent le devis sur WhatsApp et l’acceptent depuis le lien. Rien à installer, rien à créer.'],
   [tt('Mes clients peuvent-ils payer par carte sans terminal ?'), tt('Oui. La caisse affiche un QR code et le client paie par carte sur son téléphone, par votre propre compte CMI. L’argent arrive sur votre compte bancaire. Amplify ne prend aucune commission : seuls les frais de votre banque s’appliquent.')],
@@ -155,29 +160,8 @@ const faq = [
     <GarageReminder />
   </section>
 
-  <!-- the customers who do not come back, with the garage's own numbers -->
-  <section id="calcul" class="scroll-mt-20 px-4 pb-14 sm:px-6 md:pb-24" data-rails data-tf>
-    <div class="tf-x mx-auto grid max-w-6xl gap-10 rounded-[2.5rem] bg-paper p-6 ring-1 ring-line md:p-12 lg:grid-cols-[1fr_1fr] lg:items-center">
-      <div>
-        <h2 class="text-[2.2rem] leading-[0.95] sm:text-[2.8rem]"><span class="block">Combien de clients</span><span class="block text-green-deep">ne reviennent pas ?</span></h2>
-        <p class="mt-4 text-muted">Faites le calcul avec vos propres chiffres. Rien n’est envoyé, tout reste sur votre téléphone.</p>
-        <div class="mt-8 space-y-6">
-          <label class="block"><span class="flex justify-between font-semibold"><span>Voitures par semaine</span><span class="rl-v tabular-nums" data-for="dep">30</span></span>
-            <input type="range" min="5" max="200" step="5" value="30" data-k="dep" class="rl-r mt-2 w-full accent-[#05B962]" /></label>
-          <label class="block"><span class="flex justify-between font-semibold"><span>Facture moyenne (DH)</span><span class="rl-v tabular-nums" data-for="prix">600</span></span>
-            <input type="range" min="100" max="3000" step="50" value="600" data-k="prix" class="rl-r mt-2 w-full accent-[#05B962]" /></label>
-          <label class="block"><span class="flex justify-between font-semibold"><span>Clients qui oublient de revenir sur 100</span><span class="rl-v tabular-nums" data-for="taux">10</span></span>
-            <input type="range" min="0" max="40" step="1" value="10" data-k="taux" class="rl-r mt-2 w-full accent-[#05B962]" /></label>
-        </div>
-      </div>
-      <div class="rounded-[2rem] bg-navy p-8 text-white">
-        <p class="text-white/60">Chaque mois, le chiffre d’affaires qui ne revient pas à votre atelier</p>
-        <p class="mt-2"><span class="rl-out display text-6xl text-green tabular-nums" dir="ltr">7 740</span> <span class="text-2xl font-semibold">DH</span></p>
-        <p class="mt-6 rounded-2xl bg-white/[0.07] p-4 text-white/80">Avec Amplify, les clients à prévenir sont listés par date ou par kilométrage, avec un WhatsApp prêt à envoyer.</p>
-        <p class="mt-4 text-sm text-white/50">Calcul : voitures par semaine × 4,3 semaines × clients qui oublient de revenir × facture moyenne. Combien de ces clients reviennent après un message dépend d’eux : nous ne promettons pas de chiffre.</p>
-      </div>
-    </div>
-  </section>
+  <!-- the customers who do not come back, with the garage's own numbers (the home page calculator, garage only) -->
+  <LeakCalc calcs={calc} title={['Combien de clients', 'ne reviennent pas ?']} lead="Faites le calcul avec vos propres chiffres. Rien n’est envoyé, tout reste sur votre téléphone." />
 
   <CardQr lang={lang} k="garage" />
 
@@ -203,18 +187,6 @@ const faq = [
 </Base>
 
 <script>
-  // the calculator: the garage's own numbers, nothing is sent
-  document.querySelectorAll<HTMLElement>('[data-rails]').forEach((root) => {
-    const val = (k: string) => Number(root.querySelector<HTMLInputElement>(`[data-k="${k}"]`)!.value);
-    const out = root.querySelector<HTMLElement>('.rl-out')!;
-    const fmt = (n: number) => Math.round(n).toLocaleString('fr-FR').replace(/ | /g, ' ');
-    const run = () => {
-      root.querySelectorAll<HTMLElement>('.rl-v').forEach(v => { v.textContent = String(val(v.dataset.for!)); });
-      out.textContent = fmt(val('dep') * 4.3 * (val('taux') / 100) * val('prix'));
-    };
-    root.querySelectorAll('.rl-r').forEach(r => r.addEventListener('input', run));
-    run();
-  });
   // sections reveal as they scroll in
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const roots = [...document.querySelectorAll<HTMLElement>('[data-tf]')];
