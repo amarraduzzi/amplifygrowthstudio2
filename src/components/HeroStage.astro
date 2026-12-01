@@ -5,6 +5,7 @@
 // (hover, focus, tap, or the slow tour in Home.astro) and by its own dots. Example figures, labelled as such.
 import Device from './Device.astro';
 import Icon from './Icon.astro';
+import GarageHeroPhone from './GarageHeroPhone.astro';
 import { tr } from '../i18n/t';
 import { ROUTES, type Lang } from '../i18n/routes';
 interface Props { lang: Lang }
@@ -25,6 +26,9 @@ const S = [
   { k: 'pressing', ic: 'shirt', n: 'Pressings', l: 'Dépôts et suivi', src: '/img/nav-pressing.webp', pos: '55% 45%',
     d: { kind: 'phone', src: '/img/pressing-suivi-phone.webp', w: 600, h: 1298, alt: 'Le suivi d’un dépôt de pressing sur le téléphone du client' },
     leak: 'Costume jamais récupéré', amt: '−600 DH', found: 'Client prévenu, costume remis' },
+  { k: 'garage', ic: 'car', n: 'Garages', l: 'Devis et rappels', src: '/img/photos/garage-atelier-800.webp', set: '/img/photos/garage-atelier-800.webp 800w, /img/photos/garage-atelier-1200.webp 1200w', pos: '50% 45%',
+    d: { kind: 'phone', src: '', w: 600, h: 1298, alt: 'Le devis du garage reçu et accepté sur WhatsApp', bg: '#008069' },
+    leak: 'Devis donné de vive voix, contesté', amt: '−250 DH', found: 'Devis écrit, accepté sur WhatsApp' },
   { k: 'hanout', ic: 'store', n: 'Hanouts', l: 'Kridi et stock', src: '/img/photos/hanout-comptoir-800.webp', set: '/img/photos/hanout-comptoir-800.webp 800w, /img/photos/hanout-comptoir-1200.webp 1200w', pos: '62% 45%',
     d: { kind: 'phone', src: img('today'), w: 600, h: 1298, alt: 'Le téléphone d’un hanout : les ventes du jour, le stock et le kridi', bg: '#EDF1F6' },
     leak: 'Kridi qui ne rentre pas', amt: '−200 DH', found: 'Rappel envoyé, 200 DH rentrés' },
@@ -46,7 +50,9 @@ const S = [
         </div>
       </div></div>
       <div class={`hst-dev ${s.d.kind === 'phone' ? 'hst-phone' : 'hst-tab'}`}>
-        <Device kind={s.d.kind} src={s.d.src} alt={tt(s.d.alt)} w={s.d.w} h={s.d.h} eager={i === 0} screenBg={'bg' in s.d ? s.d.bg : undefined} />
+        {s.d.src
+          ? <Device kind={s.d.kind} src={s.d.src} alt={tt(s.d.alt)} w={s.d.w} h={s.d.h} eager={i === 0} screenBg={'bg' in s.d ? s.d.bg : undefined} />
+          : <Device kind={s.d.kind} w={s.d.w} h={s.d.h} screenBg={'bg' in s.d ? s.d.bg : undefined}><div slot="screen" class="hst-gp" data-st="5"><GarageHeroPhone /></div></Device>}
       </div>
       <div class={`hst-lb${s.d.kind === 'tablet' ? ' hst-lb-n' : ''}`}><span class="hst-ic"><Icon name={s.ic} class="size-5" /></span><div><p class="hst-n">{tt(s.n)}</p><p class="hst-l">{tt(s.l)}</p><a href={ROUTES[s.k][lang]} class="hst-go">{tt('Voir ce métier')}<svg viewBox="0 0 24 24" class="size-[1.1em] rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
     </div>
@@ -102,7 +108,14 @@ const S = [
 
   .hst-go { position: relative; display: inline-flex; align-items: center; gap: .4em; margin-top: .7em; padding: .5em .95em; border-radius: 999px; background: #fff; color: #001E3E; font-size: .9em; font-weight: 800; box-shadow: 0 .6em 1.2em -.6em rgba(0, 0, 0, .6); }
   .hst-go::after { content: ""; position: absolute; inset: -.55em -.3em; }
+  /* garage: the WhatsApp quote is tapped "Accepter" at the same moment the paper turns green */
+  .hst-gp .gp-q { animation: none; }
+  .hst-s.on .hst-gp .c0 { animation: hst-hide .2s 2.3s forwards; }
+  .hst-s.on .hst-gp .c1 { animation: hst-show .2s 2.3s forwards; }
+  .hst-s.on .hst-gp .gp-cta { animation: hst-acc .3s 2.3s forwards; }
+  @keyframes hst-hide { to { opacity: 0; } } @keyframes hst-show { to { opacity: 1; } } @keyframes hst-acc { to { background: #008069; color: #fff; } }
   @media (prefers-reduced-motion: reduce) {
+    .hst-gp .c0 { opacity: 0; } .hst-gp .c1 { opacity: 1; } .hst-gp .gp-cta { background: #008069; color: #fff; }
     .hst-s { transition: none; }
     .hst-s.on .hst-ph, .hst-s.on .hst-tk, .hst-s.on .tk, .hst-s.on .hst-dev, .hst-s.on .hst-lb { animation: none; }
     .hst-s.on .tk-a { display: none; }

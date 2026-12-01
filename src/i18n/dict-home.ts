@@ -1,5 +1,10 @@
 // Texts of the home page (Amplify for every Moroccan trade). The French text is the key, as in dict-en.ts and dict-ar.ts.
 export const homeEn: Record<string, string> = {
+  "Devis donné de vive voix, contesté": "Quote given out loud, disputed",
+  "Devis écrit, accepté sur WhatsApp": "Written quote, accepted on WhatsApp",
+  "Le devis du garage reçu et accepté sur WhatsApp": "The garage's quote received and accepted on WhatsApp",
+  "Devis et rappels": "Quotes and reminders",
+  "−250 DH": "−250 DH",
   "Garage : la vidange faite ailleurs": "Garage: the oil change done somewhere else",
   "L’ordre de réparation, le devis sur WhatsApp et le rappel vidange.": "The repair order, the quote on WhatsApp and the oil change reminder.",
   "Le chiffre qui ne revient pas à votre atelier, chaque mois": "The revenue that doesn't come back to your workshop, every month",
@@ -138,6 +143,11 @@ export const homeEn: Record<string, string> = {
 };
 
 export const homeAr: Record<string, string> = {
+  "Devis donné de vive voix, contesté": "عرض سعر شفهي، متنازع عليه",
+  "Devis écrit, accepté sur WhatsApp": "عرض سعر مكتوب، مقبول على واتساب",
+  "Le devis du garage reçu et accepté sur WhatsApp": "عرض سعر الورشة مستلم ومقبول على واتساب",
+  "Devis et rappels": "عروض الثمن والتذكير",
+  "−250 DH": "−250 درهم",
   "Garage : la vidange faite ailleurs": "ورشة: تغيير الزيت تمّ عند غيرك",
   "L’ordre de réparation, le devis sur WhatsApp et le rappel vidange.": "أمر الإصلاح، عرض السعر على واتساب وتذكير تغيير الزيت.",
   "Le chiffre qui ne revient pas à votre atelier, chaque mois": "المداخيل التي لا تعود إلى ورشتك، كل شهر",
