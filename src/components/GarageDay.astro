@@ -1,0 +1,233 @@
+---
+// "Une journée à l'atelier": the garage page told as one working day. A big clock stays in view (sticky on
+// desktop, a bar on phones) and moves through the day as the visitor scrolls: the time rolls, the sun slides
+// along the 07:00-20:00 track and the light of the panel turns from morning to evening. Each moment has a small
+// live piece of the till that plays when it comes into view. Replaces the four icon grids of the old page.
+// Example garage, invented car, invented figures, labelled "Exemple".
+import Icon from './Icon.astro';
+import { tr, langOf } from '../i18n/t';
+const lang = langOf(Astro.url);
+const tt = tr(lang);
+// time, title, text, chips, mock
+const M = [
+  ['08:15', 'La voiture arrive.', 'Plaque, kilométrage, ce que le client signale. Si la voiture est déjà venue, sa fiche s’ouvre avec tout son historique.', ['Une fiche par voiture', 'Recherche par plaque, nom ou téléphone', 'Votre liste de prestations', 'Tarif horaire'], 'in'],
+  ['08:44', 'Le devis part. Par écrit.', 'Main d’œuvre et pièces, à vos prix. Le client reçoit le devis sur WhatsApp et l’accepte depuis son téléphone. Plus de « vous m’aviez dit 800 ».', ['Devis écrit', 'Durée de validité', 'Accord sur WhatsApp'], 'quote'],
+  ['11:30', 'Une remise ? Le manager décide.', 'Un client fidèle demande un geste. Le mécanicien ne peut pas le faire seul : le code du manager est demandé, et le motif reste écrit sur l’OR.', ['Remises réservées au manager', 'Le motif sur l’OR', 'Un code par personne'], 'pin'],
+  ['15:00', '« Elle est prête ? »', 'Le client appelle. La réponse est à l’écran, en une seconde : ce qui attend un accord, ce qui est sur le pont, ce qui est prêt.', ['Devis en attente', 'Vue de l’atelier', 'L’historique'], 'board'],
+  ['17:45', 'Les clés rendues. L’OR fermé.', 'Le client paie en espèces ou par carte sur son téléphone. L’OR se ferme, et la voiture garde son historique pour la prochaine fois.', ['Carte sans terminal', 'Ticket avec votre ligne', 'Prochaine vidange notée'], 'pay'],
+  ['19:30', 'Le soir, la caisse.', 'Ce qui a été payé, remis ou annulé, au même endroit. Et sur votre téléphone, depuis la maison.', ['La caisse de l’atelier', 'L’espace gérant', 'Réglages fixés une fois'], 'night'],
+] as const;
+// minutes since 07:00 over the 13 hours of the track
+const pct = (t: string) => { const [h, m] = t.split(':').map(Number); return ((h - 7) * 60 + m) / (13 * 60) * 100; };
+---
+<section id="journee" class="gd relative isolate scroll-mt-20 bg-navy text-white" data-gd style="--sun:0">
+  <span class="gd-glow" aria-hidden="true"></span>
+  <span class="sl-blob sl-blob-b" aria-hidden="true"></span>
+  <div class="mx-auto max-w-6xl px-4 pt-20 sm:px-6 sm:pt-24">
+    <h2 class="text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]"><span class="block">Une journée à l’atelier.</span><span class="block text-green">Sans carnet.</span></h2>
+    <p class="mt-5 max-w-xl text-lg text-white/70">De la première voiture du matin à la caisse du soir. Faites défiler la journée.</p>
+  </div>
+
+  <div class="mx-auto grid max-w-6xl gap-x-12 px-4 pb-16 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:pb-24">
+    <!-- the clock: sticky beside the moments on desktop, a bar under the header on phones -->
+    <div class="gd-side">
+      <div class="gd-clock" aria-hidden="true">
+        <p class="gd-time display tabular-nums" dir="ltr">{M[0][0].split('').map((c) => <span class="gd-d"><b>{c}</b></span>)}</p>
+        <p class="gd-now" data-now>{M[0][1]}</p>
+        <div class="gd-track" dir="ltr">
+          <span class="gd-fill"></span>
+          {M.map(([t], k) => <i class="gd-tick" style={`left:${pct(t)}%`} data-k={k}></i>)}
+          <span class="gd-sun"></span>
+          <span class="gd-lab" style="left:0">07:00</span><span class="gd-lab" style="left:100%">20:00</span>
+        </div>
+      </div>
+    </div>
+
+    <ol class="gd-list">
+      {M.map(([t, h, x, chips, mock], k) => (
+        <li class="gd-m" data-k={k} data-t={t} data-p={pct(t).toFixed(2)}>
+          <p class="gd-chip" dir="ltr"><span class="size-2 rounded-full bg-green"></span>{t}</p>
+          <h3 class="display mt-4 text-[2.4rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]">{h}</h3>
+          <p class="mt-3 max-w-lg text-lg text-white/70">{x}</p>
+
+          <div class="gd-card" aria-hidden="true">
+            <p class="gd-ex">{tt('Exemple')}</p>
+            {mock === 'in' && (
+              <div class="gd-in">
+                <p class="gd-search"><Icon name="search" class="size-4 opacity-50" /><span class="gd-type" dir="ltr">48213-ب-6</span></p>
+                <div class="gd-hit">
+                  <span class="gd-plate" dir="ltr"><b>48213</b><i></i><b>ب</b><i></i><b>6</b></span>
+                  <div class="min-w-0"><p class="font-semibold">Dacia Logan · Karim</p><p class="text-sm text-muted">3 passages · dernier : vidange, 116 200 km</p></div>
+                </div>
+                <p class="gd-row"><span>Kilométrage aujourd’hui</span><b dir="ltr">126 400 km</b></p>
+                <p class="gd-note">Le client signale : bruit au freinage</p>
+              </div>
+            )}
+            {mock === 'quote' && (
+              <div class="gd-q">
+                <p class="gd-bub"><span class="font-semibold">Devis · OR n° 214</span><span dir="ltr">1 250 DH</span><small>Envoyé 08:44</small></p>
+                <p class="gd-bub gd-ok"><span class="gd-ck"><Icon name="check" class="size-4" /></span><span class="font-semibold">Accepté par Karim</span><small dir="ltr">08:46</small></p>
+                <a href="#devis" class="gd-link" tabindex="-1">Essayez le devis plus bas<span class="rtl:-scale-x-100">→</span></a>
+              </div>
+            )}
+            {mock === 'pin' && (
+              <div class="gd-pin">
+                <p class="gd-row"><span>Remise 10 %</span><b dir="ltr">−125 DH</b></p>
+                <p class="mt-4 text-sm font-semibold text-muted">Code manager</p>
+                <p class="gd-dots" dir="ltr"><i></i><i></i><i></i><i></i></p>
+                <p class="gd-why"><span>Motif</span><b>Client fidèle</b></p>
+                <p class="gd-granted"><Icon name="shield" class="size-4" />Validé par Hassan, manager</p>
+              </div>
+            )}
+            {mock === 'board' && (
+              <ul class="gd-board">
+                <li><b>Peugeot Partner</b><span class="gd-st gd-st-w">Devis en attente</span></li>
+                <li><b>Renault Clio</b><span class="gd-st gd-st-r">Sur le pont</span></li>
+                <li class="gd-ready"><b>Dacia Logan</b><span class="gd-st gd-st-g">Prête</span></li>
+              </ul>
+            )}
+            {mock === 'pay' && (
+              <div class="gd-pay">
+                <p class="gd-row"><span>OR n° 214 · Dacia Logan</span><b dir="ltr">1 250 DH</b></p>
+                <p class="gd-paid"><span class="gd-ck"><Icon name="check" class="size-4" /></span>Payé par carte · OR fermé</p>
+                <p class="gd-row gd-next"><span>Prochaine vidange</span><b dir="ltr">136 400 km</b></p>
+              </div>
+            )}
+            {mock === 'night' && (
+              <div class="gd-night">
+                <div class="gd-big"><p class="text-sm text-muted">Encaissé aujourd’hui</p><p class="display text-5xl text-navy" dir="ltr"><span data-cnt="8640">0</span> DH</p></div>
+                <ul class="gd-kpi">
+                  <li><b dir="ltr">7</b><span>Voitures remises</span></li>
+                  <li><b dir="ltr">2</b><span>Devis en attente</span></li>
+                  <li><b dir="ltr">1</b><span>Remise, par le manager</span></li>
+                </ul>
+              </div>
+            )}
+          </div>
+
+          <ul class="mt-5 flex flex-wrap gap-2">
+            {chips.map((c) => <li class="rounded-full bg-white/10 px-3 py-1.5 text-sm font-semibold text-white/85 ring-1 ring-white/15">{c}</li>)}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style is:global>
+  .gd { overflow-x: clip; }
+  /* the light of the day: morning green, noon blue, evening amber */
+  .gd-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60% 45% at calc(10% + var(--sun) * 80%) 18%, color-mix(in srgb, #05B962 calc((1 - var(--sun)) * 40%), #F5A524 calc(var(--sun) * 40%)), transparent 70%); opacity: .55; transition: background .9s; }
+  .gd-side { position: sticky; top: 4.25rem; z-index: 5; margin: 2rem -1rem 0; padding: .7rem 1rem .9rem; background: rgb(0 30 62 / .92); backdrop-filter: blur(10px); border-bottom: 1px solid rgb(255 255 255 / .1); }
+  @media (min-width: 1024px) { .gd-side { align-self: start; top: 7rem; margin: 4rem 0 0; padding: 0; background: none; backdrop-filter: none; border: 0; } }
+  .gd-clock { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 1rem; }
+  @media (min-width: 1024px) { .gd-clock { display: block; } }
+  .gd-time { display: flex; font-size: 2.6rem; line-height: 1; color: #05B962; grid-row: span 2; }
+  @media (min-width: 1024px) { .gd-time { font-size: clamp(6rem, 11vw, 9.5rem); line-height: .9; } }
+  .gd-d { display: inline-block; overflow: hidden; height: 1em; } .gd-d b { display: block; font-weight: inherit; }
+  .gd-d.roll b { animation: gd-roll .45s cubic-bezier(.2, .9, .25, 1); }
+  @keyframes gd-roll { from { transform: translateY(100%); opacity: 0; } }
+  .gd-now { font-weight: 600; font-size: .95rem; color: rgb(255 255 255 / .85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (min-width: 1024px) { .gd-now { margin-top: 1rem; font-size: 1.25rem; white-space: normal; } }
+  .gd-track { position: relative; height: .3rem; margin-top: .55rem; border-radius: 9px; background: rgb(255 255 255 / .15); }
+  @media (min-width: 1024px) { .gd-track { margin-top: 2rem; max-width: 22rem; } }
+  .gd-fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 1%); border-radius: 9px; background: linear-gradient(90deg, #05B962, #F5A524); transition: width .8s cubic-bezier(.4, 0, .2, 1); }
+  .gd-tick { position: absolute; top: 50%; width: .45rem; height: .45rem; margin: -.225rem 0 0 -.225rem; border-radius: 99px; background: rgb(255 255 255 / .35); }
+  .gd-sun { position: absolute; top: 50%; left: calc(var(--p, 0) * 1%); width: 1.1rem; height: 1.1rem; margin: -.55rem 0 0 -.55rem; border-radius: 99px; background: #FFD45A; box-shadow: 0 0 0 .3rem rgb(255 212 90 / .2), 0 0 1.2rem #FFB020; transition: left .8s cubic-bezier(.4, 0, .2, 1); }
+  .gd-lab { display: none; position: absolute; top: .8rem; transform: translateX(-50%); font-size: .75rem; color: rgb(255 255 255 / .5); }
+  @media (min-width: 1024px) { .gd-lab { display: block; } }
+
+  .gd-list { display: grid; }
+  .gd-m { padding: 3.5rem 0; opacity: .3; transition: opacity .5s; }
+  @media (min-width: 1024px) { .gd-m { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; padding: 4rem 0; } }
+  .gd-m.on { opacity: 1; }
+  .gd-chip { width: fit-content; display: inline-flex; align-items: center; gap: .5rem; padding: .3rem .8rem; border-radius: 99px; background: rgb(255 255 255 / .1); font-weight: 700; font-size: .9rem; }
+  .gd-card { position: relative; margin-top: 1.5rem; max-width: 30rem; padding: 1.25rem; border-radius: 1.6rem; background: #F7F5F0; color: #001E3E; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); transform: translateY(14px) rotate(-1deg); transition: transform .6s cubic-bezier(.2, .9, .25, 1); }
+  .gd-m.on .gd-card { transform: none; }
+  .gd-ex { position: absolute; top: -.6rem; inset-inline-end: 1rem; padding: .1rem .55rem; border-radius: 99px; background: #001E3E; color: #fff; font-size: .7rem; font-weight: 600; }
+  .gd-row { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem .9rem; border-radius: .9rem; background: #fff; box-shadow: inset 0 0 0 1px #E6E2D8; }
+  .gd-note { margin-top: .5rem; padding: .55rem .9rem; border-radius: .9rem; background: rgb(245 179 1 / .16); color: #7A5800; font-size: .9rem; font-weight: 600; }
+  .gd-ck { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 99px; background: #05B962; color: #001E3E; flex-shrink: 0; }
+
+  .gd-search { display: flex; align-items: center; gap: .6rem; padding: .7rem .9rem; border-radius: .9rem; background: #fff; box-shadow: inset 0 0 0 2px #05B962; font-weight: 700; }
+  .gd-type { display: inline-block; overflow: hidden; white-space: nowrap; border-inline-end: 2px solid #001E3E; max-width: 0; }
+  .gd-m.on .gd-type { animation: gd-type 1.1s steps(9) .3s forwards, gd-caret .7s step-end 1.4s 3; }
+  @keyframes gd-type { to { max-width: 7em; } } @keyframes gd-caret { 50% { border-color: transparent; } }
+  .gd-hit { display: flex; align-items: center; gap: .8rem; margin: .6rem 0; padding: .7rem .9rem; border-radius: .9rem; background: #fff; box-shadow: inset 0 0 0 1px #E6E2D8; opacity: 0; transform: translateY(6px); transition: opacity .4s 1.5s, transform .4s 1.5s; }
+  .gd-m.on .gd-hit { opacity: 1; transform: none; }
+  .gd-plate { display: flex; align-items: center; gap: .35rem; padding: .3rem .5rem; border-radius: .4rem; border: 2px solid #0B0F17; background: #fff; font-weight: 800; font-size: .85rem; flex-shrink: 0; } .gd-plate i { width: 2px; align-self: stretch; background: #0B0F17; }
+
+  .gd-q { display: grid; gap: .6rem; }
+  .gd-bub { position: relative; display: flex; justify-content: space-between; align-items: center; gap: .8rem; flex-wrap: wrap; padding: .8rem 1rem 1.3rem; border-radius: 1rem; background: #fff; box-shadow: inset 0 0 0 1px #E6E2D8; }
+  .gd-bub small { position: absolute; bottom: .3rem; inset-inline-end: .8rem; font-size: .7rem; color: #6B7A8C; }
+  .gd-ok { justify-content: flex-start; background: #DCF8E6; box-shadow: none; opacity: 0; transform: scale(.94); transition: opacity .35s 1.1s, transform .45s cubic-bezier(.3, 1.6, .5, 1) 1.1s; }
+  .gd-m.on .gd-ok { opacity: 1; transform: none; }
+  .gd-link { justify-self: start; display: inline-flex; gap: .4rem; font-weight: 700; color: #02894A; pointer-events: auto; }
+
+  .gd-dots { display: flex; gap: .6rem; margin-top: .5rem; } .gd-dots i { width: 1rem; height: 1rem; border-radius: 99px; box-shadow: inset 0 0 0 2px #001E3E; transition: background .2s; }
+  .gd-m.on .gd-dots i { animation: gd-dot .25s forwards; } .gd-m.on .gd-dots i:nth-child(1) { animation-delay: .5s; } .gd-m.on .gd-dots i:nth-child(2) { animation-delay: .8s; } .gd-m.on .gd-dots i:nth-child(3) { animation-delay: 1.1s; } .gd-m.on .gd-dots i:nth-child(4) { animation-delay: 1.4s; }
+  @keyframes gd-dot { to { background: #001E3E; transform: scale(1.1); } }
+  .gd-why { display: flex; gap: .6rem; margin-top: 1rem; font-size: .9rem; } .gd-why span { color: #6B7A8C; }
+  .gd-granted { display: flex; align-items: center; gap: .5rem; margin-top: .8rem; padding: .55rem .9rem; border-radius: .9rem; background: #001E3E; color: #05B962; font-weight: 700; font-size: .9rem; opacity: 0; transition: opacity .4s 1.9s; }
+  .gd-m.on .gd-granted { opacity: 1; }
+
+  .gd-board { display: grid; gap: .5rem; }
+  .gd-board li { display: flex; justify-content: space-between; align-items: center; gap: .8rem; padding: .75rem .9rem; border-radius: .9rem; background: #fff; box-shadow: inset 0 0 0 1px #E6E2D8; }
+  .gd-st { padding: .2rem .65rem; border-radius: 99px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+  .gd-st-w { background: rgb(245 179 1 / .2); color: #7A5800; } .gd-st-r { background: #001E3E; color: #05B962; } .gd-st-g { background: #05B962; color: #001E3E; }
+  .gd-m.on .gd-ready { animation: gd-ready 1.2s .6s both; }
+  @keyframes gd-ready { 0% { box-shadow: inset 0 0 0 1px #E6E2D8; } 40% { box-shadow: inset 0 0 0 2px #05B962, 0 0 0 .4rem rgb(5 185 98 / .2); } 100% { box-shadow: inset 0 0 0 2px #05B962; } }
+
+  .gd-paid { display: flex; align-items: center; gap: .6rem; margin: .6rem 0; padding: .7rem .9rem; border-radius: .9rem; background: #DCF8E6; font-weight: 700; opacity: 0; transform: translateY(6px); transition: opacity .4s .7s, transform .4s .7s; }
+  .gd-m.on .gd-paid { opacity: 1; transform: none; }
+  .gd-next { background: #001E3E; color: #fff; box-shadow: none; opacity: 0; transition: opacity .4s 1.4s; } .gd-next b { color: #05B962; }
+  .gd-m.on .gd-next { opacity: 1; }
+
+  .gd-big { padding: .4rem .2rem 1rem; }
+  .gd-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  .gd-kpi li { display: grid; gap: .2rem; padding: .7rem; border-radius: .9rem; background: #fff; box-shadow: inset 0 0 0 1px #E6E2D8; } .gd-kpi b { font-size: 1.6rem; line-height: 1; } .gd-kpi span { font-size: .78rem; color: #6B7A8C; line-height: 1.2; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gd *, .gd-m { transition: none !important; animation: none !important; }
+    .gd-m { opacity: 1; } .gd-card { transform: none; } .gd-type { max-width: none; border: 0; }
+    .gd-hit, .gd-ok, .gd-granted, .gd-paid, .gd-next { opacity: 1; transform: none; } .gd-dots i { background: #001E3E; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gd]').forEach((root) => {
+    const ms = [...root.querySelectorAll<HTMLElement>('.gd-m')];
+    const digits = [...root.querySelectorAll<HTMLElement>('.gd-d')];
+    const now = root.querySelector<HTMLElement>('[data-now]')!;
+    const ticks = [...root.querySelectorAll<HTMLElement>('.gd-tick')];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fmt = (n: number) => Math.round(n).toLocaleString('fr-FR').replace(/[  ]/g, ' ');
+    let cur = -1;
+    const count = (el: HTMLElement) => {
+      const to = Number(el.dataset.cnt); if (still) { el.textContent = fmt(to); return; }
+      const t0 = performance.now(); const f = (t: number) => { const k = Math.min(1, (t - t0) / 1200); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
+    };
+    const go = (k: number) => {
+      if (k === cur) return; cur = k;
+      const m = ms[k];
+      ms.forEach((x, i) => x.classList.toggle('on', i === k));
+      const t = m.dataset.t!;
+      t.split('').forEach((c, i) => { const d = digits[i]; if (!d) return; const b = d.firstElementChild as HTMLElement; if (b.textContent !== c) { b.textContent = c; d.classList.remove('roll'); void d.offsetWidth; d.classList.add('roll'); } });
+      now.textContent = m.querySelector('h3')!.textContent;
+      root.style.setProperty('--p', m.dataset.p!);
+      root.style.setProperty('--sun', String(Number(m.dataset.p) / 100));
+      ticks.forEach((x, i) => { x.style.background = i <= k ? '#05B962' : ''; });
+      m.querySelectorAll<HTMLElement>('[data-cnt]').forEach(count);
+    };
+    // the moment closest to the middle of the screen is the current one
+    const pick = () => {
+      const mid = innerHeight * 0.5; let best = 0, d = Infinity;
+      ms.forEach((m, i) => { const r = m.getBoundingClientRect(); const c = Math.abs(r.top + r.height / 2 - mid); if (c < d) { d = c; best = i; } });
+      go(best);
+    };
+    let raf = 0;
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pick(); }); }, { passive: true });
+    addEventListener('resize', pick);
+    pick();
+  });
+</script>

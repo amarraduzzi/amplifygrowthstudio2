@@ -12,6 +12,8 @@ import GarageQuote from '../GarageQuote.astro';
 import GarageHeroTill from '../GarageHeroTill.astro';
 import GarageHeroPhone from '../GarageHeroPhone.astro';
 import Device from '../Device.astro';
+import GarageDay from '../GarageDay.astro';
+import PhotoBand from '../PhotoBand.astro';
 import GarageBoard from '../GarageBoard.astro';
 import GarageReminder from '../GarageReminder.astro';
 import { tr } from '../../i18n/t';
@@ -35,38 +37,6 @@ const withUs = [
   'Les rappels vidange et visite technique, par date ou par kilométrage.',
   'Tout ce qui est à l’atelier, et ce qu’il reste à encaisser, d’un coup d’œil.',
 ];
-const steps = [
-  ['door', 'Réception', 'La plaque, le kilométrage, ce que le client signale.'],
-  ['message', 'Devis', 'Main d’œuvre et pièces chiffrées, envoyées sur WhatsApp.'],
-  ['check', 'Accord', 'Le client accepte depuis son téléphone, dans le délai du devis.'],
-  ['wallet', 'Remise', 'Réparation terminée, le client paie, l’OR est fermé.'],
-] as const;
-const reception = [
-  ['door', 'La voiture, une fois', 'Plaque, marque, modèle, année et kilométrage : la fiche est gardée pour les prochaines visites.'],
-  ['search', 'Retrouvée en une seconde', 'Par plaque, nom, téléphone ou numéro d’OR, même une voiture passée l’an dernier.'],
-  ['tag', 'Votre liste de prestations', 'Vidange, filtres, plaquettes, batterie, courroie, climatisation : une liste type à adapter à vos prix.'],
-  ['coins', 'Main d’œuvre et pièces', 'Un prix habituel pour chaque ligne, modifiable sur chaque OR.'],
-  ['clock', 'Tarif horaire', 'Proposé à chaque OR si vous en avez un, à fixer à la main sinon.'],
-  ['printer', 'Bon et ticket', 'Une ligne de votre choix en bas, par exemple vos conditions de garde des véhicules.'],
-] as const;
-const counter = [
-  ['clock', 'Devis en attente', 'Ceux que le client n’a pas encore acceptés, avant qu’ils ne soient oubliés.'],
-  ['wallet', 'Encaissé aujourd’hui', 'Ce qui est entré dans la caisse de l’atelier depuis ce matin.'],
-  ['shield', 'Remises et annulations', 'Réservées au manager, avec le motif noté sur l’OR.'],
-  ['box', 'L’historique', 'Tout ce qui a été remis, à portée de recherche, sans carnet à fouiller.'],
-] as const;
-const reminders = [
-  ['calendar', 'Par date', 'Visite technique, assurance : le client est à prévenir à une date précise.'],
-  ['pin', 'Par kilométrage', 'Vidange, pneus : le prochain passage calculé à partir du kilométrage de la voiture.'],
-  ['message', 'Un WhatsApp prêt', 'Le message est déjà écrit : vous l’envoyez en un geste.'],
-  ['bell', 'La liste à appeler', 'Les clients à prévenir sur la période, au lieu de les chercher dans un carnet.'],
-] as const;
-const evening = [
-  ['wallet', 'La caisse de l’atelier', 'Les OR payés, remis et annulés de la journée, au même endroit.'],
-  ['users', 'Votre équipe', 'Un code par personne de l’atelier, un manager pour les remises.'],
-  ['phone', 'Sur votre téléphone', 'Depuis l’espace gérant : ce qui est à l’atelier, et ce qu’il reste à encaisser.'],
-  ['shield', 'Vos réglages', 'Durée du devis, intervalle de vidange, tarif horaire : vous les fixez une fois.'],
-] as const;
 const faq = [
   ['Mes clients doivent-ils installer une application ?', 'Non. Ils reçoivent le devis sur WhatsApp et l’acceptent depuis le lien. Rien à installer, rien à créer.'],
   [tt('Mes clients peuvent-ils payer par carte sans terminal ?'), tt('Oui. La caisse affiche un QR code et le client paie par carte sur son téléphone, par votre propre compte CMI. L’argent arrive sur votre compte bancaire. Amplify ne prend aucune commission : seuls les frais de votre banque s’appliquent.')],
@@ -149,99 +119,40 @@ const faq = [
       </div>
     </div>
 
-    <!-- the life of a repair: four steps that light up one after the other -->
-    <ol class="pr-steps mt-14 grid gap-3 sm:grid-cols-4" data-steps>
-      {steps.map(([i, h, x], k) => (
-        <li class="pr-step tf relative rounded-[1.75rem] bg-paper p-6 ring-1 ring-line" style={`--d:${k * 120}ms; --k:${k}`}>
-          <span class="flex items-center justify-between"><span class="pr-ic grid size-12 place-items-center rounded-2xl bg-navy text-green transition-colors duration-500"><Icon name={i} class="size-6" /></span><span class="display text-4xl text-line" dir="ltr">{k + 1}</span></span>
-          <p class="mt-5 text-xl font-semibold">{h}</p><p class="mt-1 text-[0.95rem] leading-relaxed text-muted">{x}</p>
-          {k < 3 && <span class="pr-link absolute -end-3 top-1/2 z-10 hidden h-0.5 w-6 bg-green sm:block rtl:-scale-x-100" aria-hidden="true"></span>}
-        </li>
-      ))}
-    </ol>
   </section>
 
-  <!-- the reception -->
-  <section id="reception" class="relative isolate scroll-mt-20 overflow-hidden bg-navy text-white" data-tf>
-    <span class="sl-blob sl-blob-a" aria-hidden="true"></span>
-    <span class="sl-blob sl-blob-b" aria-hidden="true"></span>
-    <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-      <div class="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-        <div class="tf-x">
-          <h2 class="text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]"><span class="block">La réception.</span><span class="block text-green">Une fois, bien faite.</span></h2>
-          <p class="mt-5 max-w-md text-lg text-white/70">La voiture arrive. Vous saisissez la plaque, le kilométrage, ce que le client signale. La fiche est créée, et l’ordre de réparation s’ouvre avec votre liste de prestations.</p>
-        </div>
-        <div class="tf aspect-[4/3]" style="--d:150ms"><img src="/img/photos/garage-atelier-1200.webp" alt={tt('Un mécanicien penché sur le moteur d’une voiture, dans un petit atelier de quartier')} width="1200" height="896" loading="lazy" decoding="async" class="size-full rounded-[2rem] object-cover ring-1 ring-line " /></div>
-      </div>
-      <ul class="mt-16 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-        {reception.map(([i, h, x], k) => (
-          <li class="tf" style={`--d:${k * 80}ms`}>
-            <span class="grid size-11 place-items-center rounded-2xl bg-white/10 text-green ring-1 ring-white/15"><Icon name={i} class="size-5" /></span>
-            <p class="mt-4 font-semibold">{h}</p><p class="mt-1 text-[0.95rem] leading-relaxed text-white/65">{x}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <!-- 08:00: the shutter goes up -->
+  <PhotoBand name="garage-atelier" big="1200" w={1200} h={896} pos="50% 45%" alt={tt('Un mécanicien penché sur le moteur d’une voiture, dans un petit atelier de quartier')} kicker={tt('08:00')} title={tt('Le rideau se lève. La première voiture arrive.')} class="pb-14 md:pb-24" />
+
+  <!-- one working day, with a clock that follows the scroll (GarageDay) -->
+  <GarageDay />
 
   <!-- the quote on WhatsApp: the visitor builds it, accepts it, hands the car back -->
   <GarageQuote />
 
-  <!-- the workshop counter -->
+  <!-- 15:00: the client at the counter -->
+  <PhotoBand name="garage-comptoir" big="1200" w={1200} h={896} pos="50% 40%" alt={tt('Deux hommes au comptoir d’un garage : le mécanicien montre un message sur son téléphone au client')} kicker={tt('Au comptoir')} title={tt('Le client voit tout. Avant de payer.')} class="py-14 md:py-24" />
+
+  <!-- the workshop board -->
   <section id="atelier" class="relative isolate scroll-mt-20 overflow-hidden bg-navy text-white" data-tf>
     <span class="sl-blob sl-blob-a" aria-hidden="true"></span>
     <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-      <div class="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-        <div class="tf order-last aspect-[4/3] lg:order-first" style="--d:150ms"><img src="/img/photos/garage-comptoir-1200.webp" alt={tt('Deux hommes au comptoir d’un garage : le mécanicien montre un message sur son téléphone au client')} width="1200" height="896" loading="lazy" decoding="async" class="size-full rounded-[2rem] object-cover ring-1 ring-line " /></div>
-        <div class="tf-x">
-          <h2 class="text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]"><span class="block">À l’atelier.</span><span class="block text-green">Tout est sur l’OR.</span></h2>
-          <p class="mt-5 max-w-md text-lg text-white/70">Ce qui est à l’atelier, les devis qui attendent, ce qui a été remis. Remises et annulations se font ici, par le manager, avec le motif.</p>
-        </div>
+      <div class="tf-x">
+        <h2 class="text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]"><span class="block">À l’atelier.</span><span class="block text-green">Tout est sur l’OR.</span></h2>
+        <p class="mt-5 max-w-xl text-lg text-white/70">Ce qui est à l’atelier, les devis qui attendent, ce qui a été remis. Remises et annulations se font ici, par le manager, avec le motif.</p>
       </div>
-      <ul class="mt-16 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-        {counter.map(([i, h, x], k) => (
-          <li class="tf" style={`--d:${k * 90}ms`}>
-            <span class="grid size-11 place-items-center rounded-2xl bg-white/10 text-green ring-1 ring-white/15"><Icon name={i} class="size-5" /></span>
-            <p class="mt-4 font-semibold">{h}</p><p class="mt-1 text-[0.95rem] leading-relaxed text-white/65">{x}</p>
-          </li>
-        ))}
-      </ul>
       <GarageBoard />
     </div>
   </section>
 
+  <!-- months later: the service light -->
+  <PhotoBand name="garage-rappel" big="1200" w={1200} h={896} pos="50% 50%" alt={tt('Le compteur d’une voiture à 126 048 km, avec le voyant d’entretien allumé, et un téléphone au premier plan')} kicker={tt('Six mois plus tard')} title={tt('Le voyant s’allume. Votre message aussi.')} class="pt-14 md:pt-24" />
+
   <!-- the reminders -->
   <section id="rappels" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 md:py-24" data-tf>
-    <div class="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-      <div>
-        <h2 class="tf text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]"><span class="block">Le client revient.</span><span class="block text-green-deep">Au bon moment.</span></h2>
-        <p class="tf mt-4 max-w-xl text-lg text-muted" style="--d:100ms">Vidange, visite technique, assurance, pneus : vous indiquez une date ou un kilométrage, et la liste des clients à prévenir se remplit toute seule.</p>
-      </div>
-      <div class="tf aspect-[4/3]" style="--d:150ms"><img src="/img/photos/garage-rappel-1200.webp" alt={tt('Le compteur d’une voiture à 126 048 km, avec le voyant d’entretien allumé, et un téléphone au premier plan')} width="1200" height="896" loading="lazy" decoding="async" class="size-full rounded-[2rem] object-cover ring-1 ring-line " /></div>
-    </div>
-    <ul class="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-      {reminders.map(([i, h, x], k) => (
-        <li class="tf" style={`--d:${k * 90}ms`}>
-          <span class="grid size-11 place-items-center rounded-2xl bg-green/15 text-green-deep"><Icon name={i} class="size-5" /></span>
-          <p class="mt-4 font-semibold">{h}</p><p class="mt-1 text-[0.95rem] leading-relaxed text-muted">{x}</p>
-        </li>
-      ))}
-    </ul>
+    <h2 class="tf text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]"><span class="block">Le client revient.</span><span class="block text-green-deep">Au bon moment.</span></h2>
+    <p class="tf mt-4 max-w-xl text-lg text-muted" style="--d:100ms">Vidange, visite technique, assurance, pneus : vous indiquez une date ou un kilométrage, et la liste des clients à prévenir se remplit toute seule. Le WhatsApp est déjà écrit, vous l’envoyez en un geste.</p>
     <GarageReminder />
-  </section>
-
-  <!-- the evening -->
-  <section id="caisse" class="mx-auto max-w-6xl scroll-mt-20 px-4 pb-14 sm:px-6 md:pb-24" data-tf>
-    <h2 class="tf text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]"><span class="block">Le soir, la caisse.</span><span class="block text-green-deep">Et vos chiffres.</span></h2>
-    <p class="tf mt-4 max-w-2xl text-lg text-muted" style="--d:100ms">Ce qui a été payé, remis ou annulé dans la journée, au même endroit. Et sur votre téléphone, sans passer à l’atelier.</p>
-    <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {evening.map(([i, h, x], k) => (
-        <li class="tf rounded-[1.75rem] bg-paper p-6 ring-1 ring-line" style={`--d:${k * 80}ms`}>
-          <span class="grid size-11 place-items-center rounded-2xl bg-navy text-green"><Icon name={i} class="size-5" /></span>
-          <p class="mt-4 font-semibold">{h}</p><p class="mt-1 text-[0.95rem] leading-relaxed text-muted">{x}</p>
-        </li>
-      ))}
-    </ul>
   </section>
 
   <!-- the customers who do not come back, with the garage's own numbers -->
@@ -290,16 +201,6 @@ const faq = [
   </section>
   <CountUp />
 </Base>
-
-<style>
-  /* the four steps light up one after the other, then stay lit */
-  .js [data-steps].in .pr-ic { animation: pr-lit .6s ease both; animation-delay: calc(var(--k) * 450ms + 500ms); }
-  @keyframes pr-lit { 0% { background: #001E3E; color: #05B962; } 50% { background: #05B962; color: #001E3E; transform: scale(1.08); } 100% { background: #05B962; color: #001E3E; } }
-  .js [data-steps] .pr-link { transform-origin: left; transform: scaleX(0); }
-  .js [data-steps].in .pr-link { transition: transform .4s ease; transition-delay: calc(var(--k) * 450ms + 800ms); transform: scaleX(1); }
-  :global(html[dir="rtl"]) .js [data-steps].in .pr-link { transform: scaleX(-1); }
-  @media (prefers-reduced-motion: reduce) { .js [data-steps].in .pr-ic { animation: none; background: #05B962; color: #001E3E; } .js [data-steps] .pr-link { transform: none; } }
-</style>
 
 <script>
   // the calculator: the garage's own numbers, nothing is sent
