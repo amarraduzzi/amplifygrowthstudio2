@@ -1,0 +1,73 @@
+---
+// The client's phone in the garage hero: WhatsApp. It follows the till's timeline (data-st on the [data-gh]
+// scene): the garage is typing, the quote arrives with its lines and total, Karim taps "Accepter le devis",
+// the button turns into "Accepté", and the garage answers that the car goes on the lift.
+// Demo garage, invented car, invented prices.
+import { tr, langOf } from '../i18n/t';
+const lang = langOf(Astro.url);
+const tt = tr(lang);
+---
+<div class="gp" dir={lang === 'ar' ? 'rtl' : 'ltr'} aria-hidden="true">
+<div class="gp-in">
+  <div class="gp-hd"><span class="gp-av">GD</span><p><b>Garage Démo</b><small>{tt('en ligne')}</small></p></div>
+  <div class="gp-chat">
+    <p class="gp-day">{tt('Aujourd’hui')}</p>
+    <p class="gp-b gp-me gp-m0">{tt('Bonjour, la Logan freine bizarrement. Je la dépose ce matin.')}<small dir="ltr">08:31</small></p>
+    <p class="gp-typing"><i></i><i></i><i></i></p>
+    <div class="gp-b gp-q">
+      <p class="gp-qt">{tt('Devis')} · OR n° 214</p>
+      <p class="gp-car" dir="ltr">Dacia Logan · 48213-ب-6</p>
+      <ul>
+        <li><span>{tt('Vidange + filtre à huile')}</span><span dir="ltr">430</span></li>
+        <li><span>{tt('Plaquettes avant')}</span><span dir="ltr">520</span></li>
+        <li><span>{tt('Main d’œuvre, 1,5 h')}</span><span dir="ltr">300</span></li>
+      </ul>
+      <p class="gp-sum"><span>{tt('Total')}</span><b dir="ltr">1 250 DH</b></p>
+      <p class="gp-val">{tt('Valable 7 jours')}<small dir="ltr">08:44</small></p>
+      <span class="gp-cta"><span class="c0">{tt('Accepter le devis')}</span><span class="c1">✓ {tt('Accepté')}</span></span>
+    </div>
+    <p class="gp-b gp-them gp-m2">{tt('Merci Karim. La voiture passe sur le pont, on vous prévient quand elle est prête.')}<small dir="ltr">08:46</small></p>
+  </div>
+  <div class="gp-bar"><span>{tt('Message')}</span><i></i></div>
+</div>
+</div>
+
+<style is:global>
+  .gp { container-type: inline-size; position: relative; aspect-ratio: 600 / 1180; overflow: hidden; background: #EFEAE2; color: #111B21; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  .gp-in { font-size: 4.6cqw; height: 100%; display: flex; flex-direction: column; }
+  .gp-hd { display: flex; align-items: center; gap: .55em; padding: .7em .8em; background: #008069; color: #fff; }
+  .gp-av { display: grid; place-items: center; width: 2em; height: 2em; border-radius: 99px; background: #19C46A; color: #04213A; font-weight: 800; font-size: .85em; }
+  .gp-hd p { display: grid; line-height: 1.15; } .gp-hd b { font-size: .95em; } .gp-hd small { font-size: .65em; opacity: .85; }
+  .gp-chat { flex: 1; display: flex; flex-direction: column; gap: .45em; padding: .7em .6em; overflow: hidden; }
+  .gp-day { align-self: center; padding: .25em .7em; border-radius: .5em; background: #fff; font-size: .6em; color: #54656F; }
+  .gp-b { position: relative; max-width: 86%; padding: .5em .6em 1.1em; border-radius: .7em; font-size: .72em; line-height: 1.35; box-shadow: 0 1px .5px rgba(11, 20, 26, .13); }
+  .gp-b small { position: absolute; bottom: .3em; inset-inline-end: .6em; font-size: .75em; color: #667781; }
+  .gp-me { align-self: flex-end; background: #D9FDD3; }
+  .gp-them, .gp-q { align-self: flex-start; background: #fff; }
+  .gp-q { width: 86%; padding-bottom: .5em; }
+  .gp-qt { font-weight: 700; font-size: 1.05em; } .gp-car { font-size: .85em; color: #54656F; }
+  .gp-q ul { margin-top: .4em; padding-top: .35em; border-top: 1px solid #E9EDEF; display: grid; gap: .2em; }
+  .gp-q li { display: flex; justify-content: space-between; gap: .5em; }
+  .gp-sum { display: flex; justify-content: space-between; margin-top: .35em; padding-top: .35em; border-top: 1px solid #E9EDEF; font-weight: 700; }
+  .gp-val { position: relative; padding-bottom: .9em; margin-top: .2em; font-size: .85em; color: #54656F; }
+  .gp-cta { display: grid; margin: .2em -.6em -.5em; padding: .65em; border-top: 1px solid #E9EDEF; text-align: center; font-weight: 700; color: #008069; transition: background .35s, color .35s; border-radius: 0 0 .7em .7em; }
+  .gp-cta > span { grid-area: 1 / 1; transition: opacity .25s; } .gp-cta .c1 { opacity: 0; }
+  .gp-typing { align-self: flex-start; display: flex; gap: .25em; padding: .65em .75em; border-radius: .7em; background: #fff; }
+  .gp-typing i { width: .4em; height: .4em; border-radius: 99px; background: #8696A0; animation: gp-dot 1s infinite; } .gp-typing i:nth-child(2) { animation-delay: .15s; } .gp-typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes gp-dot { 50% { transform: translateY(-.25em); opacity: .5; } }
+  .gp-bar { display: flex; align-items: center; gap: .5em; padding: .5em .6em .9em; }
+  .gp-bar span { flex: 1; padding: .55em .9em; border-radius: 99px; background: #fff; font-size: .7em; color: #8696A0; } .gp-bar i { width: 2.1em; height: 2.1em; border-radius: 99px; background: #008069; }
+
+  /* hidden until the till's timeline reaches them */
+  .gp-typing, .gp-q, .gp-m2 { display: none; }
+  [data-st="4"] .gp-typing { display: flex; }
+  [data-st="5"] .gp-q, [data-st="6"] .gp-q, [data-st="7"] .gp-q { display: block; animation: chat-in .45s cubic-bezier(.2, .7, .2, 1) both; }
+  [data-st="6"] .gp-q, [data-st="7"] .gp-q { animation: none; }
+  [data-st="6"] .gp-cta, [data-st="7"] .gp-cta { background: #008069; color: #fff; animation: gp-tap .5s ease; }
+  [data-st="6"] .c0, [data-st="7"] .c0 { opacity: 0; } [data-st="6"] .c1, [data-st="7"] .c1 { opacity: 1; }
+  [data-st="7"] .gp-m2 { display: block; animation: chat-in .45s cubic-bezier(.2, .7, .2, 1) both; }
+  /* the earlier message makes room once the quote is there (small screens) */
+  [data-st="7"] .gp-m0 { display: none; }
+  @keyframes gp-tap { 0% { transform: scale(1); } 40% { transform: scale(.95); } 100% { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .gp * { animation: none !important; transition: none !important; } }
+</style>
