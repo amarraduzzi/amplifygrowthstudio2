@@ -1,0 +1,143 @@
+---
+// The practice's stock, played live. On the left the Stock screen of Amplify: the assistant takes a box of gloves (3 → 2),
+// it falls to its minimum and turns "À commander"; one tap on "Commander" and on the right the supplier's WhatsApp gets the
+// order, the items read "Commandé". Then an implant is placed: its lot goes into the patient's file.
+// Plays once in view, again every 15 s while on screen; reduced motion: the finished scene. Demo practice, invented.
+import { tr, langOf } from '../i18n/t';
+const tt = tr(langOf(Astro.url));
+---
+<div class="ds" data-ds>
+  <div class="ds-stage">
+    <div class="ds-pc">
+      <div class="ds-scr" dir="ltr">
+        <div class="ds-bar"><i class="ds-logo"></i><b>Amplify Dentaire</b><span>{tt('Stock')}</span>
+          <em class="ds-order">🛒 {tt('Commander')} <u>2</u></em></div>
+        <p class="ds-meta">{tt('Valeur : 18 420 DH')} · {tt('utilisé en 30 jours : 3 960 DH')}</p>
+        <ul class="ds-list">
+          <li class="ds-row ds-gloves">
+            <span class="ds-name"><b>Gants nitrile (M)</b><small>{tt('min. 3')} · Dental Maroc <span class="ds-low">{tt('À commander')}</span><span class="ds-ord">{tt('Commandé le 1 déc.')}</span></small></span>
+            <span class="ds-qty"><s class="q3">3</s><s class="q2">2</s><small>{tt('boîte')}</small></span>
+            <span class="ds-btn ds-minus">−</span><span class="ds-btn">🚚</span>
+          </li>
+          <li class="ds-row ds-arti">
+            <span class="ds-name"><b>Articaïne adrénalinée</b><small>{tt('min. 2')} · Dental Maroc <span class="ds-low ds-on">{tt('À commander')}</span><span class="ds-ord">{tt('Commandé le 1 déc.')}</span></small></span>
+            <span class="ds-qty ds-warn"><s>2</s><small>{tt('boîte')}</small></span>
+            <span class="ds-btn">−</span><span class="ds-btn">🚚</span>
+          </li>
+          <li class="ds-row">
+            <span class="ds-name"><b>Composite A2</b><small>{tt('min. 2')} · <span class="ds-exp">{tt('Périme le 12 janv.')}</span></small></span>
+            <span class="ds-qty"><s>5</s><small>{tt('seringue')}</small></span>
+            <span class="ds-btn">−</span><span class="ds-btn">🚚</span>
+          </li>
+          <li class="ds-row ds-impl">
+            <span class="ds-name"><b>🛡 Implant 4.1 × 10</b><small>{tt('réf.')} BL-4110 · {tt('tracé par patient')}</small></span>
+            <span class="ds-qty"><s class="q3">3</s><s class="q2">2</s><small>{tt('pièce')}</small></span>
+            <span class="ds-btn">🚚</span>
+          </li>
+        </ul>
+        <p class="ds-note"><b>{tt('Dossier de Youssef Benali')}</b>{tt('Posé : Implant 4.1 × 10 (réf. BL-4110), lot LOT-7781, exp. 01/03/2030 : site 36')}</p>
+      </div>
+    </div>
+    <div class="ds-phone">
+      <div class="ds-ph">
+        <p class="ds-head"><b>Dental Maroc</b><small>WhatsApp</small></p>
+        <div class="ds-chat">
+          <p class="ds-msg">{tt('Bonjour Dental Maroc, commande du cabinet Dr Benjelloun :')}<br />- 10 {tt('boîte')} Gants nitrile (M)<br />- 6 {tt('boîte')} Articaïne adrénalinée<br />{tt('Merci de nous confirmer le délai de livraison.')}<i>09:42 ✓✓</i></p>
+          <p class="ds-rep">{tt('Bien reçu, livraison demain matin.')}<i>09:47</i></p>
+        </div>
+      </div>
+    </div>
+    <span class="ds-tap" aria-hidden="true"></span>
+  </div>
+</div>
+
+<style is:global>
+  .ds { --g: #05B962; --n: #020F20; --amber: #f0a43a; }
+  .ds-stage { position: relative; display: grid; grid-template-columns: 1fr 15rem; align-items: center; gap: 2rem; }
+  .ds-pc { border-radius: 1.2rem; background: #0B1422; padding: .7rem; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .55); }
+  .ds-scr { container-type: inline-size; --u: 1cqw; position: relative; overflow: hidden; border-radius: .7rem; background: #071B36; color: #ECF2FA; font-size: calc(var(--u) * 1.5); padding-bottom: 1.4cqw; }
+  .ds-bar { display: flex; align-items: center; gap: .8cqw; padding: 1cqw 1.4cqw; background: #020F20; white-space: nowrap; }
+  .ds-bar > span { color: #8CA0BE; }
+  .ds-logo { width: 1.4cqw; height: 1.4cqw; border-radius: .3cqw; background: var(--g); }
+  .ds-order { margin-inline-start: auto; font-style: normal; font-weight: 800; padding: .5cqw 1cqw; border-radius: .7cqw; background: #12305a; color: #c9d4e4; transition: background .3s, color .3s, transform .2s; }
+  .ds-order u { text-decoration: none; display: inline-block; min-width: 1.8cqw; text-align: center; }
+  .ds[data-step="2"] .ds-order, .ds[data-step="3"] .ds-order { background: var(--g); color: var(--n); }
+  .ds[data-step="3"] .ds-order { transform: scale(.94); }
+  .ds[data-step="4"] .ds-order, .ds[data-step="5"] .ds-order, .ds[data-step="6"] .ds-order { opacity: .55; }
+  .ds[data-step="4"] .ds-order u, .ds[data-step="5"] .ds-order u, .ds[data-step="6"] .ds-order u { visibility: hidden; }
+  .ds-meta { padding: 1cqw 1.4cqw 0; color: #8CA0BE; font-size: calc(var(--u) * 1.25); }
+  .ds-list { display: grid; gap: .8cqw; padding: 1cqw 1.4cqw; }
+  .ds-row { display: flex; align-items: center; gap: 1cqw; border-radius: .9cqw; background: #12305a; padding: .9cqw 1.2cqw; transition: box-shadow .3s; }
+  .ds-name { flex: 1; min-width: 0; display: grid; }
+  .ds-name b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ds-name small { color: #8CA0BE; font-size: calc(var(--u) * 1.2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ds-low, .ds-ord { display: none; font-weight: 800; margin-inline-start: .6cqw; }
+  .ds-low { color: var(--amber); } .ds-ord { color: var(--g); }
+  .ds-low.ds-on { display: inline; }
+  .ds-exp { color: var(--amber); font-weight: 800; }
+  .ds-qty { position: relative; display: grid; justify-items: end; min-width: 5cqw; font-size: calc(var(--u) * 2.8); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+  .ds-qty s { text-decoration: none; }
+  .ds-qty small { font-family: inherit; font-size: calc(var(--u) * 1); color: #8CA0BE; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; }
+  .ds-warn s { color: var(--amber); }
+  .ds-qty .q2 { display: none; }
+  .ds-btn { display: grid; place-items: center; width: 3.6cqw; height: 3.6cqw; border-radius: .7cqw; background: #1b3d6e; font-weight: 800; font-size: calc(var(--u) * 1.6); }
+  /* step 1: one box of gloves taken: 3 → 2, it falls to its minimum */
+  .ds[data-step] .ds-gloves .q3 { display: none; } .ds[data-step] .ds-gloves .q2 { display: block; color: var(--amber); }
+  .ds[data-step] .ds-gloves .ds-low { display: inline; }
+  .ds[data-step="1"] .ds-gloves { box-shadow: inset 0 0 0 .25cqw var(--amber); }
+  /* step 4+: ordered */
+  .ds[data-step="4"] .ds-gloves .ds-low, .ds[data-step="5"] .ds-gloves .ds-low, .ds[data-step="6"] .ds-gloves .ds-low,
+  .ds[data-step="4"] .ds-arti .ds-low, .ds[data-step="5"] .ds-arti .ds-low, .ds[data-step="6"] .ds-arti .ds-low { display: none; }
+  .ds[data-step="4"] .ds-ord, .ds[data-step="5"] .ds-ord, .ds[data-step="6"] .ds-ord { display: inline; }
+  /* step 5+: the implant is placed */
+  .ds[data-step="5"] .ds-impl .q3, .ds[data-step="6"] .ds-impl .q3 { display: none; }
+  .ds[data-step="5"] .ds-impl .q2, .ds[data-step="6"] .ds-impl .q2 { display: block; }
+  .ds[data-step="5"] .ds-impl { box-shadow: inset 0 0 0 .25cqw var(--g); }
+  .ds-note { margin: .4cqw 1.4cqw 0; padding: 1cqw 1.2cqw; border-radius: .8cqw; background: var(--g); color: var(--n); font-weight: 700; font-size: calc(var(--u) * 1.25);
+    opacity: 0; transform: translateY(1cqw); transition: opacity .35s, transform .35s; }
+  .ds-note b { display: block; font-weight: 800; }
+  .ds[data-step="5"] .ds-note, .ds[data-step="6"] .ds-note { opacity: 1; transform: none; }
+
+  .ds-phone { justify-self: center; width: 15rem; border-radius: 2.2rem; background: #0B1422; padding: .55rem; box-shadow: 0 40px 70px -25px rgba(0, 0, 0, .55); }
+  .ds-ph { height: 23rem; border-radius: 1.75rem; overflow: hidden; background: #e7dfd3; color: #1d2a2a; font-size: .76rem; display: flex; flex-direction: column; }
+  .ds-head { display: grid; padding: 2.2rem .9rem .6rem; background: #0e3b3a; color: #fff; }
+  .ds-head small { opacity: .7; }
+  .ds-chat { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: .45rem; padding: .8rem; }
+  .ds-msg, .ds-rep { position: relative; max-width: 88%; border-radius: .7rem; padding: .5rem .65rem 1.1rem; box-shadow: 0 1px 1px rgba(0, 0, 0, .08); line-height: 1.35;
+    opacity: 0; transform: translateY(.6rem); transition: opacity .35s, transform .35s; }
+  .ds-msg { align-self: flex-end; background: #dcf8c6; }
+  .ds-rep { align-self: flex-start; background: #fff; }
+  .ds-msg i, .ds-rep i { position: absolute; bottom: .25rem; inset-inline-end: .5rem; font-style: normal; font-size: .62rem; color: #6b7c7c; }
+  .ds[data-step="3"] .ds-msg, .ds[data-step="4"] .ds-msg, .ds[data-step="5"] .ds-msg, .ds[data-step="6"] .ds-msg { opacity: 1; transform: none; }
+  .ds[data-step="4"] .ds-rep, .ds[data-step="5"] .ds-rep, .ds[data-step="6"] .ds-rep { opacity: 1; transform: none; }
+
+  .ds-tap { position: absolute; z-index: 3; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: rgba(5, 185, 98, .35); box-shadow: 0 0 0 2px rgba(5, 185, 98, .8);
+    left: 50%; top: 50%; opacity: 0; transform: scale(.6); transition: left .7s cubic-bezier(.5, 0, .2, 1), top .7s cubic-bezier(.5, 0, .2, 1), opacity .3s, transform .2s; pointer-events: none; }
+  .ds[data-step="1"] .ds-tap { left: calc(100% - 15rem - 2rem - 9%); top: 30%; opacity: 1; transform: scale(.75); }
+  .ds[data-step="2"] .ds-tap, .ds[data-step="3"] .ds-tap { left: calc(100% - 15rem - 2rem - 13%); top: 7%; opacity: 1; transform: scale(1); }
+  .ds[data-step="3"] .ds-tap { transform: scale(.75); }
+  .ds[data-step="4"] .ds-tap, .ds[data-step="5"] .ds-tap, .ds[data-step="6"] .ds-tap { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .ds *, .ds *::before { transition: none !important; animation: none !important; } }
+  @media (max-width: 760px) {
+    .ds-stage { grid-template-columns: 1fr; gap: 1.5rem; }
+    .ds-scr { --u: 1.8cqw; }
+    .ds-tap { display: none; }
+  }
+</style>
+
+<script>
+  // gloves taken (3 → 2, to order), "Commander", the WhatsApp order, the supplier answers, an implant placed with its lot
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-ds]').forEach((root) => {
+    const at = (s: number) => root.setAttribute('data-step', String(s));
+    if (still || !('IntersectionObserver' in window)) { at(6); return; }
+    const play = () => [[1, 500], [2, 2200], [3, 3200], [4, 5200], [5, 7600], [6, 11500]].forEach(([s, ms]) => window.setTimeout(() => at(s), ms));
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      play();
+      window.setInterval(() => { const r = root.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) { root.removeAttribute('data-step'); window.setTimeout(play, 400); } }, 15000);
+    }, { threshold: 0.35 });
+    io.observe(root);
+  });
+</script>
