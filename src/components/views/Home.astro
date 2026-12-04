@@ -172,11 +172,11 @@ const img = (k: string) => `/img/hanout-${k}-${lang === 'ar' ? 'ar' : 'fr'}.webp
         </div>
         <ul class="tp-row" data-tp-row>
           {picker.map(([k, ic, l]) => (
-            <li><button type="button" class="tp-chip" data-tp={k} aria-pressed="false">
+            <li><a href={ROUTES[k][lang]} class="tp-chip" data-tp={k}>
               <span class="tp-ico"><Icon name={ic} class="size-5" /></span>
               <span>{tt(l)}</span>
               <i class="tp-bar" aria-hidden="true"></i>
-            </button></li>
+            </a></li>
           ))}
         </ul>
       </div>
@@ -463,7 +463,7 @@ const img = (k: string) => `/img/hanout-${k}-${lang === 'ar' ? 'ar' : 'fr'}.webp
       let i = 0, timer = 0, resume = 0, hold = false;
       const set = (k: string) => {
         slides.forEach((x) => { const on = x.dataset.s === k; x.classList.toggle('on', on); x.setAttribute('aria-hidden', String(!on)); });
-        chips.forEach((c) => { const on = c.dataset.tp === k; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
+        chips.forEach((c) => { c.classList.toggle('on', c.dataset.tp === k); });
         // keep the active chip in view inside the row (never scrolls the page)
         const c = chips.find((x) => x.dataset.tp === k);
         if (c && row.scrollWidth > row.clientWidth + 2) {
@@ -478,7 +478,8 @@ const img = (k: string) => `/img/hanout-${k}-${lang === 'ar' ? 'ar' : 'fr'}.webp
       // a visitor choice holds the tour for a while, then it carries on
       const take = () => { hold = true; stop(); clearTimeout(resume); resume = window.setTimeout(() => { hold = false; go(); }, 12000); };
       chips.forEach((c) => {
-        c.addEventListener('click', () => { take(); pick(c.dataset.tp!); });
+        // the click follows the link to the trade page; hover and keyboard focus preview it on the stage
+        c.addEventListener('focus', () => { take(); pick(c.dataset.tp!); });
         c.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { take(); pick(c.dataset.tp!); } });
       });
       hs.addEventListener('pointerdown', take);
