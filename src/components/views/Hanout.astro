@@ -3,6 +3,8 @@
 // Same look as the pressing and salons pages. Real screenshots of the demo shop ("Hanout Fatima", invented
 // names), in Arabic on the Arabic page. No clients or results are claimed. Prices come from SECTOR in config.ts.
 import Base from '../../layouts/Base.astro';
+import { faqSchema, serviceSchema } from '../../lib/schema';
+import { abs } from '../../i18n/routes';
 import Device from '../Device.astro';
 import Faq from '../Faq.astro';
 import SectorPrices from '../SectorPrices.astro';
@@ -92,8 +94,11 @@ const faq = [
   ['Qui installe tout ?', 'Nous. Nous passons à la boutique, les produits courants sont déjà prêts, et nous vous montrons tout sur votre téléphone.'],
   ['Et si j’arrête ?', 'Sans engagement : vous arrêtez quand vous voulez. Vous pouvez exporter vos comptes.'],
 ];
+// Structured data for Google and AI search: the service and, where there is one, the FAQ (same text as on the page).
+const description = tt('Le cahier de kridi dans votre téléphone, avec le rappel sur WhatsApp. La caisse, le stock, les fournisseurs et les commandes du quartier si vous voulez. En arabe et en français, même sans internet.');
+const schema = [serviceSchema('Amplify Hanout', description, abs(ROUTES.hanout[lang])), faqSchema(faq.map(([q, a]) => [tt(q), tt(a)]))].filter(Boolean) as Record<string, unknown>[];
 ---
-<Base lang={lang} page="hanout" title={tt('Amplify Hanout : le kridi, la caisse et le stock du hanout | Amplify Growth Studio')} description={tt('Le cahier de kridi dans votre téléphone, avec le rappel sur WhatsApp. La caisse, le stock, les fournisseurs et les commandes du quartier si vous voulez. En arabe et en français, même sans internet.')} wa={wa}>
+<Base lang={lang} page="hanout" title={tt('Amplify Hanout : le kridi, la caisse et le stock du hanout | Amplify Growth Studio')} description={description} wa={wa} schema={schema}>
   <!-- hero: the owner's phone lands, the client's kridi page and the till drop beside it, the day plays out in chips -->
   <section class="relative">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-10 pt-8 sm:px-6 md:pt-14 lg:grid-cols-[1fr_1.1fr] lg:gap-12 lg:pb-14">

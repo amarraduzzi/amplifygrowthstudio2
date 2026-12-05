@@ -35,6 +35,8 @@ const business = {
   '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': `${SITE.url}/#business`,
   name: SITE.name, url: SITE.url, telephone: `+${CONTACT.whatsapp}`, email: CONTACT.email, address,
   areaServed: { '@type': 'Country', name: 'Maroc' },
+  // the team works in Arabic and French (as the home page says); the site is also in English
+  contactPoint: { '@type': 'ContactPoint', telephone: `+${CONTACT.whatsapp}`, contactType: 'customer service', areaServed: 'MA', availableLanguage: ['ar', 'fr', 'en'] },
   ...(isPlaceholder(CONTACT.googleProfileUrl) ? {} : { sameAs: [CONTACT.googleProfileUrl] }),
 };
 const crumbs = page === 'home' ? [] : [{
