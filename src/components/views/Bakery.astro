@@ -82,11 +82,11 @@ const finalWords = `${tt('Voyez votre pâtisserie')} ${tt('dans Amplify.')}`.spl
   <section class="relative">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-8 sm:px-6 md:pt-14 lg:grid-cols-[1fr_1fr] lg:gap-14">
       <div>
-        <p class="fade-up inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-sm font-semibold ring-1 ring-line"><Icon name="cake" class="size-4 text-green-deep" />{tt('Pâtisseries, boulangeries, traiteurs')}</p>
-        <h1 class="mt-5 text-[clamp(2.9rem,5.6vw,5rem)]">
+        <h1 class="fade-up inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-sm font-semibold ring-1 ring-line w-fit" style="text-transform:none;font-stretch:100%;line-height:1.4;letter-spacing:0;font-weight:600"><Icon name="cake" class="size-4 text-green-deep" />{tt('Logiciel de caisse pour pâtisserie et boulangerie')}</h1>
+        <p class="display mt-5 text-[clamp(2.9rem,5.6vw,5rem)]">
           <span class="block overflow-hidden pb-[0.04em]"><span class="rise inline-block" style="--d:80ms">{tt('Combien vous coûte')}</span></span>
           <span class="block overflow-hidden pb-[0.04em]"><span class="rise relative inline-block text-green-deep" style="--d:200ms">{tt('vraiment un croissant ?')}<span class="draw absolute inset-x-0 -bottom-[0.01em] h-[0.05em] origin-left rounded-full bg-green md:h-[0.07em] rtl:origin-right" style="--d:700ms" aria-hidden="true"></span></span></span>
-        </h1>
+        </p>
         <p class="fade-up mt-5 max-w-xl text-lg text-muted md:text-xl" style="--d:300ms">{tt('Le beurre augmente, la pâte aussi, et vos prix restent les mêmes. Amplify calcule le coût de chaque pièce à partir de vos recettes et de vos préparations maison, et vous dit combien produire demain.')}</p>
         <div class="fade-up mt-7 flex flex-wrap items-center gap-3" style="--d:400ms">
           <WaButton text={wa} label={tt('Voir une démo pâtisserie')} where="bakery-hero" class="px-7 text-lg" />

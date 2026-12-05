@@ -48,11 +48,11 @@ const channels: [string, string, [number, number][]][] = [
     <span class="pointer-events-none absolute -start-40 -top-40 -z-10 size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(5,185,98,.14),transparent_65%)]" aria-hidden="true"></span>
     <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-8 sm:px-6 md:pt-14 lg:grid-cols-[1.1fr_0.9fr]">
       <div>
-        <p class="fade-up inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-sm font-semibold ring-1 ring-line"><span class="size-2 rounded-full bg-green"></span>{tt('Location courte durée')}</p>
-        <h1 class="mt-5 text-[clamp(3rem,6.2vw,5.4rem)]">
+        <h1 class="fade-up inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-sm font-semibold ring-1 ring-line w-fit" style="text-transform:none;font-stretch:100%;line-height:1.4;letter-spacing:0;font-weight:600"><span aria-hidden="true" class="size-2 rounded-full bg-green"></span>{tt('Gestion de location courte durée au Maroc')}</h1>
+        <p class="display mt-5 text-[clamp(3rem,6.2vw,5.4rem)]">
           <span class="block overflow-hidden pb-[0.04em]"><span class="rise inline-block" style="--d:80ms">{tt('Vous louez à la nuit ?')}</span></span>
           <span class="block overflow-hidden pb-[0.04em]"><span class="rise inline-block text-green-deep" style="--d:200ms">{tt('Arrêtez de tout répéter.')}</span></span>
-        </h1>
+        </p>
         <p class="fade-up mt-6 max-w-xl text-lg text-muted md:text-xl" style="--d:300ms">{tt('Dix messages pour une réservation, un acompte qui n’arrive pas, deux clients le même soir. Avec Amplify, vous envoyez un lien : le client voit les dates libres et le prix, et vous recevez une demande complète.')}</p>
         <div class="fade-up mt-8 flex flex-wrap items-center gap-3" style="--d:400ms">
           <WaButton text={wa} label={tt('Demander une démo')} where="stay-hero" class="px-7 text-lg" />

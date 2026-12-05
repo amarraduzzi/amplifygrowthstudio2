@@ -383,7 +383,15 @@ export const fixEn: Record<string, string> = {
   "Date de dépôt": "Drop-off date",
   "N°, téléphone ou nom": "No., phone or name",
   "café près de moi": "café near me",
-  "Le meilleur service, c’est celui qu’on ne voit pas. Pas de main levée, pas d’allergie répétée, pas de table oubliée.": "The best service is the one you don't see. No raised hands, no allergy said twice, no forgotten table."
+  "Le meilleur service, c’est celui qu’on ne voit pas. Pas de main levée, pas d’allergie répétée, pas de table oubliée.": "The best service is the one you don't see. No raised hands, no allergy said twice, no forgotten table.",
+  "Logiciel pour hôtels et riads au Maroc": "Software for hotels and riads in Morocco",
+  "Logiciel pour cabinet dentaire au Maroc": "Dental practice software in Morocco",
+  "Logiciel pour cabinet médical au Maroc": "Medical practice software in Morocco",
+  "Logiciel de caisse pour pâtisserie et boulangerie": "POS software for pastry shops and bakeries",
+  "Logiciel pour restaurant gastronomique": "Fine dining restaurant software",
+  "Logiciel immobilier au Maroc": "Real estate software in Morocco",
+  "Logiciel pour agent immobilier indépendant": "Software for independent estate agents",
+  "Gestion de location courte durée au Maroc": "Short-term rental management in Morocco"
 };
 export const fixAr: Record<string, string> = {
   "Prix moyen d’une prestation (DH)": "متوسط ثمن الخدمة (درهم)",
@@ -768,5 +776,13 @@ export const fixAr: Record<string, string> = {
   "Date de dépôt": "تاريخ الإيداع",
   "N°, téléphone ou nom": "الرقم، الهاتف أو الاسم",
   "café près de moi": "مقهى قريب مني",
-  "Le meilleur service, c’est celui qu’on ne voit pas. Pas de main levée, pas d’allergie répétée, pas de table oubliée.": "أفضل خدمة هي التي لا تُرى. لا يد مرفوعة، لا حساسية تُكرَّر، ولا طاولة منسية."
+  "Le meilleur service, c’est celui qu’on ne voit pas. Pas de main levée, pas d’allergie répétée, pas de table oubliée.": "أفضل خدمة هي التي لا تُرى. لا يد مرفوعة، لا حساسية تُكرَّر، ولا طاولة منسية.",
+  "Logiciel pour hôtels et riads au Maroc": "برنامج للفنادق والرياضات في المغرب",
+  "Logiciel pour cabinet dentaire au Maroc": "برنامج لعيادات طب الأسنان في المغرب",
+  "Logiciel pour cabinet médical au Maroc": "برنامج للعيادات الطبية في المغرب",
+  "Logiciel de caisse pour pâtisserie et boulangerie": "برنامج الكاشير لمحلات الحلويات والمخابز",
+  "Logiciel pour restaurant gastronomique": "برنامج للمطاعم الراقية",
+  "Logiciel immobilier au Maroc": "برنامج العقار في المغرب",
+  "Logiciel pour agent immobilier indépendant": "برنامج للوسيط العقاري المستقل",
+  "Gestion de location courte durée au Maroc": "تسيير الكراء قصير المدة في المغرب"
 };
