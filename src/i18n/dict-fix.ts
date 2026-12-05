@@ -494,7 +494,15 @@ export const fixEn: Record<string, string> = {
   "L’ordonnance part sur WhatsApp. Le patient la montre à la pharmacie sur son téléphone, ou l’imprime.": "The prescription goes out on WhatsApp. The patient shows it at the pharmacy on their phone, or prints it.",
   "Comment éviter les grandes tables qui ne viennent pas ?": "How do I avoid large tables that don’t show up?",
   "Un acompte confirme la réservation des grandes tables. Il est déduit de l’addition le soir même, ou reste au restaurant si personne ne vient.": "A deposit confirms the booking for large tables. It is deducted from the bill that evening, or stays with the restaurant if nobody comes.",
-  "{n} avis": "{n} reviews"
+  "{n} avis": "{n} reviews",
+  "TICKET": "RECEIPT",
+  "Ce que le commerce perd sans le voir": "What the business loses without seeing it",
+  "Kridi qui ne rentre pas": "Kridi that never comes back",
+  "Marge que personne ne calcule": "Margin nobody calculates",
+  "Rendez-vous oublié": "Forgotten appointment",
+  "Stock qui disparaît": "Stock that disappears",
+  "Total perdu": "Total lost",
+  "invisible": "invisible"
 };
 export const fixAr: Record<string, string> = {
   "Prix moyen d’une prestation (DH)": "متوسط ثمن الخدمة (درهم)",
@@ -990,5 +998,13 @@ export const fixAr: Record<string, string> = {
   "L’ordonnance part sur WhatsApp. Le patient la montre à la pharmacie sur son téléphone, ou l’imprime.": "تُرسل الوصفة عبر واتساب. المريض يعرضها في الصيدلية على هاتفه، أو يطبعها.",
   "Comment éviter les grandes tables qui ne viennent pas ?": "كيف أتجنب الطاولات الكبيرة التي لا تحضر؟",
   "Un acompte confirme la réservation des grandes tables. Il est déduit de l’addition le soir même, ou reste au restaurant si personne ne vient.": "العربون يؤكد حجز الطاولات الكبيرة. يُخصم من الحساب في نفس المساء، أو يبقى للمطعم إذا لم يأتِ أحد.",
-  "{n} avis": "{n} تقييمًا"
+  "{n} avis": "{n} تقييمًا",
+  "TICKET": "تذكرة",
+  "Ce que le commerce perd sans le voir": "ما يخسره المحل دون أن يراه",
+  "Kridi qui ne rentre pas": "كريدي لا يرجع",
+  "Marge que personne ne calcule": "هامش لا يحسبه أحد",
+  "Rendez-vous oublié": "موعد منسي",
+  "Stock qui disparaît": "مخزون يختفي",
+  "Total perdu": "مجموع الخسارة",
+  "invisible": "غير مرئي"
 };

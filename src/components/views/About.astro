@@ -39,6 +39,10 @@ const faq = [
   ['Parlez-vous arabe ?', 'Oui. Nos systèmes sont en arabe et en français, et nous formons votre équipe dans la langue qu’elle préfère.'],
 ].map(([q, a]) => [tt(q), tt(a)]);
 
+// the receipt in "why Morocco": the four leaks nobody sees
+const leaks = [tt('Kridi qui ne rentre pas'), tt('Marge que personne ne calcule'), tt('Rendez-vous oublié'), tt('Stock qui disparaît')];
+// the belief sentence, one span per word: it lights up word by word while scrolling (data-scrub="words" in Base)
+const belief = tt('Nous pensons que le Maroc peut gagner énormément en efficacité, dans tous les métiers. Pas avec des machines compliquées, mais avec des outils simples, dans la langue du commerçant, et quelqu’un qui vient les installer.').split(' ');
 const description = tt('Une équipe venue des Pays-Bas, experte en données, en efficacité et en marketing. La famille nous a amenés au Maroc. Nous y construisons les systèmes qui aident les commerces à gagner plus.');
 const schema = [
   { '@context': 'https://schema.org', '@type': 'AboutPage', name: tt('À propos d’Amplify Growth Studio'), url: abs(ROUTES.about[lang]), description, inLanguage: lang, about: { '@id': abs('/#business') } },
@@ -58,19 +62,33 @@ const schema = [
         <p class="fade-up max-w-xl text-lg text-muted md:text-xl" style="--d:320ms">{tt('Nous sommes une petite équipe venue des Pays-Bas. Notre métier : les données, l’efficacité et le marketing. Des liens de famille nous ont amenés au Maroc, et nous y sommes restés pour construire les systèmes qui aident les commerces marocains à gagner plus avec ce qu’ils ont déjà.')}</p>
         <WaButton text={wa} label={tt('Parlons de votre commerce')} where="about-hero" class="fade-up mt-8 px-7 text-lg" />
       </div>
-      <img onerror="this.style.display='none'" src={`${IMG}about-1-hero.jpg`} alt={tt('Un comptoir où une tasse bleue de Delft et un verre de thé à la menthe se rencontrent, avec un carnet de chiffres en dirhams')} width="1600" height="900" class="fade-up aspect-[16/9] w-full rounded-[2rem] object-cover" style="--d:400ms" fetchpriority="high" />
+      <div class="ab-split relative aspect-[16/9] w-full overflow-hidden rounded-[2rem] bg-paper" role="img" aria-label={tt('Un comptoir où une tasse bleue de Delft et un verre de thé à la menthe se rencontrent, avec un carnet de chiffres en dirhams')}>
+        <img onerror="this.closest('.ab-split').style.display='none'" src={`${IMG}about-1-hero.jpg`} alt="" width="1600" height="900" fetchpriority="high" class="ab-half ab-half-l absolute inset-0 size-full object-cover" />
+        <img src={`${IMG}about-1-hero.jpg`} alt="" width="1600" height="900" class="ab-half ab-half-r absolute inset-0 size-full object-cover" />
+        <span class="ab-seam" aria-hidden="true"></span>
+      </div>
     </div>
   </section>
 
   <!-- why Morocco -->
-  <section class="border-y border-line bg-paper">
+  <section class="border-y border-line bg-paper pb-6">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:py-24 lg:grid-cols-[0.85fr_1fr]">
-      <img onerror="this.style.display='none'" src={`${IMG}about-2-maroc.jpg`} alt={tt('Une rue commerçante marocaine au coucher du soleil : un hanout, une terrasse de café, un pressing et un barbier')} width="1200" height="1500" loading="lazy" class="aspect-[4/5] w-full rounded-[2rem] object-cover" />
+      <div class="relative">
+        <img onerror="this.style.display='none'" src={`${IMG}about-2-maroc.jpg`} alt={tt('Une rue commerçante marocaine au coucher du soleil : un hanout, une terrasse de café, un pressing et un barbier')} width="1200" height="1500" loading="lazy" class="aspect-[4/5] w-full rounded-[2rem] object-cover" />
+        <div class="ab-rcpt absolute -bottom-6 end-4 w-[min(17rem,80%)] rotate-[-2deg] bg-white px-5 pb-6 pt-4 font-mono text-[0.8rem] text-navy shadow-[0_30px_60px_-25px_rgba(0,30,62,.55)] sm:end-[-1.5rem]" aria-label={tt('Ce que le commerce perd sans le voir')}>
+          <p class="ab-line text-center font-bold tracking-widest">{tt('TICKET')}</p>
+          <p class="ab-line text-center text-[0.7rem] text-muted" style="--d:120ms">{tt('Ce que le commerce perd sans le voir')}</p>
+          <p class="ab-line my-2 border-t border-dashed border-navy/40" style="--d:220ms"></p>
+          {leaks.map((l, i) => <p class="ab-line flex justify-between gap-3 py-0.5" style={`--d:${340 + i * 220}ms`}><span>{l}</span><span class="shrink-0" dir="ltr">? DH</span></p>)}
+          <p class="ab-line my-2 border-t border-dashed border-navy/40" style="--d:1250ms"></p>
+          <p class="ab-line flex justify-between gap-3 font-bold" style="--d:1400ms"><span>{tt('Total perdu')}</span><span class="ab-stamp rounded bg-[#E5484D] px-1.5 text-white">{tt('invisible')}</span></p>
+        </div>
+      </div>
       <div>
         <p class="text-sm font-bold uppercase tracking-widest text-green-deep">{tt('Pourquoi le Maroc')}</p>
         <h2 class="mt-3 text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]">{tt('Ce n’est pas un marché choisi sur une carte.')}</h2>
         <p class="mt-6 text-lg text-muted">{tt('C’est la famille qui nous a amenés ici. En restant, nous avons vu des commerces pleins de clients, de savoir-faire et d’énergie. Et souvent, de l’argent qui part sans que personne ne le voie : un kridi qui ne rentre pas, une marge que personne ne calcule, un rendez-vous oublié, un stock qui disparaît.')}</p>
-        <p class="mt-5 border-s-4 border-green ps-5 text-xl font-semibold">{tt('Nous pensons que le Maroc peut gagner énormément en efficacité, dans tous les métiers. Pas avec des machines compliquées, mais avec des outils simples, dans la langue du commerçant, et quelqu’un qui vient les installer.')}</p>
+        <p class="mt-5 border-s-4 border-green ps-5 text-xl font-semibold" data-scrub="words">{belief.map((w, i) => <><span class="word">{w}</span>{i < belief.length - 1 && ' '}</>)}</p>
       </div>
     </div>
   </section>
@@ -81,20 +99,25 @@ const schema = [
       <p class="text-sm font-bold uppercase tracking-widest text-green-deep">{tt('D’où nous venons')}</p>
       <h2 class="mt-3 text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]">{tt('Des chiffres, et du terrain.')}</h2>
       <p class="mt-5 max-w-lg text-lg text-muted">{tt('Avant Amplify, nous avons travaillé des deux côtés du comptoir.')}</p>
-      <ol class="mt-8 border-t-2 border-navy">
+      <ol class="ab-tl relative mt-8 border-t-2 border-navy" data-scrub="steps"><span class="flow-y absolute start-[1.05rem] top-8 bottom-8 w-0.5 rounded bg-green/50" aria-hidden="true"></span>
         {roots.map(([h, p], i) => (
-          <li class="grid grid-cols-[3rem_1fr] gap-4 border-b border-line py-5">
-            <span class="display text-3xl text-green-deep tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+          <li class="step relative grid grid-cols-[3rem_1fr] gap-4 border-b border-line py-5">
+            <span class="ab-num display relative z-10 h-fit w-fit self-start bg-chalk py-1 text-3xl text-green-deep tabular-nums">{String(i + 1).padStart(2, '0')}</span>
             <div><h3 class="text-xl font-bold normal-case tracking-normal [font-stretch:100%]" style="text-transform:none;font-stretch:100%;letter-spacing:0;line-height:1.3">{h}</h3><p class="mt-1 text-muted">{p}</p></div>
           </li>
         ))}
       </ol>
     </div>
-    <img onerror="this.style.display='none'" src={`${IMG}about-3-boulangerie.jpg`} alt={tt('Les mains d’un boulanger façonnent la pâte à l’aube, le plan de production du lendemain accroché au mur')} width="1200" height="1500" loading="lazy" class="aspect-[4/5] w-full self-start rounded-[2rem] object-cover lg:sticky lg:top-24" />
+    <div class="self-start lg:sticky lg:top-24 [perspective:900px]"><div class="ab-tilt" data-ab-tilt>
+      <img onerror="this.style.display='none'" src={`${IMG}about-3-boulangerie.jpg`} alt={tt('Les mains d’un boulanger façonnent la pâte à l’aube, le plan de production du lendemain accroché au mur')} width="1200" height="1500" loading="lazy" class="aspect-[4/5] w-full rounded-[2rem] object-cover" />
+    </div></div>
   </section>
 
   <!-- the motif: Delft meets zellige -->
-  <img onerror="this.style.display='none'" src={`${IMG}about-5-motif.jpg`} alt={tt('Des carreaux bleus de Delft et un zellige vert marocain qui se rejoignent')} width="2100" height="900" loading="lazy" class="block aspect-[21/9] max-h-80 w-full object-cover" />
+  <div class="ab-tiles relative aspect-[21/9] max-h-80 w-full overflow-hidden bg-navy" data-scrub role="img" aria-label={tt('Des carreaux bleus de Delft et un zellige vert marocain qui se rejoignent')}>
+    <img onerror="this.closest('.ab-tiles').style.display='none'" src={`${IMG}about-5-motif.jpg`} alt="" width="2100" height="900" loading="lazy" class="ab-t ab-t-l absolute inset-0 size-full object-cover" />
+    <img src={`${IMG}about-5-motif.jpg`} alt="" width="2100" height="900" loading="lazy" class="ab-t ab-t-r absolute inset-0 size-full object-cover" />
+  </div>
 
   <!-- how we work -->
   <section class="bg-navy text-white">
@@ -135,4 +158,57 @@ const schema = [
       <WaButton text={wa} label={tt('Parlons de votre commerce')} where="about-final" class="mt-8 px-8 text-lg" />
     </div>
   </section>
+  <style is:global>
+    /* 1. hero: two halves of the photo meet in the middle */
+    .ab-half-l { clip-path: inset(0 50% 0 0); }
+    .ab-half-r { clip-path: inset(0 0 0 50%); }
+    .ab-seam { position: absolute; inset-block: 0; inset-inline-start: 50%; width: 2px; background: #fff; opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .ab-half-l { animation: ab-in-l 1.1s cubic-bezier(.2,.8,.2,1) .35s both; }
+      .ab-half-r { animation: ab-in-r 1.1s cubic-bezier(.2,.8,.2,1) .35s both; }
+      .ab-seam { animation: ab-seam 1s ease-out 1.2s both; }
+      @keyframes ab-in-l { from { transform: translateX(-35%); opacity: 0; } }
+      @keyframes ab-in-r { from { transform: translateX(35%); opacity: 0; } }
+      @keyframes ab-seam { 0% { opacity: 0; } 30% { opacity: .9; } 100% { opacity: 0; } }
+    }
+    /* 2. the receipt prints line by line when it comes into view, then the stamp lands */
+    .ab-rcpt { background-image: radial-gradient(circle at 6px 100%, transparent 5px, #fff 5.5px); }
+    .js .ab-rcpt:not(.is-on) .ab-line { opacity: 0; }
+    .ab-rcpt.is-on .ab-line { animation: print .4s steps(5, end) both; animation-delay: var(--d, 0ms); }
+    .ab-rcpt.is-on .ab-stamp { animation: ab-stamp .45s cubic-bezier(.2,.9,.3,1.4) 1.65s both; display: inline-block; }
+    @keyframes ab-stamp { from { opacity: 0; transform: scale(2.2) rotate(-12deg); } }
+    @media (prefers-reduced-motion: reduce) { .js .ab-rcpt .ab-line { opacity: 1; animation: none; } .ab-rcpt .ab-stamp { animation: none; } }
+    /* 4. the tiles come from each side while scrolling (--p from data-scrub) */
+    .ab-t-l { clip-path: inset(0 50% 0 0); transform: translateX(calc((1 - min(1, var(--p) * 1.6)) * -45%)); }
+    .ab-t-r { clip-path: inset(0 0 0 50%); transform: translateX(calc((1 - min(1, var(--p) * 1.6)) * 45%)); }
+    /* 5. the timeline: steps light up as the line reaches them */
+    .ab-tl .step { transition: opacity .45s ease, transform .45s ease; }
+    .js .ab-tl .step:not(.on) { opacity: .3; transform: translateX(-6px); }
+    [dir="rtl"].js .ab-tl .step:not(.on), .js [dir="rtl"] .ab-tl .step:not(.on) { transform: translateX(6px); }
+    .ab-tl .step.on .ab-num { animation: ab-pop .4s cubic-bezier(.2,.9,.3,1.5); }
+    @keyframes ab-pop { 50% { transform: scale(1.18); } }
+    .ab-tilt { transition: transform .5s cubic-bezier(.2,.8,.2,1); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+    .ab-tilt.is-live { transition: transform .1s linear; }
+    @media (prefers-reduced-motion: reduce) { .js .ab-tl .step { opacity: 1; transform: none; } .ab-tilt { transform: none; } }
+  </style>
+  <script>
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // the receipt prints once, when it is well in view
+    document.querySelectorAll<HTMLElement>('.ab-rcpt').forEach((el) => {
+      if (still || !('IntersectionObserver' in window)) { el.classList.add('is-on'); return; }
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('is-on'); io.disconnect(); } }, { threshold: 0.6 });
+      io.observe(el);
+    });
+    // the bakery photo follows the pointer a little (desktop only)
+    if (!still && matchMedia('(hover: hover)').matches) document.querySelectorAll<HTMLElement>('[data-ab-tilt]').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        el.classList.add('is-live');
+        el.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`);
+        el.style.setProperty('--rx', `${(-y * 10).toFixed(2)}deg`);
+      });
+      el.addEventListener('pointerleave', () => { el.classList.remove('is-live'); el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+    });
+  </script>
 </Base>
