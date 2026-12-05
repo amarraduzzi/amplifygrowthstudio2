@@ -16,7 +16,7 @@ import LeakCalc from '../LeakCalc.astro';
 import CaseBaFares from '../CaseBaFares.astro';
 import PartnerChain from '../PartnerChain.astro';
 import DeliveryBand from '../DeliveryBand.astro';
-import { SITE, CONTACT } from '../../config';
+import { SITE, CONTACT, SECTOR } from '../../config';
 import { copy } from '../../i18n';
 import { tr } from '../../i18n/t';
 import { ROUTES, abs, type Lang } from '../../i18n/routes';
@@ -32,13 +32,14 @@ const t = copy(lang);
 const c = t.home;
 const wa = tt('Bonjour, je voudrais un diagnostic gratuit pour mon commerce.');
 const faq = [
-  ['Pour quels commerces ?', 'Restaurants, cafés et snacks, pâtisseries, fine dining, coiffeurs et barbiers, spas et instituts, pressings, garages, hanouts, hôtels et riads, agences immobilières, dentistes et médecins. Chaque métier a son propre système, pensé pour lui.'],
-  ['Je ne suis pas à Rabat.', 'Nous passons sur place à Rabat et Salé. Ailleurs au Maroc, nous installons et formons votre équipe en appel vidéo.'],
-  ['Il me faut quel matériel ?', 'Souvent rien de plus que ce que vous avez : un téléphone, une tablette ou un ordinateur. Pour une caisse ou des tickets, nous vous conseillons le matériel qui convient.'],
-  ['Vos systèmes sont en arabe ?', 'Oui. Nos systèmes sont en arabe et en français, et les messages à vos clients partent dans leur langue.'],
-  ['Combien ça coûte ?', 'Cela dépend de votre métier et de ce que vous utilisez. Les prix sont sur la page Tarifs et sur la page de chaque métier. Le diagnostic est gratuit.'],
-  ['Je dois m’engager ?', 'Non. Vous arrêtez quand vous voulez, et vous gardez vos données.'],
-];
+  ["Pour quels commerces sont les systèmes Amplify ?", "Restaurants, cafés et snacks, pâtisseries, fine dining, coiffeurs et barbiers, spas et instituts, pressings, garages, hanouts, hôtels et riads, agences immobilières, dentistes et médecins. Chaque métier a son propre système, pensé pour lui."],
+  ["Travaillez-vous en dehors de Rabat ?", "Oui. Nous passons sur place à Rabat et Salé. Ailleurs au Maroc, nous installons et formons votre équipe en appel vidéo."],
+  ["Quel matériel faut-il pour utiliser Amplify ?", "Souvent rien de plus que ce que vous avez : un téléphone, une tablette ou un ordinateur. Pour une caisse ou des tickets, nous vous conseillons le matériel qui convient."],
+  ["Le logiciel est-il en arabe ?", "Oui. Nos systèmes sont en arabe et en français, et les messages à vos clients partent dans leur langue."],
+  ["Combien coûte un logiciel de gestion Amplify ?", "Cela dépend de votre métier. Par exemple : le kridi du hanout dès {a} DH HT par mois, la file d’attente du salon dès {b} DH, la caisse du restaurant ou du pressing dès {c} DH. Tous les prix sont sur la page Tarifs, et le diagnostic est gratuit."],
+  ["Ça marche sans internet ?", "La caisse et le kridi, oui. Ils continuent sans connexion et envoient tout quand internet revient."],
+  ["Faut-il s’engager sur une durée ?", "Non. Vous arrêtez quand vous voulez, et vous gardez vos données."],
+].map(([q, a]) => [tt(q), tt(a).replace('{a}', String(SECTOR.hanout.kridi)).replace('{b}', String(SECTOR.salons.nouba)).replace('{c}', String(SECTOR.pressing.entry))]);
 const homePlans = posOf(lang).pricing.plans;
 // what a search engine or an AI assistant should know about the product: only what the product does today
 const software = {
@@ -63,9 +64,9 @@ const software = {
 const homeResume = [
   [tt('Sur place à Rabat et Salé'), tt('Nous passons sur place à Rabat et Salé. Ailleurs au Maroc, nous installons et formons votre équipe en appel vidéo.')],
   [tt('Installation et formation en arabe ou en français'), tt('Nous installons le système avec vos produits et vos prix, puis nous formons votre équipe jusqu’à ce que chacun soit à l’aise.')],
-  [tt('Un système POS tout-en-un au Maroc'), tt('Caisse tactile, menu QR, commande à table et au comptoir, bons cuisine, vente au poids ou à la pièce. Le système continue de fonctionner sans internet.')],
-  [tt('Gestion de stock, fiches techniques et food cost'), tt('Avec Amplify Profit, chaque plat et chaque pièce a sa fiche technique : coût de revient, marge et écarts de stock.')],
-  [tt('Logiciel de gestion pour boulangerie et pâtisserie'), tt('Recettes dans les recettes, plan de production, allergènes et étiquettes de lot : tout est sur la page pâtisseries.')],
+  [tt('Un système par métier'), tt('Le restaurant a sa caisse et ses marges, le salon son agenda, le pressing ses dépôts, le hanout son kridi. Chaque système parle la langue du métier.')],
+  [tt('Caisse, marges et stock'), tt('Caisse tactile, menu QR, fiches techniques et food cost pour les restaurants et les pâtisseries. La caisse continue de fonctionner sans internet.')],
+  [tt('Rendez-vous, kridi et rappels WhatsApp'), tt('L’agenda et la file d’attente des salons, le kridi des hanouts, les rappels vidange des garages. Le client reçoit le bon message au bon moment.')],
   [tt('Prix et essai gratuit'), tt('128 fonctionnalités, toutes incluses, sans option payante. Amplify POS dès {n} DH HT par mois, Amplify Profit dès {m} DH HT par mois. 14 jours gratuits, sans carte bancaire et sans engagement.').replace('128', featureCount).replace('{n}', homePlans[0].price).replace('{m}', homePlans[2].price)],
 ];
 const schema = [
@@ -73,7 +74,7 @@ const schema = [
     logo: abs('/favicon.svg'), email: CONTACT.email, telephone: `+${CONTACT.whatsapp}` },
   { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: abs(ROUTES.home[lang]), inLanguage: lang },
   software,
-  faqSchema(faq.map(([q, a]) => [tt(q), tt(a)])),
+  faqSchema(faq),
 ].filter(Boolean) as Record<string, unknown>[];
 const toc = [
   { id: 'metiers', label: tt('Votre métier') },
@@ -147,12 +148,13 @@ const img = (k: string) => `/img/hanout-${k}-${lang === 'ar' ? 'ar' : 'fr'}.webp
     <span class="hero-aura" aria-hidden="true"></span>
     <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-0 px-4 pb-10 pt-6 sm:px-6 md:pt-14 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-x-12 lg:pb-16">
       <div class="max-lg:contents lg:self-center">
-        <h1 class="max-lg:order-1 text-[clamp(2.55rem,12vw,3.3rem)] leading-[0.92] md:text-[clamp(2.8rem,4.3vw,3.9rem)] md:leading-[inherit]">
+        <h1 class="fade-up max-lg:order-1 inline-flex w-fit items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-sm font-semibold ring-1 ring-line" style="text-transform:none;font-stretch:100%;line-height:1.4;letter-spacing:0;font-weight:600"><span class="size-2 shrink-0 rounded-full bg-green" aria-hidden="true"></span>Systèmes de gestion pour commerces au Maroc</h1>
+        <p class="display max-lg:order-1 mt-4 text-[clamp(2.55rem,12vw,3.3rem)] leading-[0.92] md:text-[clamp(2.8rem,4.3vw,3.9rem)] md:leading-[inherit]">
           <span class="block overflow-hidden pb-[0.04em]"><span class="rise inline-block" style="--d:60ms">Votre commerce perd</span></span>
           <span class="block overflow-hidden pb-[0.04em]"><span class="rise inline-block" style="--d:180ms">de l’argent sans le voir.</span></span>
           <span class="block overflow-hidden pb-[0.04em]"><span class="rise relative inline-block text-green-deep" style="--d:300ms">Nous le retrouvons.<span class="draw absolute inset-x-0 -bottom-[0.01em] h-[0.06em] origin-left rounded-full bg-green rtl:origin-right" style="--d:800ms" aria-hidden="true"></span></span></span>
-        </h1>
-        <p class="fade-up max-lg:order-1 mt-5 max-w-xl text-[0.95rem] leading-relaxed text-muted sm:mt-5 sm:text-lg md:text-xl" style="--d:350ms">Caisse, marges, kridi, rendez-vous, dépôts, site et clients : Amplify met de l’ordre dans les commerces marocains, et vous montre ce que vous gagnez vraiment. Une équipe à Rabat, en arabe et en français.</p>
+        </p>
+        <p class="fade-up max-lg:order-1 mt-5 max-w-xl text-[0.95rem] leading-relaxed text-muted sm:mt-5 sm:text-lg md:text-xl" style="--d:350ms">Restaurants, salons, pressings, hanouts, garages ou cabinets : Amplify met de l’ordre dans la caisse, les marges, le kridi et les rendez-vous, et vous montre ce que vous gagnez vraiment. Une équipe à Rabat, en arabe et en français.</p>
         <div class="fade-up max-lg:order-1 mt-5 flex flex-wrap sm:mt-6 items-center gap-x-5 gap-y-3" style="--d:450ms">
           <WaButton id="hero-cta" text={wa} label={c.hero.diag} where="home-hero" class="px-7 text-lg" />
           <ul data-nosnippet class="flex flex-wrap items-center gap-x-4 gap-y-2 whitespace-nowrap text-[0.85rem] md:text-[0.95rem]">
@@ -331,7 +333,7 @@ const img = (k: string) => `/img/hanout-${k}-${lang === 'ar' ? 'ar' : 'fr'}.webp
   <ZaynaProof lang={lang} />
 
   <!-- SUMMARY: plain facts for visitors, Google and AI assistants -->
-  <Resume title={tt('En résumé : pourquoi choisir Amplify à Rabat ?')} lead={tt('Amplify est un logiciel de caisse enregistreuse pour restaurant et pâtisserie à Rabat et partout au Maroc, avec la gestion des marges et du stock. Il est fait par une équipe basée à Rabat.')} items={homeResume} />
+  <Resume title={tt('En résumé : pourquoi choisir Amplify à Rabat ?')} lead={tt('Amplify fait les systèmes de gestion des commerces marocains : restaurants et cafés, pâtisseries, salons et spas, pressings, hanouts, garages, hôtels, immobilier, dentistes et médecins. Une équipe basée à Rabat, qui travaille dans tout le Maroc.')} items={homeResume} />
 
   <div id="faq"><Faq lang={lang} items={faq} wa={wa} /></div>
 
