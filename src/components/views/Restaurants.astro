@@ -30,6 +30,7 @@ const old = t.restaurants;
 const schema = [serviceSchema(`${c.hero.h1a} ${c.hero.h1b}`, c.meta.description, abs(ROUTES.restaurants[lang])), faqSchema(c.faq)].filter(Boolean) as Record<string, unknown>[];
 const TRIO = { pos: ['till', 'bg-blue text-white', ROUTES.pos[lang], tt('dès 199 DH HT / mois')], profit: ['chart', 'bg-green text-navy', ROUTES.profit[lang], tt('dès 249 DH HT / mois')], site: ['phone', 'bg-white text-navy', ROUTES.site[lang], `${tt('dès')} ${OFFER.siteSetup} DH`], marketing: ['megaphone', 'bg-[#F5B301] text-navy', ROUTES.marketing[lang], tt('sur devis')] } as const;
 const TYPE_IMG = { resto: 'metier-restaurant', cafe: 'metier-cafe', snack: 'metier-snack', the: 'metier-salon-the' } as const;
+import BlogTeaser from '../BlogTeaser.astro';
 ---
 <Base lang={lang} page="restaurants" title={c.meta.title} description={c.meta.description} wa={c.wa} schema={schema}>
   <!-- hero: the question, a real room, and the four ways in -->
@@ -142,6 +143,7 @@ const TYPE_IMG = { resto: 'metier-restaurant', cafe: 'metier-cafe', snack: 'meti
 
   <CardQr lang={lang} k="restaurant" />
 
+  <BlogTeaser lang={lang} tag="restaurants" />
   <Faq lang={lang} items={c.faq} wa={c.wa} />
 
   <!-- final: carries the diagnostic -->

@@ -99,6 +99,7 @@ const faq = [
 // Structured data for Google and AI search: the service and, where there is one, the FAQ (same text as on the page).
 const description = tt('Le cahier de kridi dans votre téléphone, avec le rappel sur WhatsApp. La caisse et le stock si vous voulez. En arabe et en français, même sans internet.');
 const schema = [serviceSchema('Amplify Hanout', description, abs(ROUTES.hanout[lang])), faqSchema(faq.map(([q, a]) => [tt(q), tt(a)]))].filter(Boolean) as Record<string, unknown>[];
+import BlogTeaser from '../BlogTeaser.astro';
 ---
 <Base lang={lang} page="hanout" title={tt('Application kridi et caisse pour hanout au Maroc | Amplify')} description={description} wa={wa} schema={schema}>
   <!-- hero: the owner's phone lands, the client's kridi page and the till drop beside it, the day plays out in chips -->
@@ -359,6 +360,7 @@ const schema = [serviceSchema('Amplify Hanout', description, abs(ROUTES.hanout[l
 
   <SectorPrices lang={lang} k="hanout" />
 
+  <BlogTeaser lang={lang} tag="hanout" />
   <Faq lang={lang} items={faq} wa={wa} />
 
   <!-- final -->

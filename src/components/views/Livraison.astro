@@ -103,6 +103,7 @@ const toc = [
   { id: 'faq', label: tt('Questions fréquentes') },
 ];
 const schema = [serviceSchema(tt('Livraison sans apps de livraison'), description, abs(ROUTES.livraison[lang])), faqSchema(faq.map(([q, a]) => [tt(q), tt(a)]))].filter(Boolean) as Record<string, unknown>[];
+import BlogTeaser from '../BlogTeaser.astro';
 ---
 <Base lang={lang} page="livraison" title={title} description={description} wa={wa} schema={schema} toc={toc}>
   <div class="bx-page" data-city={first.id} data-number="212611053649" data-one={c.countOne} data-many={c.countMany} data-list-city={c.listCity} data-first={first.id}
@@ -284,6 +285,7 @@ const schema = [serviceSchema(tt('Livraison sans apps de livraison'), descriptio
     </div>
   </section>
 
+  <BlogTeaser lang={lang} tag="livraison" />
   <FinalCta lang={lang} page="livraison" h2={tt('Livrez par vous-même.')} p={tt('Dites-nous comment vous travaillez aujourd’hui. Nous vous montrons ce qui peut changer.')} wa={wa} />
   </div>
 

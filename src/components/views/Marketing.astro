@@ -23,6 +23,7 @@ const { lang } = Astro.props;
 const t = copy(lang);
 const schema = [serviceSchema(`${c.hero.h1a} ${c.hero.h1b}`, c.meta.description, abs(ROUTES.marketing[lang])), faqSchema(c.faq)].filter(Boolean) as Record<string, unknown>[];
 const ICONS = ['🍽️', '💡', '🚀', '📈'];
+import BlogTeaser from '../BlogTeaser.astro';
 ---
 <Base lang={lang} page="marketing" title={c.meta.title} description={c.meta.description} wa={c.wa} schema={schema}>
   <MkHero waLabel={t.ui.whatsapp} />
@@ -133,6 +134,7 @@ const ICONS = ['🍽️', '💡', '🚀', '📈'];
 
   <Proof h2={c.proof.h2} ph={c.proof.ph} />
 
+  <BlogTeaser lang={lang} tag="marketing" />
   <Faq lang={lang} items={c.faq} wa={c.wa} />
 
   <!-- final: the room fills -->

@@ -43,6 +43,7 @@ const schema = [
     url: abs(ROUTES.profit[lang]), description, offers: plans.map(x => ({ '@type': 'Offer', name: x.name, price: x.price, priceCurrency: 'MAD' })), publisher: { '@id': `${SITE.url}/#business` } },
   faqSchema(p.faq.items),
 ].filter(Boolean) as Record<string, unknown>[];
+import BlogTeaser from '../BlogTeaser.astro';
 ---
 <Base lang={lang} page="profit" title={title} description={description} wa={wa} schema={schema}>
   <!-- hero -->
@@ -102,6 +103,7 @@ const schema = [
     <div class="mt-6"><Pricing plans={plans} per={p.pricing.per} choose={p.pricing.choose} popular={p.pricing.best} lang={lang} /></div>
   </section>
 
+  <BlogTeaser lang={lang} tag="profit" />
   <Faq lang={lang} items={p.faq.items} wa={wa} />
 
   <ProductFinal title={p.final.title} text={p.final.text} cta={p.final.cta} href={signupUrl(lang, 'profit')} wa={wa} waLabel={t.ui.whatsapp} where="profit-final"

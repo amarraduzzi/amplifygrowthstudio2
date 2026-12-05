@@ -140,6 +140,7 @@ const method = [
   ['message', 'Nous restons là', 'Une question ? WhatsApp. Et nous regardons vos chiffres avec vous.', '/img/equipe-patron.webp', '50% 30%', 'Un patron de café souriant regarde son téléphone derrière son comptoir'],
 ] as const;
 const img = (k: string) => `/img/hanout-${k}-${lang === 'ar' ? 'ar' : 'fr'}.webp`;
+import BlogTeaser from '../BlogTeaser.astro';
 ---
 <Base lang={lang} page="home" title={tt('Caisse et gestion des commerces au Maroc | Amplify')} description={tt('Caisse, marges, kridi, rendez-vous et site web pour restaurants, salons, pressings et hanouts. Équipe à Rabat, en arabe et français. Diagnostic gratuit.')} wa={wa} schema={schema} toc={toc}>
 
@@ -333,6 +334,7 @@ const img = (k: string) => `/img/hanout-${k}-${lang === 'ar' ? 'ar' : 'fr'}.webp
   <ZaynaProof lang={lang} />
 
   <!-- SUMMARY: plain facts for visitors, Google and AI assistants -->
+  <BlogTeaser lang={lang} tag="home" />
   <Resume title={tt('En résumé : pourquoi choisir Amplify à Rabat ?')} lead={tt('Amplify fait les systèmes de gestion des commerces marocains : restaurants et cafés, pâtisseries, salons et spas, pressings, hanouts, garages, hôtels, immobilier, dentistes et médecins. Une équipe basée à Rabat, qui travaille dans tout le Maroc.')} items={homeResume} />
 
   <div id="faq"><Faq lang={lang} items={faq} wa={wa} /></div>
