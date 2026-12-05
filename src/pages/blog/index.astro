@@ -10,6 +10,8 @@ const title = 'Blog : gérer un commerce avec des chiffres | Amplify Growth Stud
 const description = 'Des articles courts et chiffrés pour les commerçants au Maroc : kridi, coût d’un plat, marketing qui rapporte, caisse et marges.';
 const wa = 'Bonjour, j’ai lu votre blog. Je voudrais regarder mes chiffres avec vous.';
 const posts = [
+  { href: ROUTES.blogStory.fr, img: '/img/blog/vues-2-cout', imgBig: '1376', w: 1376, alt: 'Un créateur de contenu filme un plateau de plats marocains avec un smartphone sur stabilisateur, le patron derrière lui les bras croisés', date: '2026-12-05', label: '5 décembre 2026', min: 6,
+    title: 'Arrêtez de filmer l’assiette. Racontez une histoire.', text: 'Vidéos qui se ressemblent, influenceurs, vues achetées : ce que nous observons sur les réseaux sociaux au Maroc, et l’exemple de Ba Fares.' },
   { href: ROUTES.blogKridi.fr, img: '/img/photos/hanout-cliente', imgBig: '1200', w: 1200, alt: 'Chez elle, une cliente lit le rappel de la boutique sur son téléphone, un verre de thé à côté', date: '2026-12-05', label: '5 décembre 2026', min: 5,
     title: 'Kridi : comment le suivre sans cahier ni dispute', text: 'Noter, fixer une limite, relancer sans gêne : les cinq règles d’un kridi sain pour un hanout, avec un exemple en dirhams.' },
   { href: ROUTES.blogChiffres.fr, img: '/img/photos/metier-snack', imgBig: '1600', w: 1536, alt: 'Le comptoir très animé d’un snack : des cuisiniers préparent des plats pendant que des clients attendent', date: '2026-10-11', label: '11 octobre 2026', min: 6,
@@ -30,6 +32,7 @@ const posts = [
 
 // The strongest figure of each article, big on its card. The amounts are the examples of the articles.
 const HOOK: Record<string, [string, string]> = {
+  [ROUTES.blogStory.fr]: ['185 000', 'vues pour une histoire, 0 DH payé à Instagram'],
   [ROUTES.blogKridi.fr]: ['10 000 DH', 'dehors chez 40 clients au kridi'],
   [ROUTES.blogChiffres.fr]: ['18 DH', 'qui restent de chaque 100 DH vendus'],
   [ROUTES.blogPointMort.fr]: ['≈ 71 000 DH', 'à vendre par mois pour ne rien perdre'],

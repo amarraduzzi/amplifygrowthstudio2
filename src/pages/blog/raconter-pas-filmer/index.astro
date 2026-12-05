@@ -1,0 +1,131 @@
+---
+// Article: social media in Morocco films the plate and forgets the story. A critical piece, written as
+// what we observe, not as accusations against anyone. Ba Fares is the real example: update VIEWS when it moves.
+// French only, like the other restaurant articles.
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import BlogEnd from '../../../components/BlogEnd.astro';
+import FinalCta from '../../../components/FinalCta.astro';
+import CountUp from '../../../components/CountUp.astro';
+import { ROUTES, abs } from '../../../i18n/routes';
+
+const lang = 'fr' as const;
+const VIEWS = '185 000';
+const title = 'Réseaux sociaux au Maroc : arrêtez de filmer l’assiette, racontez une histoire | Amplify';
+const description = 'Les vidéos de restaurants au Maroc se ressemblent toutes. Influenceurs, vues achetées, abonnés qui ne viennent jamais : ce que nous observons, et pourquoi une vraie histoire rapporte plus.';
+const wa = 'Bonjour, j’ai lu votre article sur les réseaux sociaux. Je voudrais raconter l’histoire de mon commerce.';
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Article', headline: 'Arrêtez de filmer l’assiette, racontez une histoire', description,
+  inLanguage: 'fr', datePublished: '2026-12-05', mainEntityOfPage: abs(ROUTES.blogStory.fr),
+  image: abs('/img/blog/vues-2-cout-1376.webp'),
+  author: { '@type': 'Organization', name: 'Amplify Growth Studio' }, publisher: { '@type': 'Organization', name: 'Amplify Growth Studio' },
+}];
+
+const same = [
+  ['Le fromage qui file', 'au ralenti, en gros plan.'],
+  ['La sauce versée', 'sur un plat qui fume.'],
+  ['Le plateau qui tourne', 'sur un son à la mode.'],
+  ['« Le meilleur de Rabat »', 'écrit en gros sur la vidéo.'],
+];
+const influ = [
+  ['Des abonnés qui ne viendront jamais.', 'Beaucoup de comptes ont une audience d’une autre ville, d’un autre pays, ou qui suit pour les voyages et la mode. Ils regardent, ils aiment, mais ils ne passeront jamais votre porte.'],
+  ['Des chiffres qui se gonflent entre eux.', 'Les influenceurs partagent et commentent les vidéos les uns des autres. Les chiffres montent, mais ce sont souvent les mêmes personnes qui regardent, entre elles.'],
+  ['Des vues payées qui ressemblent à du succès.', 'Une partie des vidéos est poussée en payant Instagram. Rien d’interdit, mais 500 000 vues achetées ne disent pas que les gens aiment votre restaurant. Elles disent que quelqu’un a payé.'],
+];
+const ask = [
+  'Où vit son audience ? Combien de ses abonnés sont dans votre ville ?',
+  'A-t-il déjà amené des clients à un commerce comme le vôtre ? Peut-il le montrer ?',
+  'La vidéo sera-t-elle poussée avec de la publicité ? Qui la paie, et combien ?',
+  'Comment saurez-vous, après, combien de clients sont venus grâce à lui ?',
+];
+const story = [
+  ['Pourquoi vous existez.', 'Comment tout a commencé, et pourquoi vous êtes encore là.'],
+  ['Ce que vous faites que personne d’autre ne fait.', 'Un geste, une recette, une habitude du quartier.'],
+  ['Les gens.', 'Celui qui prépare la pâte à 5 heures du matin, le client qui vient depuis vingt ans.'],
+  ['Le lieu.', 'Ce que la rue, la ville ou le bâtiment racontent.'],
+];
+const measure = [
+  ['Demandez au comptoir.', '« Comment nous avez-vous connus ? » Une question, chaque jour, pendant un mois.'],
+  ['Regardez la caisse.', 'Le nombre de tickets les jours qui suivent une vidéo, comparé aux semaines d’avant.'],
+  ['Comptez les messages.', 'Les WhatsApp et les réservations qui citent la vidéo.'],
+  ['Comparez au coût.', 'Ce que la vidéo a coûté, divisé par les clients qu’elle a vraiment amenés.'],
+];
+const note = 'Cet article décrit ce que nous observons sur les réseaux sociaux au Maroc ; il ne vise aucun créateur ni aucun commerce en particulier. Le chiffre de Ba Fares est celui de la vidéo au 5 décembre 2026. Les photos d’illustration sont générées par IA, elles ne montrent ni de vrais clients ni l’équipe Amplify.';
+const reads = [
+  { href: ROUTES.blogVues.fr, title: '80 000 vues, combien de clients ?', text: 'La facture complète d’une vidéo virale.' },
+  { href: ROUTES.marketing.fr, title: 'Amplify Clients', text: 'Un marketing qui se mesure en clients, pas en vues.' },
+];
+const question = 'Si l’on cachait votre logo, reconnaîtrait-on votre commerce dans vos vidéos ?';
+---
+<Base lang={lang} page="blogStory" title={title} description={description} wa={wa} schema={schema} langsOnly={['fr']}>
+  <PageHero lang={lang} page="blogStory" wa={wa}
+    h1="Arrêtez de filmer l’assiette. Racontez une histoire."
+    lead="Sur Instagram au Maroc, les vidéos de restaurants se ressemblent toutes. Elles sont belles, elles font des vues, et souvent elles ne remplissent pas la salle. Voici ce que nous observons, et ce qui marche mieux." />
+
+  <article>
+  <div class="mx-auto max-w-3xl px-4 pb-8 pt-16 sm:px-6 md:pt-24">
+    <div class="rounded-3xl bg-mint p-6 sm:p-8">
+      <p class="text-sm font-bold uppercase tracking-widest text-green-deep">La réponse courte</p>
+      <p class="mt-3 text-lg font-semibold">Les réseaux sociaux ont un seul but pour un commerce : attirer des clients et les faire revenir. Une belle assiette ne donne aucune raison de venir chez vous plutôt que chez le voisin, qui a filmé la même. Une histoire vraie, si. Elle ne se copie pas, elle se partage, et elle dit pourquoi vous.</p>
+    </div>
+
+    <h2 class="mt-14 text-2xl sm:mt-16 sm:text-4xl">Toutes les vidéos se ressemblent</h2>
+    <p class="mt-5">Faites l’essai : ouvrez dix comptes de restaurants marocains. Vous verrez presque toujours la même vidéo.</p>
+    <ul class="mt-6 space-y-4" data-scrub="steps">
+      {same.map(([a, b]) => <li class="step af-step border-s-4 border-green ps-4"><strong>{a}</strong> {b}</li>)}
+    </ul>
+    <p class="mt-6">C’est beau. Mais cachez le logo, et vous ne savez plus de quel restaurant il s’agit. Le client non plus. Une vidéo qui pourrait venir de n’importe qui ne fait pas venir chez vous : elle donne faim, et le client va au plus près.</p>
+
+    <figure class="mt-10 overflow-hidden rounded-3xl ring-1 ring-line">
+      <img src="/img/blog/vues-2-cout-1376.webp" srcset="/img/blog/vues-2-cout-800.webp 800w, /img/blog/vues-2-cout-1376.webp 1376w" sizes="(min-width: 768px) 768px, 100vw" alt="Un créateur de contenu filme un plateau de plats marocains avec un smartphone sur stabilisateur, le patron derrière lui les bras croisés" width="1376" height="768" loading="lazy" decoding="async" class="aspect-video w-full object-cover" />
+    </figure>
+
+    <h2 class="mt-14 text-2xl sm:mt-16 sm:text-4xl">Les influenceurs : beaucoup de bruit, peu de clients</h2>
+    <p class="mt-5">Pour se faire remarquer, beaucoup de commerces paient un influenceur. Parfois ça marche. Souvent, voici ce que nous voyons :</p>
+    <ul class="mt-6 space-y-5">
+      {influ.map(([a, b]) => <li class="rounded-3xl bg-paper p-6 ring-1 ring-line"><p class="font-semibold">{a}</p><p class="mt-2 text-muted">{b}</p></li>)}
+    </ul>
+    <p class="mt-6">Le résultat : vous payez pour l’audience de quelqu’un d’autre, pas pour vos futurs clients. Les vues mesurent la taille de son compte, pas l’envie de venir chez vous.</p>
+    <p class="mt-4">Soyons justes : certains créateurs ont une vraie audience locale, et amènent de vrais clients. Avant de payer, posez-leur ces quatre questions.</p>
+    <ol class="mt-6 space-y-3">
+      {ask.map((q, i) => <li class="grid grid-cols-[2rem_1fr] gap-2"><span class="display text-2xl text-green-deep">{i + 1}</span><span>{q}</span></li>)}
+    </ol>
+
+    <h2 class="mt-14 text-2xl sm:mt-16 sm:text-4xl">Ce qui manque : une histoire</h2>
+    <p class="mt-5">Personne ne partage une assiette à sa famille. On partage une histoire : celle qui émeut, qui fait sourire, qui rappelle quelque chose. Et votre histoire, personne ne peut la copier. Elle se trouve dans quatre endroits :</p>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+      {story.map(([a, b]) => <li class="rounded-3xl bg-mint p-6"><p class="font-semibold">{a}</p><p class="mt-2 text-muted">{b}</p></li>)}
+    </ul>
+  </div>
+
+  <section class="my-14 px-4 sm:px-6 md:my-20">
+    <div class="mx-auto grid max-w-5xl items-center gap-10 rounded-[2.5rem] bg-navy p-7 text-white md:grid-cols-[1fr_16rem] md:p-12">
+      <div>
+        <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-sm font-semibold ring-1 ring-white/15"><span class="size-2 rounded-full bg-[#F5C343]"></span>Un vrai exemple : Ba Fares, Rabat</p>
+        <p class="display mt-5 text-[2.6rem] leading-[0.95] sm:text-6xl"><span data-count="185000">{VIEWS}</span> vues.<br /><span class="text-green">Zéro dirham de pub.</span></p>
+        <p class="mt-5 text-lg text-white/80">Ba Fares sert Rabat depuis 1957. Nous n’avons pas filmé une assiette de plus. Nous avons raconté son histoire, dans une seule vidéo. Sans payer Instagram, sans influenceur. Les gens l’ont partagée d’eux-mêmes.</p>
+        <p class="mt-4 text-lg text-white/80">C’est devenu le nouveau concept de leurs réseaux sociaux : chaque vidéo raconte un morceau de l’histoire, des gens et du lieu.</p>
+        <p class="mt-5 rounded-2xl bg-white/[0.07] p-4 text-white/85 ring-1 ring-green/35">Les vues ne sont pas le but. Elles montrent qu’une histoire vraie voyage toute seule. Le vrai test, c’est le comptoir.</p>
+      </div>
+      <img src="/img/cases/bafares-cover.webp" alt="La couverture de la vidéo Ba Fares sur Instagram" width="273" height="400" loading="lazy" decoding="async" class="mx-auto w-48 rotate-[3deg] rounded-[1.2rem] shadow-[0_30px_60px_-30px_rgba(0,0,0,.8)] ring-1 ring-white/15 md:w-full" />
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-3xl px-4 sm:px-6">
+    <h2 class="text-2xl sm:text-4xl">Mesurez en clients, pas en vues</h2>
+    <p class="mt-5">Une vidéo ne se juge pas à ses vues, mais à ce qu’elle laisse dans la caisse. Quatre façons simples de le savoir :</p>
+    <ul class="mt-6 space-y-4" data-scrub="steps">
+      {measure.map(([a, b]) => <li class="step af-step border-s-4 border-green ps-4"><strong>{a}</strong> {b}</li>)}
+    </ul>
+    <p class="mt-6">Pour le calcul complet d’une vidéo virale, du tournage au dernier client, lisez <a href={ROUTES.blogVues.fr} class="font-semibold text-green-deep underline underline-offset-4">80 000 vues, combien de clients ?</a></p>
+
+    <h2 class="mt-14 text-2xl sm:mt-16 sm:text-4xl">Par où commencer</h2>
+    <p class="mt-5">Pas besoin d’une agence pour trouver votre histoire. Asseyez-vous avec votre équipe et répondez à une question : <strong>qu’est-ce qu’un client fidèle raconte de nous à un ami ?</strong> La réponse est souvent votre première vidéo. Filmez-la simplement, avec de vraies personnes, et racontez-la jusqu’au bout.</p>
+
+    <BlogEnd question={question} note={note} reads={reads} />
+  </div>
+  </article>
+
+  <FinalCta lang={lang} page="blogStory" wa={wa} h2="Racontons votre histoire." p="Nous cherchons avec vous ce qui rend votre commerce unique, et nous en faisons des vidéos qui ramènent des clients, pas seulement des vues." />
+</Base>
+<CountUp />

@@ -2,7 +2,7 @@
 import { SITE } from '../config';
 
 export type Lang = 'fr' | 'ar' | 'en';
-export type PageKey = 'home' | 'blogKridi' | 'about' | 'pricing' | 'systems' | 'pos' | 'profit' | 'site' | 'features' | 'marketing' | 'restaurants' | 'salons' | 'spas' | 'pressing' | 'garage' | 'hanout' | 'immobilier' | 'immoAgent' | 'immoStay' | 'maitre' | 'bakery' | 'contact' | 'blogChiffres' | 'blogPointMort' | 'blogValeur' | 'blogVues' | 'blogCout' | 'blogPlateforme' | 'blogCouts' | 'blog' | 'bssaha' | 'livraison' | 'hotel' | 'dentaire' | 'medecin';
+export type PageKey = 'home' | 'blogStory' | 'blogKridi' | 'about' | 'pricing' | 'systems' | 'pos' | 'profit' | 'site' | 'features' | 'marketing' | 'restaurants' | 'salons' | 'spas' | 'pressing' | 'garage' | 'hanout' | 'immobilier' | 'immoAgent' | 'immoStay' | 'maitre' | 'bakery' | 'contact' | 'blogChiffres' | 'blogPointMort' | 'blogValeur' | 'blogVues' | 'blogCout' | 'blogPlateforme' | 'blogCouts' | 'blog' | 'bssaha' | 'livraison' | 'hotel' | 'dentaire' | 'medecin';
 
 export const ROUTES: Record<PageKey, Record<Lang, string>> = {
   home: { fr: '/', ar: '/ar/', en: '/en/' },
@@ -54,6 +54,8 @@ export const ROUTES: Record<PageKey, Record<Lang, string>> = {
   livraison: { fr: '/livraison/', ar: '/ar/livraison/', en: '/en/delivery/' },
   // kridi in a hanout: French and Arabic
   blogKridi: { fr: '/blog/kridi-hanout/', ar: '/ar/blog/kridi-hanout/', en: '/blog/kridi-hanout/' },
+  // social media in Morocco: tell a story instead of filming the plate (Ba Fares)
+  blogStory: { fr: '/blog/raconter-pas-filmer/', ar: '/blog/raconter-pas-filmer/', en: '/blog/raconter-pas-filmer/' },
   blogVues: { fr: '/blog/80000-vues/', ar: '/blog/80000-vues/', en: '/blog/80000-vues/' },
 };
 

@@ -1,6 +1,6 @@
 ---
 // Client case: Ba Fares (Rabat, since 1957). A storytelling concept for social media: the first video, with no
-// money paid to Instagram and no influencer, passed 179 000 views and is still climbing. Shown on the marketing
+// money paid to Instagram and no influencer, passed 185 000 views and is still climbing. Shown on the marketing
 // page (right after the convictions: "Zéro vue achetée") and on the home page (after the partner chain).
 // The views are not sold as the goal: they show that a true concept travels on its own.
 // Update VIEWS and AT when the number moves. Images: screenshots of the reel and its cover (replace with the
@@ -13,8 +13,8 @@ interface Props { where: 'home' | 'marketing' }
 const { where } = Astro.props;
 const lang = langOf(Astro.url);
 const tt = tr(lang);
-const VIEWS = 179000;
-const AT = 'Au 1er décembre 2026';
+const VIEWS = 185000;
+const AT = 'Au 5 décembre 2026';
 const fmt = (n: number) => n.toLocaleString('fr-FR').replace(/[  ]/g, ' ');
 const wa = 'Bonjour, je voudrais raconter l’histoire de mon commerce avec Amplify.';
 const stats = [['0', 'payés à Instagram', 'DH'], ['0', 'influenceur', ''], ['1957', 'une histoire vraie', '']];
