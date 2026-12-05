@@ -13,8 +13,9 @@ import { dentaireEn, dentaireAr } from './i18n/dict-dentaire';
 import { medecinEn, medecinAr } from './i18n/dict-medecin';
 import { hanoutEn, hanoutAr } from './i18n/dict-hanout';
 import { homeEn, homeAr } from './i18n/dict-home';
-const mergedEn = { ...hotelPlusEn, ...medecinEn, ...dentaireEn, ...hotelEn, ...garageEn, ...dictEn, ...immoEn, ...pressingEn, ...hanoutEn, ...homeEn };
-const mergedAr = { ...hotelPlusAr, ...medecinAr, ...dentaireAr, ...hotelAr, ...garageAr, ...dictAr, ...immoAr, ...pressingAr, ...hanoutAr, ...homeAr };
+import { fixEn, fixAr } from './i18n/dict-fix';
+const mergedEn = { ...fixEn, ...hotelPlusEn, ...medecinEn, ...dentaireEn, ...hotelEn, ...garageEn, ...dictEn, ...immoEn, ...pressingEn, ...hanoutEn, ...homeEn };
+const mergedAr = { ...fixAr, ...hotelPlusAr, ...medecinAr, ...dentaireAr, ...hotelAr, ...garageAr, ...dictAr, ...immoAr, ...pressingAr, ...hanoutAr, ...homeAr };
 
 const decode = (s: string) => s.replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 const encText = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
