@@ -1,0 +1,102 @@
+---
+// Article: following kridi in a hanout. French and Arabic (the people who run a hanout read both).
+// Every figure is a worked example, said so on the page. Texts go through tt(): the Arabic is in dict-fix.ts.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import BlogEnd from '../BlogEnd.astro';
+import FinalCta from '../FinalCta.astro';
+import PhotoBand from '../PhotoBand.astro';
+import Device from '../Device.astro';
+import CountUp from '../CountUp.astro';
+import { SECTOR } from '../../config';
+import { tr } from '../../i18n/t';
+import { ROUTES, abs, type Lang } from '../../i18n/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tt = tr(lang);
+const title = tt('Kridi : comment le suivre dans un hanout, sans cahier ni dispute | Amplify');
+const description = tt('Noter, fixer une limite, relancer sans gêne : les règles d’un kridi sain pour un hanout au Maroc, avec un exemple chiffré en dirhams.');
+const wa = tt('Bonjour, j’ai lu votre article sur le kridi. Je voudrais mettre le kridi de mon hanout au propre.');
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Article', headline: tt('Kridi : comment le suivre sans cahier ni dispute'), description,
+  inLanguage: lang, datePublished: '2026-12-05', mainEntityOfPage: abs(ROUTES.blogKridi[lang]),
+  image: abs('/img/photos/hanout-cliente-1200.webp'),
+  author: { '@type': 'Organization', name: 'Amplify Growth Studio' }, publisher: { '@type': 'Organization', name: 'Amplify Growth Studio' },
+}];
+const n = (v: number) => v.toLocaleString(lang === 'ar' ? 'fr-FR' : 'fr-FR');
+// the worked example: 40 clients, 250 DH each, 1 in 10 stops paying
+const rows: [string, string][] = [[tt('Clients au kridi'), '40'], [tt('Ce que doit un client, en moyenne'), '250 DH'], [tt('Argent dehors'), `${n(40 * 250)} DH`]];
+const hidden = [[tt('Les disputes.'), tt('« Je vous ai déjà payé. » Sans le détail et la date, c’est votre parole contre la sienne.')], [tt('Les pages qu’on ne relit plus.'), tt('Ratures, noms en double, comptes de l’an dernier : le cahier dit tout, mais personne ne le relit.')], [tt('La gêne de relancer.'), tt('On attend, parce qu’on ne veut pas vexer un voisin. Et plus on attend, plus le montant grandit.')]];
+const rules = [[tt('Notez tout, tout de suite.'), tt('Avec la date et le détail : « 3 pains, 1 lait, 12 DH ». C’est le détail qui met fin aux disputes, pas le total.')], [tt('Un compte par client, avec son téléphone.'), tt('Pas « la femme du boulanger » : un nom et un numéro. Sans numéro, pas de rappel possible.')], [tt('Une limite par client.'), tt('Décidez combien vous acceptez de laisser dehors chez chacun. Avant de dépasser, on en parle, calmement.')], [tt('Relancez à date fixe.'), tt('En fin de mois ou le jour de la paie, toujours le même message. Une relance régulière ne vexe personne : c’est la règle, pas un reproche.')], [tt('Notez chaque paiement, même petit.'), tt('Et montrez le nouveau solde au client. Il voit qu’il avance, et il revient payer le reste.')]];
+const amp = [tt('Vous dites « trois pains et un lait pour Ahmed, au kridi », en darija ou en français, et l’application remplit.'), tt('Les clients à relancer sont en haut de la liste, avec le rappel prêt à partir sur WhatsApp.'), tt('Le client ouvre sa page depuis WhatsApp : ce qu’il doit, ligne par ligne.'), tt('Au-delà de votre limite, l’application vous prévient avant de donner encore.'), tt('Tout se note sans internet, et part dès que la connexion revient.')];
+const reads = [{ href: ROUTES.hanout[lang], title: tt('Amplify Hanout'), text: tt('Le kridi, la caisse et le stock du hanout.') }, { href: ROUTES.pricing[lang], title: tt('Tous nos tarifs'), text: tt('En dirhams, sans engagement.') }];
+const shot = `/img/hanout-kridi-${lang === 'ar' ? 'ar' : 'fr'}.webp`;
+---
+<Base lang={lang} page="blogKridi" title={title} description={description} wa={wa} schema={schema} langsOnly={['fr', 'ar']}>
+  <PageHero lang={lang} page="blogKridi" wa={wa} h1={tt('Kridi : comment le suivre sans cahier ni dispute')} lead={tt('Le kridi fait vivre le quartier. Mal suivi, il fait aussi partir l’argent du hanout. Voici comment savoir à tout moment qui doit combien, et relancer sans gêne.')} />
+
+  <article>
+  <div class="mx-auto max-w-3xl px-4 pb-8 pt-16 sm:px-6 md:pt-24">
+    <div class="rounded-3xl bg-mint p-6 sm:p-8">
+      <p class="text-sm font-bold uppercase tracking-widest text-green-deep">{tt('La réponse courte')}</p>
+      <p class="mt-3 text-lg font-semibold">{tt('Pour bien suivre le kridi, il faut trois choses : noter chaque achat au moment même, avec la date et le détail ; donner à chaque client une limite ; et relancer à date fixe, avec un message poli. Un cahier peut le faire, s’il est tenu chaque jour. Une application le fait sans effort, même quand le hanout est plein.')}</p>
+    </div>
+
+    <h2 class="mt-14 text-2xl sm:mt-16 sm:text-4xl">{tt('Le kridi coûte plus qu’on ne le pense')}</h2>
+    <p class="mt-5">{tt('Prenons un exemple. Ce sont des hypothèses : remplacez-les par vos propres chiffres.')}</p>
+    <div class="mt-6 rounded-3xl bg-paper p-6 ring-1 ring-line sm:p-8" data-scrub="steps">
+      <ul class="space-y-4">
+        {rows.map(([k, v]) => <li class="step flex items-baseline justify-between gap-4 border-b border-line pb-3"><span>{k}</span><strong class="whitespace-nowrap" dir="ltr">{v}</strong></li>)}
+      </ul>
+      <p class="step mt-6 flex items-baseline justify-between gap-4 border-t-2 border-navy pt-4"><span class="font-semibold">{tt('Si 1 client sur 10 ne paie plus')}</span><strong class="display whitespace-nowrap text-3xl text-[#C93C41]" dir="ltr">−<span data-count="1000">1 000</span> DH</strong></p>
+    </div>
+    <p class="mt-5 border-s-4 border-green ps-4">{tt('1 000 DH perdus ne se rattrapent pas avec 1 000 DH de ventes. Si vous gagnez 10 % sur ce que vous vendez, il faut vendre 10 000 DH de marchandises en plus pour les récupérer.')}</p>
+
+    <h2 class="mt-14 text-2xl sm:mt-16 sm:text-4xl">{tt('Et il y a ce qui ne se compte pas')}</h2>
+    <ul class="mt-6 space-y-4">
+      {hidden.map(([a, b]) => <li class="border-s-4 border-green ps-4"><strong>{a}</strong> {b}</li>)}
+    </ul>
+  </div>
+
+  <PhotoBand name="hanout-cliente" big="1200" w={1200} h={896} pos="60% 35%" class="my-14 md:my-20" alt={tt('Chez elle, une cliente lit le rappel de la boutique sur son téléphone, un verre de thé à côté')} kicker={tt('Chez la cliente')} title={tt('Un rappel poli. Un compte clair.')} />
+
+  <div class="mx-auto max-w-3xl px-4 sm:px-6">
+    <h2 class="text-2xl sm:text-4xl">{tt('Les cinq règles d’un kridi sain')}</h2>
+    <ol class="mt-6 space-y-5" data-scrub="steps">
+      {rules.map(([a, b], i) => (
+        <li class="step af-step grid grid-cols-[2.5rem_1fr] gap-3">
+          <span class="display text-3xl text-green-deep tabular-nums">{i + 1}</span>
+          <div><strong class="text-lg">{a}</strong><p class="mt-1 text-muted">{b}</p></div>
+        </li>
+      ))}
+    </ol>
+
+    <h2 class="mt-14 text-2xl sm:mt-16 sm:text-4xl">{tt('Relancer sans gêner : le message')}</h2>
+    <p class="mt-5">{tt('Envoyez-le en privé, sur WhatsApp, pas devant les autres clients. Gardez-le court, chaleureux, avec le montant exact.')}</p>
+    <div class="mt-6 max-w-md rounded-2xl rounded-ss-none bg-[#DCF8C6] p-5 text-navy shadow-sm">
+      <p>{tt('Salam Si Ahmed, voici votre compte chez nous : 320 DH. Le détail est dans le lien. Passez quand ça vous arrange. Merci pour votre confiance.')}</p>
+    </div>
+    <p class="mt-5 text-muted">{tt('Le lien montre le détail ligne par ligne. Le client vérifie seul, sans avoir à demander, et la discussion porte sur le paiement, pas sur le montant.')}</p>
+
+    <h2 class="mt-14 text-2xl sm:mt-16 sm:text-4xl">{tt('Cahier ou application ?')}</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-3xl bg-paper p-6 ring-1 ring-line"><p class="font-semibold">{tt('Le cahier suffit')}</p><p class="mt-2 text-muted">{tt('si vous avez peu de clients au kridi, que vous l’écrivez chaque jour sans exception, et que vous relancez vous-même à date fixe.')}</p></div>
+      <div class="rounded-3xl bg-mint p-6"><p class="font-semibold">{tt('Une application aide')}</p><p class="mt-2 text-muted">{tt('quand les clients se multiplient, quand quelqu’un d’autre tient la boutique, ou quand vous voulez relancer en un geste, avec le détail déjà prêt.')}</p></div>
+    </div>
+
+    <h2 class="mt-14 text-2xl sm:mt-16 sm:text-4xl">{tt('Comment ça se passe avec Amplify Hanout')}</h2>
+    <div class="mt-6 grid items-center gap-8 sm:grid-cols-[1fr_14rem]">
+      <ul class="space-y-3">
+        {amp.map((x) => <li class="flex gap-3"><span class="mt-2 size-2.5 shrink-0 rounded-full bg-green" aria-hidden="true"></span><span>{x}</span></li>)}
+        <li class="pt-2 font-semibold">{tt('Le kridi seul : dès {n} DH HT par mois. La caisse et le stock, si vous les voulez plus tard.').replace('{n}', String(SECTOR.hanout.kridi))}</li>
+      </ul>
+      <Device kind="phone" src={shot} alt={tt('Le kridi dans l’application : l’argent dehors et la liste des clients avec ce qu’ils doivent')} w={600} h={1298} class="mx-auto w-48 rotate-[3deg]" />
+    </div>
+
+    <BlogEnd heading={tt('Une question à emporter')} question={tt('Combien d’argent est dehors chez vos clients aujourd’hui ? Et depuis quand le plus ancien vous doit-il ?')} note={tt('Les montants sont des exemples qui illustrent le raisonnement ; les vôtres seront différents. Les photos de l’article sont des illustrations générées par IA, elles ne montrent ni de vrais clients ni l’équipe Amplify.')} reads={reads} />
+  </div>
+  </article>
+
+  <FinalCta lang={lang} page="blogKridi" wa={wa} h2={tt('Mettons votre kridi au propre.')} p={tt('Nous passons au hanout, nous mettons vos clients dans l’application avec vous, et vous essayez.')} />
+</Base>
+<CountUp />

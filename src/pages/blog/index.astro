@@ -6,10 +6,12 @@ import FinalCta from '../../components/FinalCta.astro';
 import { ROUTES, abs } from '../../i18n/routes';
 
 const lang = 'fr' as const;
-const title = 'Blog : gérer un restaurant avec des chiffres | Amplify Growth Studio';
-const description = 'Des articles courts et chiffrés pour les restaurateurs au Maroc : coût d’un plat, marketing qui rapporte, caisse et marges.';
+const title = 'Blog : gérer un commerce avec des chiffres | Amplify Growth Studio';
+const description = 'Des articles courts et chiffrés pour les commerçants au Maroc : kridi, coût d’un plat, marketing qui rapporte, caisse et marges.';
 const wa = 'Bonjour, j’ai lu votre blog. Je voudrais regarder mes chiffres avec vous.';
 const posts = [
+  { href: ROUTES.blogKridi.fr, img: '/img/photos/hanout-cliente', imgBig: '1200', w: 1200, alt: 'Chez elle, une cliente lit le rappel de la boutique sur son téléphone, un verre de thé à côté', date: '2026-12-05', label: '5 décembre 2026', min: 5,
+    title: 'Kridi : comment le suivre sans cahier ni dispute', text: 'Noter, fixer une limite, relancer sans gêne : les cinq règles d’un kridi sain pour un hanout, avec un exemple en dirhams.' },
   { href: ROUTES.blogChiffres.fr, img: '/img/photos/metier-snack', imgBig: '1600', w: 1536, alt: 'Le comptoir très animé d’un snack : des cuisiniers préparent des plats pendant que des clients attendent', date: '2026-10-11', label: '11 octobre 2026', min: 6,
     title: 'Les six chiffres que tout restaurateur doit connaître', text: 'Ticket moyen, coût d’un plat, ingrédients, personnel, point mort, bénéfice : les bases, comment les calculer et à quel rythme les regarder.' },
   { href: ROUTES.blogPointMort.fr, img: '/img/photos/metier-cafe', imgBig: '1600', w: 1536, alt: 'Au comptoir d’un café, un barista prépare un café pendant que des clients attendent devant la vitrine de viennoiseries', date: '2026-10-11', label: '11 octobre 2026', min: 6,
@@ -28,6 +30,7 @@ const posts = [
 
 // The strongest figure of each article, big on its card. The amounts are the examples of the articles.
 const HOOK: Record<string, [string, string]> = {
+  [ROUTES.blogKridi.fr]: ['10 000 DH', 'dehors chez 40 clients au kridi'],
   [ROUTES.blogChiffres.fr]: ['18 DH', 'qui restent de chaque 100 DH vendus'],
   [ROUTES.blogPointMort.fr]: ['≈ 71 000 DH', 'à vendre par mois pour ne rien perdre'],
   [ROUTES.blogValeur.fr]: ['108 000 DH', 'par an prouvés, au lieu de 216 000, si la moitié seulement est enregistrée'],
@@ -46,7 +49,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Blog', name: 'Blog
     <Bars class="absolute inset-x-0 bottom-0 -z-10 h-32 md:h-44" animate />
     <span class="absolute -end-24 -top-24 -z-10 size-80 rounded-full bg-green/20 blur-3xl" aria-hidden="true"></span>
     <div class="mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6 md:pb-28 md:pt-20">
-      <p class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold text-mint"><span class="size-2 rounded-full bg-green" aria-hidden="true"></span>Pour les restaurateurs</p>
+      <p class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold text-mint"><span class="size-2 rounded-full bg-green" aria-hidden="true"></span>Pour les commerçants</p>
       <h1 class="mt-5 text-[3.4rem] leading-[0.9] sm:text-7xl lg:text-[6rem]">Le blog <span class="text-green">des chiffres</span></h1>
       <p class="measure mt-6 text-lg text-white/85 md:text-xl">Pas d’opinions : des calculs. Des articles courts pour savoir, au dirham près, ce qu’il vous reste vraiment à la fin du mois.</p>
       <dl class="mt-9 grid max-w-xl grid-cols-3 gap-3">

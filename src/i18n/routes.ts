@@ -2,7 +2,7 @@
 import { SITE } from '../config';
 
 export type Lang = 'fr' | 'ar' | 'en';
-export type PageKey = 'home' | 'about' | 'pricing' | 'systems' | 'pos' | 'profit' | 'site' | 'features' | 'marketing' | 'restaurants' | 'salons' | 'spas' | 'pressing' | 'garage' | 'hanout' | 'immobilier' | 'immoAgent' | 'immoStay' | 'maitre' | 'bakery' | 'contact' | 'blogChiffres' | 'blogPointMort' | 'blogValeur' | 'blogVues' | 'blogCout' | 'blogPlateforme' | 'blogCouts' | 'blog' | 'bssaha' | 'livraison' | 'hotel' | 'dentaire' | 'medecin';
+export type PageKey = 'home' | 'blogKridi' | 'about' | 'pricing' | 'systems' | 'pos' | 'profit' | 'site' | 'features' | 'marketing' | 'restaurants' | 'salons' | 'spas' | 'pressing' | 'garage' | 'hanout' | 'immobilier' | 'immoAgent' | 'immoStay' | 'maitre' | 'bakery' | 'contact' | 'blogChiffres' | 'blogPointMort' | 'blogValeur' | 'blogVues' | 'blogCout' | 'blogPlateforme' | 'blogCouts' | 'blog' | 'bssaha' | 'livraison' | 'hotel' | 'dentaire' | 'medecin';
 
 export const ROUTES: Record<PageKey, Record<Lang, string>> = {
   home: { fr: '/', ar: '/ar/', en: '/en/' },
@@ -52,6 +52,8 @@ export const ROUTES: Record<PageKey, Record<Lang, string>> = {
   bssaha: { fr: '/bssaha/', ar: '/ar/bssaha/', en: '/en/bssaha/' },
   // delivery outside delivery apps: order sites, till, driver request, tracking and code
   livraison: { fr: '/livraison/', ar: '/ar/livraison/', en: '/en/delivery/' },
+  // kridi in a hanout: French and Arabic
+  blogKridi: { fr: '/blog/kridi-hanout/', ar: '/ar/blog/kridi-hanout/', en: '/blog/kridi-hanout/' },
   blogVues: { fr: '/blog/80000-vues/', ar: '/blog/80000-vues/', en: '/blog/80000-vues/' },
 };
 
