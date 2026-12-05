@@ -2,7 +2,7 @@
 // No invented results: cases only when real ([PLACEHOLDER] until then).
 export const mkAr = {
   meta: {
-    title: 'تسويق المطاعم والمقاهي في المغرب يجلب الزبناء | Amplify Clients',
+    title: 'تسويق للمطاعم والمقاهي في الرباط | Amplify Clients',
     description: 'الظهور على Google، حملات تذوق، أنشطة في الحي ومفهوم حقيقي. تسويق للمطاعم والمقاهي والسناك يُقاس بالزبناء على الطاولة، وليس بالمشاهدات. الرباط.',
   },
   wa: 'السلام عليكم، أريد زبناء أكثر في محلي. هل يمكن أن نتحدث عن تشخيص؟',

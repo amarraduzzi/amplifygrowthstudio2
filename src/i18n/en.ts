@@ -391,7 +391,7 @@ export const en: Copy = {
   contact: {
     meta: {
       title: 'Contact Amplify Growth Studio, Rabat',
-      description: 'Message Amplify Growth Studio on WhatsApp or give us a call. POS systems and marketing for restaurants and cafés, in Rabat and across Morocco.',
+      description: 'Message us on WhatsApp or give us a call. Management systems for restaurants, salons, dry cleaners, corner shops and more, in Rabat and across Morocco.',
     },
     wa: 'Hello, I’d like to get in touch with Amplify.',
     hero: { h1: 'Contact Amplify in Rabat', lead: 'WhatsApp is the fastest. You can also call us or email us.' },

@@ -391,7 +391,7 @@ export const fr = {
   contact: {
     meta: {
       title: 'Contact Amplify Growth Studio, Rabat',
-      description: 'Écrivez-nous sur WhatsApp ou appelez-nous. Systèmes de caisse et marketing pour restaurants et cafés, à Rabat et partout au Maroc.',
+      description: 'Écrivez-nous sur WhatsApp ou appelez-nous. Systèmes de gestion pour restaurants, salons, pressings, hanouts et plus, à Rabat et partout au Maroc.',
     },
     wa: 'Bonjour, je souhaite prendre contact avec Amplify.',
     hero: { h1: 'Contacter Amplify à Rabat', lead: 'Le plus rapide, c’est WhatsApp. Vous pouvez aussi nous appeler ou nous écrire.' },

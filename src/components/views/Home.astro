@@ -4,6 +4,7 @@
 // The restaurant blocks that lived here (scale, margin simulator, tour, QR ordering) moved to /restaurants.
 // No results are claimed for a trade without clients: the calculators show the visitor's own numbers.
 import Base from '../../layouts/Base.astro';
+import { featuresOf } from '../../i18n/content';
 import WaButton from '../WaButton.astro';
 import Device from '../Device.astro';
 import HeroStage from '../HeroStage.astro';
@@ -24,6 +25,8 @@ import Resume from '../Resume.astro';
 import { posOf } from '../../i18n/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+// Number of features, counted from the feature list (same number as on the features page)
+const featureCount = String(featuresOf(lang).modules.reduce((n, m) => n + m.items.length, 0));
 const tt = tr(lang);
 const t = copy(lang);
 const c = t.home;
@@ -63,7 +66,7 @@ const homeResume = [
   [tt('Un système POS tout-en-un au Maroc'), tt('Caisse tactile, menu QR, commande à table et au comptoir, bons cuisine, vente au poids ou à la pièce. Le système continue de fonctionner sans internet.')],
   [tt('Gestion de stock, fiches techniques et food cost'), tt('Avec Amplify Profit, chaque plat et chaque pièce a sa fiche technique : coût de revient, marge et écarts de stock.')],
   [tt('Logiciel de gestion pour boulangerie et pâtisserie'), tt('Recettes dans les recettes, plan de production, allergènes et étiquettes de lot : tout est sur la page pâtisseries.')],
-  [tt('Prix et essai gratuit'), tt('128 fonctionnalités, toutes incluses, sans option payante. Amplify POS dès {n} DH HT par mois, Amplify Profit dès {m} DH HT par mois. 14 jours gratuits, sans carte bancaire et sans engagement.').replace('{n}', homePlans[0].price).replace('{m}', homePlans[2].price)],
+  [tt('Prix et essai gratuit'), tt('128 fonctionnalités, toutes incluses, sans option payante. Amplify POS dès {n} DH HT par mois, Amplify Profit dès {m} DH HT par mois. 14 jours gratuits, sans carte bancaire et sans engagement.').replace('128', featureCount).replace('{n}', homePlans[0].price).replace('{m}', homePlans[2].price)],
 ];
 const schema = [
   { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, url: SITE.url,
@@ -137,7 +140,7 @@ const method = [
 ] as const;
 const img = (k: string) => `/img/hanout-${k}-${lang === 'ar' ? 'ar' : 'fr'}.webp`;
 ---
-<Base lang={lang} page="home" title={tt('Amplify : les systèmes des commerces marocains | Amplify Growth Studio')} description={tt('Caisse, marges, kridi, rendez-vous et site web pour restaurants, salons, pressings et hanouts. Équipe à Rabat, en arabe et français. Diagnostic gratuit.')} wa={wa} schema={schema} toc={toc}>
+<Base lang={lang} page="home" title={tt('Caisse et gestion des commerces à Rabat et au Maroc | Amplify')} description={tt('Caisse, marges, kridi, rendez-vous et site web pour restaurants, salons, pressings et hanouts. Équipe à Rabat, en arabe et français. Diagnostic gratuit.')} wa={wa} schema={schema} toc={toc}>
 
   <!-- HERO: the promise left; right, one scene with four trades: the till lands, three phones drop, the day plays out in chips -->
   <section class="hero-s relative isolate overflow-hidden">

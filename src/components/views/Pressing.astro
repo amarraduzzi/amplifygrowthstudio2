@@ -81,10 +81,10 @@ const faq = [
   ['Et si j’arrête ?', 'Sans engagement : vous arrêtez d’un mois à l’autre. Les 14 premiers jours sont gratuits.'],
 ];
 // Structured data for Google and AI search: the service and, where there is one, the FAQ (same text as on the page).
-const description = tt('La caisse des pressings : un numéro et une étiquette par pièce, les taches en photo, le client prévenu sur WhatsApp, le suivi par QR, le ramassage et la livraison. À Rabat et Salé.');
+const description = tt('La caisse du pressing : une étiquette par pièce, les taches en photo, le client prévenu sur WhatsApp, le ramassage et la livraison. À Rabat et Salé.');
 const schema = [serviceSchema('Amplify Pressing', description, abs(ROUTES.pressing[lang])), faqSchema(faq.map(([q, a]) => [tt(q), tt(a)]))].filter(Boolean) as Record<string, unknown>[];
 ---
-<Base lang={lang} page="pressing" title={tt('Amplify pour les pressings et blanchisseries | Amplify Growth Studio')} description={description} wa={wa} schema={schema}>
+<Base lang={lang} page="pressing" title={tt('Logiciel pressing à Rabat : caisse et étiquettes | Amplify')} description={description} wa={wa} schema={schema}>
   <!-- hero: the till lands, the client's phone drops, the shop's day plays out in chips -->
   <section class="relative">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-10 pt-8 sm:px-6 md:pt-14 lg:grid-cols-[1fr_1.1fr] lg:gap-12 lg:pb-14">

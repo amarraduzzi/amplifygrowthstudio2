@@ -43,7 +43,7 @@ const uses = [
 const description = tt('Un seul système pour les agences, la gestion locative, les syndics et les promoteurs. En français et en arabe, sur téléphone et ordinateur, avec WhatsApp.');
 const schema = [serviceSchema('Amplify Immobilier', description, abs(ROUTES.immobilier[lang]))].filter(Boolean) as Record<string, unknown>[];
 ---
-<Base lang={lang} page="immobilier" title={tt('Amplify Immobilier : le logiciel de l’immobilier au Maroc | Amplify Growth Studio')} description={description} wa={wa} schema={schema}>
+<Base lang={lang} page="immobilier" title={tt('Logiciel immobilier au Maroc : agences, syndics | Amplify')} description={description} wa={wa} schema={schema}>
   <!-- hero: the promise left, "vous êtes…" right, four photo cards that open the right tab -->
   <section class="relative">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-8 sm:px-6 md:pt-14 lg:grid-cols-[1fr_1.1fr] lg:gap-12 lg:pb-20">

@@ -2,8 +2,8 @@
 // No invented results: cases only when real ([PLACEHOLDER] until then).
 export const mkEn = {
   meta: {
-    title: 'Restaurant and café marketing in Morocco that brings customers | Amplify Clients',
-    description: 'Google visibility, tastings, neighbourhood actions and a real concept. Marketing for restaurants, cafés and snack bars, measured in customers at the table, not views. Rabat.',
+    title: 'Marketing for restaurants and cafés in Rabat | Amplify Clients',
+    description: 'Google, tastings, neighbourhood actions and a real concept. Marketing for restaurants, cafés and snack bars, measured in customers at the table, not views.',
   },
   wa: 'Hello, I’d like more customers in my venue. Could we talk about an assessment?',
   hero: {

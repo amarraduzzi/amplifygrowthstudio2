@@ -2,8 +2,8 @@
 // No invented results: cases only when real ([PLACEHOLDER] until then).
 export const mkFr = {
   meta: {
-    title: 'Marketing qui ramène des clients, pour restaurants et cafés au Maroc | Amplify Clients',
-    description: 'Référencement Google, dégustations, actions de quartier et un vrai concept. Du marketing pour restaurants, cafés et snacks qui se mesure en clients à table, pas en vues. Rabat.',
+    title: 'Marketing pour restaurants et cafés à Rabat | Amplify Clients',
+    description: 'Google, dégustations, actions de quartier et un vrai concept. Du marketing pour restaurants, cafés et snacks qui se mesure en clients à table, pas en vues.',
   },
   wa: 'Bonjour, je voudrais plus de clients dans mon établissement. On peut parler d’un diagnostic ?',
   hero: {

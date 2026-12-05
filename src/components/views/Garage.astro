@@ -56,10 +56,10 @@ const faq = [
   ['Et si j’arrête ?', 'Sans engagement : vous arrêtez d’un mois à l’autre. Les 14 premiers jours sont gratuits.'],
 ];
 // Structured data for Google and AI search: the service and, where there is one, the FAQ (same text as on the page).
-const description = tt('La caisse des garages : un ordre de réparation par voiture, le devis accepté sur WhatsApp, les remises réservées au manager, les rappels vidange et visite technique. À Rabat et Salé.');
+const description = tt('Un ordre de réparation par voiture, le devis accepté sur WhatsApp, les rappels vidange et visite technique. La caisse des garages à Rabat et Salé.');
 const schema = [serviceSchema('Amplify Garage', description, abs(ROUTES.garage[lang])), faqSchema(faq.map(([q, a]) => [tt(q), tt(a)]))].filter(Boolean) as Record<string, unknown>[];
 ---
-<Base lang={lang} page="garage" title={tt('Amplify pour les garages et ateliers | Amplify Growth Studio')} description={description} wa={wa} schema={schema}>
+<Base lang={lang} page="garage" title={tt('Logiciel pour garage à Rabat : devis, réparations | Amplify')} description={description} wa={wa} schema={schema}>
   <!-- hero: the repair order lands, the quote goes out on WhatsApp -->
   <section class="relative">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-10 pt-8 sm:px-6 md:pt-14 lg:grid-cols-[1fr_1.1fr] lg:gap-12 lg:pb-14">

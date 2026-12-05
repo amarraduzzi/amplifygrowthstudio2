@@ -1,6 +1,7 @@
 ---
 // One pricing page for everything: pick your situation, the plans, what is taken separately, the one-off costs.
 import Base from '../../layouts/Base.astro';
+import { featuresOf } from '../../i18n/content';
 import WaButton from '../WaButton.astro';
 import Icon from '../Icon.astro';
 import Pricing from '../Pricing.astro';
@@ -20,11 +21,13 @@ import { faqSchema } from '../../lib/schema';
 import Resume from '../Resume.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+// Number of features, counted from the feature list (same number as on the features page)
+const featureCount = String(featuresOf(lang).modules.reduce((n, m) => n + m.items.length, 0));
 const tt = tr(lang);
 const p = posOf(lang);
 const ui = copy(lang).ui;
-const title = tt('Tarifs Amplify Growth Studio : caisse, marges, site | Maroc');
-const description = tt('Tous les tarifs en dirhams : Amplify POS dès 199 DH HT, Profit 249 DH, Contrôle 499 DH, pack complet Site + Commandes + Fidélité 799 DH une fois, puis 200 DH par mois. 14 jours gratuits, sans engagement.');
+const title = tt('Tarifs Amplify : caisse, marges et site au Maroc');
+const description = tt('Tous les tarifs en dirhams : Amplify POS dès 199 DH HT, Profit 249 DH, Contrôle 499 DH. 14 jours gratuits, sans engagement.');
 const wa = tt('Bonjour, j’ai une question sur vos tarifs.');
 // Full pack: the three services together, set up once for less. The monthly price stays on the normal scale (200 for three).
 const PACK_SETUP = 799;
@@ -53,7 +56,7 @@ const tarifResume = [
   [tt('Amplify POS'), tt('Dès {n} DH HT par mois : la caisse, le menu QR et les bons cuisine, pour restaurants, cafés et pâtisseries.').replace('{n}', price(0))],
   [tt('Amplify Profit'), tt('Dès {n} DH HT par mois : food cost, marge par plat et stock, avec votre caisse actuelle.').replace('{n}', price(2))],
   [tt('Contrôle (POS + Profit)'), tt('{n} DH HT par mois : la caisse et les marges ensemble.').replace('{n}', price(3))],
-  [tt('128 fonctionnalités'), tt('Toutes incluses, sans option payante. Tous les prix sont hors taxes (HT).')],
+  [tt('128 fonctionnalités').replace('128', featureCount), tt('Toutes incluses, sans option payante. Tous les prix sont hors taxes (HT).')],
   [tt('Essai et engagement'), tt('14 jours gratuits, sans carte bancaire. Sans engagement : vous arrêtez quand vous voulez.')],
   [tt('Installation'), tt('À Rabat, l’installation sur place est offerte pour le moment. Partout au Maroc, l’installation guidée en vidéo est incluse.')],
 ];

@@ -31,8 +31,8 @@ const { lang } = Astro.props;
 const tt = tr(langOf(Astro.url));
 const all = copy(lang);
 const loc = lang === 'en' ? 'en-US' : lang === 'ar' ? 'ar-MA' : 'fr-FR';
-const title = tt('Logiciel de caisse et de production pour pâtisserie au Maroc | Amplify');
-const description = tt('Fiches techniques avec préparations maison, coût de revient qui suit le prix du beurre, planning de production coché le matin, commandes de gâteaux avec acompte, allergènes et étiquettes de lot, fournisseurs et bons de commande, traiteur, vente au poids et scanner. Pour pâtisseries, boulangeries et traiteurs au Maroc.');
+const title = tt('Logiciel de caisse pour pâtisserie au Maroc | Amplify');
+const description = tt('Le coût de revient qui suit le prix du beurre, le planning de production, les commandes de gâteaux avec acompte, les allergènes et la vente au poids.');
 // TPE (bank card terminal) link: set to true on the day the integration works and is tested.
 // While false, neither the TPE section nor its FAQ answer is rendered.
 const tpeLive = false;

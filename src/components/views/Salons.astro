@@ -77,10 +77,10 @@ const faq = [
   ['Et si j’arrête ?', 'Sans engagement : vous arrêtez d’un mois à l’autre. Les 14 premiers jours sont gratuits.'],
 ];
 // Structured data for Google and AI search: the service and, where there is one, the FAQ (same text as on the page).
-const description = tt('L’attente en direct, la réservation en ligne, les rappels WhatsApp et la fiche cliente avec les formules couleur. Pour les coiffeurs, barbiers et instituts à Rabat et Salé.');
+const description = tt('L’attente en direct, la réservation en ligne, les rappels WhatsApp et la fiche cliente avec les formules couleur. Coiffeurs et barbiers à Rabat et Salé.');
 const schema = [serviceSchema('Amplify Agenda', description, abs(ROUTES.salons[lang])), faqSchema(faq.map(([q, a]) => [tt(q), tt(a)]))].filter(Boolean) as Record<string, unknown>[];
 ---
-<Base lang={lang} page="salons" title={tt('Amplify pour les salons de coiffure | Amplify Growth Studio')} description={description} wa={wa} schema={schema}>
+<Base lang={lang} page="salons" title={tt('Agenda et caisse pour salon de coiffure à Rabat | Amplify')} description={description} wa={wa} schema={schema}>
   <!-- hero: the agenda lands, the client's phone drops, and the salon's day starts to move -->
   <section class="relative">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-10 pt-8 sm:px-6 md:pt-14 lg:grid-cols-[1fr_1.1fr] lg:gap-12 lg:pb-14">

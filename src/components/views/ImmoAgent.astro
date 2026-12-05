@@ -17,8 +17,8 @@ import { faqSchema, serviceSchema } from '../../lib/schema';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const tt = tr(lang);
-const title = tt('Amplify Agent : le logiciel de l’agent immobilier indépendant au Maroc | Amplify');
-const description = tt('Pour l’agent immobilier qui travaille seul : vos biens, vos clients, le bon de visite signé sur le téléphone, votre vitrine et le partage avec les confrères. Gratuit jusqu’à 3 biens, puis 99 DH par mois.');
+const title = tt('Logiciel pour agent immobilier indépendant au Maroc | Amplify');
+const description = tt('Vos biens, vos clients, le bon de visite signé sur le téléphone et votre vitrine. Pour l’agent qui travaille seul. Gratuit jusqu’à 3 biens.');
 const wa = tt('Bonjour, je suis agent immobilier indépendant et je voudrais voir Amplify Agent.');
 const pains: [string, string, string][] = [
   [tt('Le client a visité avec moi, puis il a acheté sans moi.'), tt('Le bon de visite signé sur votre téléphone, daté, avec sa copie sur WhatsApp. La preuve est là, elle ne se modifie plus.'), 'shield'],

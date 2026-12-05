@@ -24,8 +24,8 @@ import { faqSchema, serviceSchema } from '../../lib/schema';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const tt = tr(lang);
-const title = tt('Logiciel pour médecins au Maroc : consultation, ordonnance et site | Amplify');
-const description = tt('Amplify Médecins : l’agenda et la salle d’attente, la consultation avec les constantes, l’ordonnance envoyée sur WhatsApp, les certificats, les vaccins et le site du cabinet.');
+const title = tt('Logiciel pour cabinet médical au Maroc | Amplify Médecins');
+const description = tt('L’agenda et la salle d’attente, la consultation avec les constantes, l’ordonnance envoyée sur WhatsApp, les certificats et le site du cabinet.');
 const wa = tt('Bonjour, je voudrais voir Amplify Médecins pour mon cabinet.');
 const specialties = [tt('Médecine générale'), tt('Pédiatrie'), tt('Gynécologie'), tt('Dermatologie'), tt('Cardiologie'), tt('ORL'), tt('Ophtalmologie'), tt('Endocrinologie'), tt('Gastro-entérologie'), tt('Pneumologie'), tt('Rhumatologie'), tt('Neurologie'), tt('Psychiatrie'), tt('Urologie'), tt('Nutrition'), tt('Médecine esthétique')];
 const kinds = [

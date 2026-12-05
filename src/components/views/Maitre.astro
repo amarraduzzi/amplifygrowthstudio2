@@ -16,8 +16,8 @@ import { faqSchema, serviceSchema } from '../../lib/schema';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const tt = tr(lang);
-const title = tt('Amplify Maître : le logiciel du restaurant gastronomique au Maroc | Amplify');
-const description = tt('Pour le fine dining : le client appelle discrètement depuis sa table, le rythme de la soirée table par table, la fiche client et les allergies sur le bon cuisine, l’avant-service, l’acompte des grandes tables et les formules. Une option de la caisse Amplify POS.');
+const title = tt('Logiciel pour restaurant gastronomique au Maroc | Amplify');
+const description = tt('Pour le fine dining : le client vous appelle depuis sa table, le rythme table par table, les allergies sur le bon cuisine, l’acompte des grandes tables.');
 const wa = tt('Bonjour, je voudrais voir Amplify Maître en démo.');
 const loc = lang === 'en' ? 'en-US' : lang === 'ar' ? 'ar-MA' : 'fr-FR';
 const faq = [
