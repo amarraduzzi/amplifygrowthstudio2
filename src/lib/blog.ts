@@ -53,3 +53,20 @@ export const TAGS: Record<string, string[]> = {
 export const AR: Record<string, { href: string; title: string; text: string; hook: [string, string] }> = {
   [ROUTES.blogKridi.fr]: { href: ROUTES.blogKridi.ar, title: 'الكريدي: كيف تتابعه بدون كناش ولا خصام', text: 'التسجيل، تحديد سقف، والتذكير بدون إحراج: القواعد الخمس لكريدي سليم، مع مثال بالدرهم.', hook: ['10 000 درهم', 'عند 40 زبونًا بالكريدي'] },
 };
+// the sector of each article, shown and filtered on the blog page (one per article)
+export const SECTOR_OF: Record<string, string> = {
+  [ROUTES.blogStory.fr]: 'Marketing',
+  [ROUTES.blogKridi.fr]: 'Hanout',
+  [ROUTES.blogVues.fr]: 'Marketing',
+  [ROUTES.blogChiffres.fr]: 'Restaurants',
+  [ROUTES.blogPointMort.fr]: 'Restaurants',
+  [ROUTES.blogValeur.fr]: 'Restaurants',
+  [ROUTES.blogCouts.fr]: 'Restaurants',
+  [ROUTES.blogPlateforme.fr]: 'Restaurants',
+  [ROUTES.blogCout.fr]: 'Restaurants',
+};
+// the page of the system that goes with each sector
+export const SECTOR_PAGE: Record<string, string> = {
+  Restaurants: ROUTES.restaurants.fr, Hanout: ROUTES.hanout.fr, Marketing: ROUTES.marketing.fr,
+  Pressing: ROUTES.pressing.fr, Salons: ROUTES.salons.fr, Garages: ROUTES.garage.fr,
+};
