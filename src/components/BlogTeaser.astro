@@ -9,7 +9,7 @@ const { lang, tag, max = 3 } = Astro.props;
 const picked = POSTS.filter(p => TAGS[p.href]?.includes(tag) && (lang === 'fr' || (lang === 'ar' && AR[p.href]))).slice(0, max)
   .map(p => lang === 'ar' ? { ...p, ...AR[p.href], hook: AR[p.href].hook } : { ...p, hook: HOOK[p.href] });
 const L = lang === 'ar'
-  ? { k: 'المدونة', h: 'اقرأ قبل أن تقرر.', read: 'اقرأ', all: '' }
+  ? { k: 'المدونة', h: 'اقرأ قبل أن تقرر.', read: 'اقرأ', all: 'كل المقالات' }
   : { k: 'Le blog des chiffres', h: 'À lire avant de décider.', read: 'Lire', all: 'Tous les articles' };
 const cols = picked.length === 1 ? 'md:grid-cols-1 max-w-2xl' : picked.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3';
 ---
@@ -20,7 +20,7 @@ const cols = picked.length === 1 ? 'md:grid-cols-1 max-w-2xl' : picked.length ==
       <p class="text-sm font-bold uppercase tracking-widest text-green-deep">{L.k}</p>
       <h2 id={`bt-${tag}`} class="mt-2 text-[2.4rem] leading-[0.95] sm:text-5xl">{L.h}</h2>
     </div>
-    {L.all && <a href={ROUTES.blog.fr} class="font-semibold text-green-deep underline underline-offset-4">{L.all} →</a>}
+    {L.all && <a href={ROUTES.blog[lang]} class="font-semibold text-green-deep underline underline-offset-4">{L.all} →</a>}
   </div>
   <ul class={`mt-8 grid gap-5 ${cols}`}>
     {picked.map(p => (

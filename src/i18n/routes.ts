@@ -40,8 +40,8 @@ export const ROUTES: Record<PageKey, Record<Lang, string>> = {
   // who is behind Amplify (no names), why Morocco, how we work
   about: { fr: '/a-propos/', ar: '/ar/a-propos/', en: '/en/about/' },
   contact: { fr: '/contact/', ar: '/ar/contact/', en: '/en/contact/' },
-  // French-only article: the page passes langsOnly=['fr'] to Base, so ar/en are never linked or listed in hreflang
-  blog: { fr: '/blog/', ar: '/blog/', en: '/blog/' },
+  // The blog page exists in the three languages; the articles are French (some also Arabic): each article passes langsOnly to Base
+  blog: { fr: '/blog/', ar: '/ar/blog/', en: '/en/blog/' },
   blogChiffres: { fr: '/blog/six-chiffres-restaurateur/', ar: '/blog/six-chiffres-restaurateur/', en: '/blog/six-chiffres-restaurateur/' },
   blogPointMort: { fr: '/blog/point-mort-restaurant/', ar: '/blog/point-mort-restaurant/', en: '/blog/point-mort-restaurant/' },
   blogValeur: { fr: '/blog/valeur-de-votre-restaurant/', ar: '/blog/valeur-de-votre-restaurant/', en: '/blog/valeur-de-votre-restaurant/' },

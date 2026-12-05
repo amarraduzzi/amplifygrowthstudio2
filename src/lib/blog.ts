@@ -70,3 +70,42 @@ export const SECTOR_PAGE: Record<string, string> = {
   Restaurants: ROUTES.restaurants.fr, Hanout: ROUTES.hanout.fr, Marketing: ROUTES.marketing.fr,
   Pressing: ROUTES.pressing.fr, Salons: ROUTES.salons.fr, Garages: ROUTES.garage.fr,
 };
+// English and Arabic titles for the blog page in those languages (the articles themselves are in French,
+// except those in AR above). hook = the text under the figure; the figure itself stays the same.
+export const I18N: Record<string, { en: { title: string; text: string; hook: string }; ar: { title: string; text: string; hook: string } }> = {
+  [ROUTES.blogStory.fr]: {
+    en: { title: 'Stop filming the plate. Tell a story.', text: 'Videos that all look alike, influencers, bought views: what we see on social media in Morocco, and the Ba Fares example.', hook: 'views for a story, 0 DH paid to Instagram' },
+    ar: { title: 'توقف عن تصوير الطبق. احكِ قصة.', text: 'فيديوهات متشابهة، مؤثرون، مشاهدات مدفوعة: ما نراه على مواقع التواصل في المغرب، ومثال Ba Fares.', hook: 'مشاهدة لقصة، 0 درهم مدفوعة لإنستغرام' } },
+  [ROUTES.blogKridi.fr]: {
+    en: { title: 'Kridi: how to track it without a notebook or arguments', text: 'Write it down, set a limit, remind without awkwardness: the five rules of healthy kridi for a corner shop, with an example in dirhams.', hook: 'out with 40 kridi customers' },
+    ar: { title: 'الكريدي: كيف تتابعه بدون كناش ولا خصام', text: 'التسجيل، تحديد سقف، والتذكير بدون إحراج: القواعد الخمس لكريدي سليم، مع مثال بالدرهم.', hook: 'عند 40 زبونًا بالكريدي' } },
+  [ROUTES.blogChiffres.fr]: {
+    en: { title: 'The six figures every restaurant owner should know', text: 'Average ticket, cost of a dish, ingredients, staff, break-even, profit: the basics, how to calculate them and how often to look.', hook: 'left from every 100 DH sold' },
+    ar: { title: 'الأرقام الستة التي يجب أن يعرفها كل صاحب مطعم', text: 'متوسط التذكرة، تكلفة الطبق، المكونات، الموظفون، نقطة التعادل، الربح: الأساسيات وكيف تحسبها.', hook: 'تبقى من كل 100 درهم مبيعات' } },
+  [ROUTES.blogPointMort.fr]: {
+    en: { title: 'How much must you sell per day to make money?', text: 'Break-even: the turnover below which you lose money. The calculation in three lines, per month, per day and in customers.', hook: 'to sell per month just to break even' },
+    ar: { title: 'كم يجب أن تبيع في اليوم لتربح؟', text: 'نقطة التعادل: رقم المعاملات الذي تخسر تحته. الحساب في ثلاثة أسطر، بالشهر واليوم والزبناء.', hook: 'يجب بيعها في الشهر لكي لا تخسر' } },
+  [ROUTES.blogValeur.fr]: {
+    en: { title: 'What is your restaurant worth, on paper?', text: 'Bank, buyer, future franchisee: they don’t look at what you earn, but at what you can prove. A worked example and four steps.', hook: 'a year proven, instead of 216 000, if only half is recorded' },
+    ar: { title: 'كم يساوي مطعمك على الورق؟', text: 'البنك، المشتري، صاحب الفرنشايز: لا ينظرون إلى ما تربحه، بل إلى ما تستطيع إثباته. مثال بالأرقام وأربع خطوات.', hook: 'في السنة مُثبتة بدل 216 000 إذا سُجل النصف فقط' } },
+  [ROUTES.blogCouts.fr]: {
+    en: { title: 'Low costs hide flaws', text: 'Cheap staff, rising purchases: what is left of your sales when costs move, and four habits for a healthy restaurant.', hook: 'a month, without losing a single customer' },
+    ar: { title: 'التكاليف المنخفضة تخفي عيوبًا', text: 'موظفون بأجر منخفض ومشتريات ترتفع: ما يبقى من مبيعاتك عندما تتغير التكاليف، وأربع عادات لمطعم سليم.', hook: 'في الشهر، بدون أن تخسر زبونًا واحدًا' } },
+  [ROUTES.blogPlateforme.fr]: {
+    en: { title: 'What is left of a 100 DH order?', text: 'Commission, ingredients, packaging: what you really keep from a platform order, compared with a direct order.', hook: 'commission on a platform order' },
+    ar: { title: 'ماذا يبقى من طلب بقيمة 100 درهم؟', text: 'العمولة، المكونات، التغليف: ما يبقى لك فعلًا من طلب عبر منصة، مقارنة بطلب مباشر.', hook: 'عمولة على طلب عبر منصة' } },
+  [ROUTES.blogCout.fr]: {
+    en: { title: 'What does your dish really cost?', text: 'Recipe card, food cost and price: a worked example on a pizza, and how to read your neighbour’s price without copying it.', hook: 'food cost: the price of a pizza, to the gram' },
+    ar: { title: 'كم يكلفك طبقك فعلًا؟', text: 'البطاقة التقنية، تكلفة المواد والثمن: مثال بالأرقام على بيتزا، وكيف تقرأ ثمن جارك دون أن تنسخه.', hook: 'تكلفة المواد: ثمن بيتزا بالغرام' } },
+  [ROUTES.blogVues.fr]: {
+    en: { title: '80 000 views, how many customers?', text: 'Agency, Meta ads, filming: the full bill of a viral video, and what is really left in the till.', hook: 'the bill for a video with 80 000 views' },
+    ar: { title: '80 000 مشاهدة، كم زبونًا؟', text: 'الوكالة، إعلانات Meta، التصوير: الفاتورة الكاملة لفيديو منتشر، وما يبقى فعلًا في الصندوق.', hook: 'فاتورة فيديو بـ80 000 مشاهدة' } },
+};
+export const SECTOR_LABEL: Record<string, { en: string; ar: string }> = {
+  Restaurants: { en: 'Restaurants', ar: 'المطاعم' }, Hanout: { en: 'Corner shops', ar: 'الحانوت' }, Marketing: { en: 'Marketing', ar: 'التسويق' },
+  Pressing: { en: 'Dry cleaners', ar: 'المصبنات' }, Salons: { en: 'Salons', ar: 'الصالونات' }, Garages: { en: 'Garages', ar: 'الكراجات' },
+};
+// the route key of the system page per sector, so the blog page links in the visitor's language
+export const SECTOR_KEY: Record<string, 'restaurants' | 'hanout' | 'marketing' | 'pressing' | 'salons' | 'garage'> = {
+  Restaurants: 'restaurants', Hanout: 'hanout', Marketing: 'marketing', Pressing: 'pressing', Salons: 'salons', Garages: 'garage',
+};

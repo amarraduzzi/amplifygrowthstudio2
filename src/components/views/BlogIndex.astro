@@ -1,0 +1,200 @@
+---
+// Blog overview in French, English and Arabic. The articles live in src/lib/blog.ts: add a new one there.
+// The articles are written in French (some also in Arabic): in English and Arabic the page shows translated
+// titles and marks the articles that open in French.
+// Layout: the newest article as a printed receipt in the hero, then the articles as lines of a ledger
+// (date, sector, title, and the key figure of the article in the amount column), filterable by sector.
+import Base from '../../layouts/Base.astro';
+import WaButton from '../WaButton.astro';
+import CountUp from '../CountUp.astro';
+import { ROUTES, abs, type Lang } from '../../i18n/routes';
+import { POSTS, HOOK, AR, SECTOR_OF, SECTOR_PAGE, I18N, SECTOR_LABEL, SECTOR_KEY } from '../../lib/blog';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = {
+  fr: { title: 'Blog : ce que nous voyons dans les commerces marocains | Amplify Growth Studio', description: 'Des articles courts et chiffrés pour les commerçants au Maroc : kridi, réseaux sociaux, coût d’un plat, marges et caisse. Ce que nous voyons sur le terrain, avec les calculs.',
+    wa: 'Bonjour, j’ai lu votre blog. Je voudrais regarder mes chiffres avec vous.', waNews: 'Bonjour, je voudrais recevoir les prochains articles du blog Amplify sur WhatsApp.',
+    kicker: 'Le blog Amplify', h1a: 'Ce que nous voyons', h1b: 'dans les commerces.', lead: 'Restaurants, hanouts, salons, pressings : ce que nous voyons sur le terrain au Maroc, avec les calculs pour le vérifier chez vous. Des articles courts, en dirhams.',
+    see: (n: number) => `Voir les ${n} articles`, ticket: 'TICKET', fresh: 'Nouvel article', total: 'Total', read: 'Lire l’article', ledger: 'Le cahier des articles', filter: 'Filtrer par secteur', all: 'Tous',
+    cDate: 'Date', cArt: 'Article', cFig: 'Le chiffre', min: 'min', inFr: '', note: 'Les montants des articles sont des exemples, sauf mention contraire. Les photos sont des illustrations, elles ne montrent ni de vrais clients ni l’équipe Amplify.',
+    newsA: 'Le prochain article,', newsB: 'sur WhatsApp.', newsP: 'Deux articles par mois, pas plus. Un message, le lien, c’est tout. Vous arrêtez quand vous voulez.', newsBtn: 'Recevoir les articles', systems: 'Les systèmes, par secteur' },
+  en: { title: 'Blog: what we see in Moroccan businesses | Amplify Growth Studio', description: 'Short articles with real calculations for business owners in Morocco: kridi, social media, the cost of a dish, margins and the till. Written in French, some also in Arabic.',
+    wa: 'Hello, I read your blog. I would like to look at my figures with you.', waNews: 'Hello, I would like to receive the next Amplify blog articles on WhatsApp.',
+    kicker: 'The Amplify blog', h1a: 'What we see', h1b: 'in businesses.', lead: 'Restaurants, corner shops, salons, dry cleaners: what we see on the ground in Morocco, with the calculations to check it in your own business. The articles are written in French, some also in Arabic.',
+    see: (n: number) => `See the ${n} articles`, ticket: 'RECEIPT', fresh: 'New article', total: 'Total', read: 'Read the article', ledger: 'The article ledger', filter: 'Filter by trade', all: 'All',
+    cDate: 'Date', cArt: 'Article', cFig: 'The figure', min: 'min', inFr: 'In French', note: 'The amounts in the articles are examples unless stated otherwise. The photos are illustrations; they do not show real clients or the Amplify team.',
+    newsA: 'The next article,', newsB: 'on WhatsApp.', newsP: 'Two articles a month, no more. One message with the link, that’s all. Stop whenever you like.', newsBtn: 'Get the articles', systems: 'The systems, by trade' },
+  ar: { title: 'المدونة: ما نراه في المحلات المغربية | Amplify Growth Studio', description: 'مقالات قصيرة بالأرقام لأصحاب المحلات في المغرب: الكريدي، مواقع التواصل، تكلفة الطبق، الهوامش والكاشير. بالفرنسية، وبعضها بالعربية.',
+    wa: 'السلام، قرأت مدونتكم. أريد أن ننظر في أرقامي معًا.', waNews: 'السلام، أريد أن أتوصل بمقالات مدونة Amplify القادمة عبر واتساب.',
+    kicker: 'مدونة Amplify', h1a: 'ما نراه', h1b: 'في المحلات.', lead: 'مطاعم، حوانيت، صالونات، مصبنات: ما نراه في الميدان بالمغرب، مع الحسابات لتتحقق منها في محلك. المقالات مكتوبة بالفرنسية، وبعضها بالعربية.',
+    see: (n: number) => `شاهد ${n} مقالات`, ticket: 'تذكرة', fresh: 'مقال جديد', total: 'المجموع', read: 'اقرأ المقال', ledger: 'دفتر المقالات', filter: 'تصفية حسب النشاط', all: 'الكل',
+    cDate: 'التاريخ', cArt: 'المقال', cFig: 'الرقم', min: 'د', inFr: 'بالفرنسية', note: 'المبالغ في المقالات أمثلة ما لم يُذكر غير ذلك. الصور رسوم توضيحية، ولا تُظهر زبناء حقيقيين ولا فريق Amplify.',
+    newsA: 'المقال القادم،', newsB: 'على واتساب.', newsP: 'مقالان في الشهر، لا أكثر. رسالة واحدة مع الرابط، هذا كل شيء. تتوقف متى شئت.', newsBtn: 'توصل بالمقالات', systems: 'الأنظمة حسب النشاط' },
+}[lang];
+const title = L.title;
+const description = L.description;
+const wa = L.wa;
+const waNews = L.waNews;
+const dateOf = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString(lang === 'ar' ? 'ar-MA' : lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const sec = (s: string) => lang === 'fr' ? s : SECTOR_LABEL[s]?.[lang] ?? s;
+// each post in the page's language: translated title and text; Arabic articles open in Arabic, the others in French
+const posts = POSTS.map(p => {
+  const t = lang === 'fr' ? null : I18N[p.href]?.[lang];
+  const arVersion = lang === 'ar' && AR[p.href];
+  return { ...p, sector: SECTOR_OF[p.href], href: arVersion ? AR[p.href].href : p.href, title: t?.title ?? p.title, text: t?.text ?? p.text,
+    label: lang === 'fr' ? p.label : dateOf(p.date), fig: HOOK[p.href][0], hookText: t?.hook ?? HOOK[p.href][1], inFr: lang !== 'fr' && !arVersion };
+});
+const [first] = posts;
+const sectors = [...new Set(posts.map(p => p.sector))];
+const count = (s: string) => posts.filter(p => p.sector === s).length;
+// split a hook figure into what comes before the number, the number, and what comes after ("≈ 71 000 DH")
+const parts = (h: string) => {
+  const m = h.match(/^([^\d]*)([\d\s\u202f]+\d|\d)(.*)$/);
+  return m ? { pre: m[1], n: Number(m[2].replace(/[\s\u202f]/g, '')), raw: m[2].trim(), post: m[3] } : { pre: h, n: 0, raw: '', post: '' };
+};
+const arPosts = lang === 'fr' ? POSTS.filter(p => AR[p.href]).map(p => AR[p.href]) : [];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Blog', name: 'Blog Amplify Growth Studio', inLanguage: lang, url: abs(ROUTES.blog[lang]),
+  blogPost: posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: abs(p.href), datePublished: p.date })) }];
+const fh = parts(first.fig);
+---
+<Base lang={lang} page="blog" title={title} description={description} wa={wa} schema={schema} >
+  <!-- hero: the promise, and the newest article printed as a receipt -->
+  <section class="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-14 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1.15fr_1fr]">
+    <div>
+      <p class="fade-up text-sm font-bold uppercase tracking-widest text-green-deep">{L.kicker}</p>
+      <h1 class="mt-4 text-[clamp(3rem,7vw,5.8rem)]">
+        <span class="block overflow-hidden pb-[0.04em]"><span class="rise inline-block" style="--d:80ms">{L.h1a}</span></span>
+        <span class="block overflow-hidden pb-[0.04em]"><span class="rise inline-block text-green-deep" style="--d:220ms">{L.h1b}</span></span>
+      </h1>
+      <p class="fade-up mt-6 max-w-xl text-lg text-muted md:text-xl" style="--d:320ms">{L.lead}</p>
+      <a href="#articles" class="fade-up mt-8 inline-flex min-h-12 items-center gap-2 font-semibold text-green-deep underline underline-offset-4" style="--d:420ms">{L.see(posts.length)} <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <a href={first.href} class="bl-rcpt group relative mx-auto block w-full max-w-sm rotate-[1.5deg] bg-white px-7 pb-9 pt-6 font-mono text-navy shadow-[0_40px_80px_-35px_rgba(0,30,62,.55)] transition-transform duration-300 hover:rotate-0">
+      <p class="bl-line text-center font-bold tracking-[0.3em]">{L.ticket}</p>
+      <p class="bl-line mt-1 text-center text-xs text-muted" style="--d:120ms">{L.fresh} · {first.label}</p>
+      <p class="bl-line my-4 border-t border-dashed border-navy/40" style="--d:220ms"></p>
+      <p class="bl-line text-xs uppercase tracking-widest text-green-deep" style="--d:320ms">{sec(first.sector)}</p>
+      <p class="bl-line mt-2 font-sans text-xl font-bold leading-snug" style="--d:420ms">{first.title}</p>
+      <p class="bl-line mt-3 font-sans text-sm text-muted" style="--d:520ms">{first.text}</p>
+      <p class="bl-line my-4 border-t border-dashed border-navy/40" style="--d:640ms"></p>
+      <p class="bl-line flex items-end justify-between gap-3" style="--d:760ms"><span class="text-xs uppercase tracking-widest">{L.total}</span><span class="display text-end font-sans text-4xl leading-none text-green-deep" dir="ltr">{fh.pre}<span data-count={fh.n}>{fh.raw}</span>{fh.post}</span></p>
+      <p class="bl-line mt-1 text-end text-xs text-muted" style="--d:820ms">{first.hookText}</p>
+      <p class="bl-line mt-6 text-center font-sans font-semibold text-green-deep" style="--d:940ms">{L.read} <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-1">→</span></p>
+    </a>
+  </section>
+
+  <!-- the ledger -->
+  <section id="articles" class="scroll-mt-20 border-t-2 border-navy bg-paper">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <h2 class="text-[2.4rem] leading-[0.95] sm:text-5xl">{L.ledger}</h2>
+        <div class="bl-tabs flex flex-wrap gap-x-6 gap-y-2" role="tablist" aria-label={L.filter}>
+          <button type="button" role="tab" aria-selected="true" class="bl-tab is-on" data-f="all">{L.all} <sup>{posts.length}</sup></button>
+          {sectors.map(s => <button type="button" role="tab" aria-selected="false" class="bl-tab" data-f={s}>{sec(s)} <sup>{count(s)}</sup></button>)}
+        </div>
+      </div>
+
+      <div class="mt-8 hidden grid-cols-[8.5rem_1fr_13rem] gap-6 border-b-2 border-navy pb-2 text-xs font-bold uppercase tracking-widest text-muted md:grid">
+        <span>{L.cDate}</span><span>{L.cArt}</span><span class="text-end">{L.cFig}</span>
+      </div>
+      <ol class="bl-ledger">
+        {posts.map((p, i) => {
+          const h = parts(p.fig);
+          return (
+            <li class="bl-row" data-s={p.sector} style={`--d:${i * 90}ms`}>
+              <a href={p.href} class="group relative grid gap-3 border-b border-line py-6 md:grid-cols-[8.5rem_1fr_13rem] md:items-center md:gap-6">
+                <span class="text-sm text-muted"><time datetime={p.date}>{p.label}</time><span class="block">{p.min} {L.min}</span></span>
+                <span class="lg:pe-48">
+                  <span class="text-xs font-bold uppercase tracking-widest text-green-deep">{sec(p.sector)}{p.inFr && <span class="ms-2 rounded bg-chalk px-1.5 py-0.5 text-[0.65rem] text-muted ring-1 ring-line">{L.inFr}</span>}</span>
+                  <span class="display mt-1 block text-[1.9rem] leading-[0.95] transition-colors group-hover:text-green-deep sm:text-[2.3rem]">{p.title}</span>
+                  <span class="mt-2 block max-w-2xl text-muted">{p.text}</span>
+                </span>
+                <span class="md:text-end">
+                  <span class="display block text-[2.2rem] leading-none text-navy sm:text-[2.6rem]" dir="ltr">{h.pre}<span data-count={h.n}>{h.raw}</span>{h.post}</span>
+                  <span class="mt-1 block text-sm leading-snug text-muted">{p.hookText}</span>
+                </span>
+                <img src={`${p.img}-800.webp`} alt="" width="800" height="533" loading="lazy" decoding="async" class="bl-peek pointer-events-none absolute end-[14.5rem] top-1/2 hidden w-44 -translate-y-1/2 rotate-[-3deg] rounded-2xl object-cover shadow-xl lg:block" />
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+      <p class="mt-6 text-sm text-muted">{L.note}</p>
+    </div>
+  </section>
+
+  <!-- Arabic articles -->
+  {arPosts.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6" dir="rtl" lang="ar">
+      <p class="text-sm font-bold text-green-deep">بالعربية</p>
+      <ul class="mt-4 border-t-2 border-navy">
+        {arPosts.map(a => (
+          <li><a href={a.href} class="group flex flex-wrap items-baseline justify-between gap-4 border-b border-line py-5">
+            <span class="text-2xl font-bold group-hover:text-green-deep">{a.title}</span>
+            <span class="display text-3xl text-navy" dir="ltr">{a.hook[0]}</span>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <!-- next article on WhatsApp, and the systems per sector -->
+  <section class="bg-navy text-white">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+      <div>
+        <h2 class="text-[2.6rem] leading-[0.95] sm:text-6xl">{L.newsA}<br /><span class="text-green">{L.newsB}</span></h2>
+        <p class="mt-5 max-w-lg text-lg text-white/75">{L.newsP}</p>
+        <WaButton text={waNews} label={L.newsBtn} where="blog-news" class="mt-8 px-7 text-lg" />
+      </div>
+      <div>
+        <p class="text-sm font-bold uppercase tracking-widest text-green">{L.systems}</p>
+        <ul class="mt-4 border-t border-white/20">
+          {Object.keys(SECTOR_PAGE).map((s) => (
+            <li><a href={ROUTES[SECTOR_KEY[s]][lang]} class="group flex items-center justify-between border-b border-white/20 py-3.5 text-lg font-semibold hover:text-green">{sec(s)}<span aria-hidden="true" class="transition-transform group-hover:translate-x-1 rtl:rotate-180">→</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <style is:global>
+    .bl-tab { position: relative; padding-bottom: .35rem; font-weight: 600; color: var(--color-muted); transition: color .2s; }
+    .bl-tab sup { font-size: .7em; opacity: .7; }
+    .bl-tab::after { content: ''; position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: var(--color-green); transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+    .bl-tab:hover, .bl-tab.is-on { color: var(--color-navy); }
+    .bl-tab.is-on::after { transform: scaleX(1); }
+    .bl-row.is-out { display: none; }
+    .bl-peek { opacity: 0; transform: translateY(-50%) rotate(-3deg) scale(.9); transition: opacity .25s, transform .35s cubic-bezier(.2,.8,.2,1); }
+    .bl-row a:hover .bl-peek { opacity: 1; transform: translateY(-50%) rotate(-6deg) scale(1); }
+    .bl-rcpt { background-image: radial-gradient(circle at 7px 100%, transparent 6px, #fff 6.5px); }
+    @media (prefers-reduced-motion: no-preference) {
+      .bl-rcpt .bl-line { animation: print .4s steps(5, end) both; animation-delay: calc(500ms + var(--d, 0ms)); }
+      .js .bl-ledger:not(.is-on) .bl-row { opacity: 0; }
+      .bl-ledger.is-on .bl-row { animation: bl-in .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0ms); }
+      .bl-row.is-back { animation: bl-in .4s cubic-bezier(.2,.8,.2,1) both !important; animation-delay: var(--d2, 0ms) !important; }
+      @keyframes bl-in { from { opacity: 0; transform: translateY(14px); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); } }
+    }
+  </style>
+  <script>
+    const ledger = document.querySelector<HTMLElement>('.bl-ledger');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (ledger) {
+      if (still || !('IntersectionObserver' in window)) ledger.classList.add('is-on');
+      else { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ledger.classList.add('is-on'); io.disconnect(); } }, { threshold: 0.05 }); io.observe(ledger); }
+      const rows = [...ledger.querySelectorAll<HTMLElement>('.bl-row')];
+      document.querySelectorAll<HTMLButtonElement>('.bl-tab').forEach((tab) => tab.addEventListener('click', () => {
+        document.querySelectorAll('.bl-tab').forEach(t => { t.classList.toggle('is-on', t === tab); t.setAttribute('aria-selected', String(t === tab)); });
+        const f = tab.dataset.f; let k = 0;
+        rows.forEach(r => {
+          const show = f === 'all' || r.dataset.s === f;
+          r.classList.toggle('is-out', !show);
+          r.classList.remove('is-back');
+          if (show && !still) { r.style.setProperty('--d2', `${k++ * 70}ms`); void r.offsetWidth; r.classList.add('is-back'); }
+        });
+      }));
+    }
+  </script>
+</Base>
+<CountUp />
