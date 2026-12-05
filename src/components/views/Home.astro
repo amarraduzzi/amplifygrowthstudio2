@@ -161,7 +161,7 @@ const img = (k: string) => `/img/hanout-${k}-${lang === 'ar' ? 'ar' : 'fr'}.webp
             <li>
               <a href={CONTACT.googleProfileUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-full bg-paper py-1.5 pe-3 ps-2.5 shadow-sm ring-1 ring-line hover:underline">
                 <span class="flex text-[#F5B301]" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <svg viewBox="0 0 20 20" class="size-3.5 md:size-4"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg>)}</span>
-                <span><strong class="font-semibold">{CONTACT.googleRating}</strong> {c.hero.rating}</span>
+                <span><strong class="font-semibold">{CONTACT.googleRating}</strong> {c.hero.rating} · {tt('{n} avis').replace('{n}', String(CONTACT.googleReviews))}</span>
               </a>
             </li>
             <li class="flex items-center gap-2 text-muted"><span class="hero-live size-2 shrink-0 rounded-full bg-green" aria-hidden="true"></span>{c.hero.local}</li>

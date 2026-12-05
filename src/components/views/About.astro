@@ -120,7 +120,7 @@ const schema = [
   <section class="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
     <a href={CONTACT.googleProfileUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-4 rounded-2xl px-4 py-3 ring-1 ring-line hover:ring-green">
       <span class="grid size-11 place-items-center rounded-xl bg-paper font-black text-[#4285F4]">G</span>
-      <span><span class="flex items-center gap-2 font-bold"><span class="display text-3xl">{CONTACT.googleRating}</span><span class="text-[#F5B301]">★★★★★</span><span class="text-muted font-semibold">{tt('sur Google')}</span></span><span class="block text-sm text-green-deep underline underline-offset-4">{tt('Lire les avis')}</span></span>
+      <span><span class="flex items-center gap-2 font-bold"><span class="display text-3xl">{CONTACT.googleRating}</span><span class="text-[#F5B301]">★★★★★</span><span class="text-muted font-semibold">{tt('sur Google')} · {tt('{n} avis').replace('{n}', String(CONTACT.googleReviews))}</span></span><span class="block text-sm text-green-deep underline underline-offset-4">{tt('Lire les avis')}</span></span>
     </a>
   </section>
 

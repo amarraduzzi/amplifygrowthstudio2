@@ -103,7 +103,7 @@ const WA_PATH = 'M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2
         <p class="mt-5 max-w-md text-lg text-white/75">Un avis honnête aide un autre restaurateur à choisir, et nous aide à nous améliorer. Bon ou moins bon, il va directement sur Google.</p>
         <a href={CONTACT.googleProfileUrl} target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-3 rounded-2xl bg-white/[0.06] px-4 py-3 ring-1 ring-white/15 hover:bg-white/10">
           <span class="grid size-10 place-items-center rounded-xl bg-white font-black text-[#4285F4]">G</span>
-          <span><span class="flex items-center gap-1.5 font-bold"><span class="display text-2xl">{CONTACT.googleRating}</span><span class="text-[#F5B301]">★★★★★</span></span><span class="block text-xs text-white/60">Nos avis sur Google</span></span>
+          <span><span class="flex items-center gap-1.5 font-bold"><span class="display text-2xl">{CONTACT.googleRating}</span><span class="text-[#F5B301]">★★★★★</span><span class="text-sm font-semibold text-white/70">{tt('{n} avis').replace('{n}', String(CONTACT.googleReviews))}</span></span><span class="block text-xs text-white/60">Nos avis sur Google</span></span>
         </a>
       </div>
 

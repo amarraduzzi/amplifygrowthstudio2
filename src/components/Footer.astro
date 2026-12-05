@@ -37,7 +37,7 @@ const wa = 'Bonjour, je souhaite en savoir plus sur Amplify.';
       <p class="mt-4 max-w-xs text-[0.95rem]">{t.ui.footerTagline}</p>
       <a href={CONTACT.googleProfileUrl} target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-2 rounded-full bg-white/5 px-3.5 py-2 text-sm ring-1 ring-white/10 hover:bg-white/10">
         <span class="flex text-[#F5B301]" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <svg viewBox="0 0 20 20" class="size-3.5"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg>)}</span>
-        <span><strong class="text-white">{CONTACT.googleRating}</strong> {t.home.hero.rating}</span>
+        <span><strong class="text-white">{CONTACT.googleRating}</strong> {t.home.hero.rating} · {tt('{n} avis').replace('{n}', String(CONTACT.googleReviews))}</span>
       </a>
     </div>
     {cols.map(col => (

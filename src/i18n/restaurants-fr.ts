@@ -65,6 +65,9 @@ export const rsFr = {
     ],
   },
   faq: [
+    ['Comment savoir si un plat rapporte de l’argent ?', 'Avec Amplify Profit, chaque plat a sa fiche technique : le coût de revient et la marge, qui suivent le prix de vos achats.'],
+    ['Comment éviter les erreurs entre la salle et la cuisine ?', 'La commande part de la caisse ou du menu QR directement en cuisine, sur un bon ou sur l’écran cuisine. Plus de papier perdu ni de plat oublié.'],
+    ['Comment savoir si mon personnel fait des remises ou des annulations ?', 'Chaque vente, remise et annulation est notée avec l’heure et le nom. Le soir, vous recevez le rapport sur WhatsApp, avec ce qu’il faut vérifier.'],
     ['Par où commencer ?', 'Par ce qui vous coûte le plus. Faites le diagnostic sur cette page, ou décrivez-nous votre situation sur WhatsApp. Souvent, c’est la marge ou les erreurs de commande.'],
     ['Mes clients peuvent-ils payer par carte sans terminal ?', 'Oui. La caisse affiche un QR code et le client paie par carte sur son téléphone, par votre propre compte CMI. L’argent arrive sur votre compte bancaire. Amplify ne prend aucune commission : seuls les frais de votre banque s’appliquent.'],
     ['Ça marche pour un café ou un snack ?', 'Oui. La caisse gère le comptoir, les tables, l’emporter et la livraison. Le marketing s’adapte à votre quartier.'],

@@ -38,6 +38,8 @@ const description = tt('Le coût de revient qui suit le prix du beurre, le plann
 const tpeLive = false;
 const wa = tt('Bonjour, j’ai une pâtisserie et je voudrais voir Amplify.');
 const faq = [
+  [tt('Comment calculer le coût de revient d’un gâteau ?'), tt('Vous entrez la recette une fois, même une recette dans une recette. Le coût de revient suit ensuite le prix de vos ingrédients, comme le beurre.')],
+  [tt('Comment éviter les invendus en fin de journée ?'), tt('Le plan de production se coche le matin et le stock suit. Vous voyez ce qui part et ce qui reste, pour produire plus juste le lendemain.')],
   [tt('Mes recettes sont dans Excel. Faut-il tout retaper ?'), tt('Non. Les recettes s’importent en une fois depuis Excel ou CSV : une ligne par ingrédient, avec le produit, la quantité et l’unité. Les préparations comme la pâte feuilletée ou la crème pâtissière sont reconnues. Envoyez-nous votre fichier, nous le mettons en forme avec vous.')],
   [tt('Mes clients peuvent-ils payer par carte sans terminal ?'), tt('Oui. La caisse affiche un QR code et le client paie par carte sur son téléphone, par votre propre compte CMI. L’argent arrive sur votre compte bancaire. Amplify ne prend aucune commission : seuls les frais de votre banque s’appliquent.')],
   [tt('Je vends à la pièce et au kilo. Ça marche ?'), tt('Oui. Un produit vendu au poids a un prix au kilo : la caisse demande le poids lu sur la balance, calcule le prix et l’écrit sur le ticket. Le stock baisse du poids vendu.')],
@@ -96,7 +98,7 @@ const finalWords = `${tt('Voyez votre pâtisserie')} ${tt('dans Amplify.')}`.spl
           <li>
             <a href={CONTACT.googleProfileUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:underline">
               <span class="flex text-[#F5B301]" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <svg viewBox="0 0 20 20" class="size-4"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg>)}</span>
-              <span><strong class="font-semibold">{CONTACT.googleRating}</strong> {all.home.hero.rating}</span>
+              <span><strong class="font-semibold">{CONTACT.googleRating}</strong> {all.home.hero.rating} · {tt('{n} avis').replace('{n}', String(CONTACT.googleReviews))}</span>
             </a>
           </li>
         </ul>

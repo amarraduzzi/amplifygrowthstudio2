@@ -65,6 +65,9 @@ export const rsEn = {
     ],
   },
   faq: [
+    ['How do I know if a dish makes money?', 'With Amplify Profit, every dish has its recipe card: the cost price and the margin, which follow the price of what you buy.'],
+    ['How do I avoid mistakes between the floor and the kitchen?', 'The order goes from the till or the QR menu straight to the kitchen, on a ticket or the kitchen screen. No more lost paper or forgotten dishes.'],
+    ['How do I know if my staff give discounts or cancel sales?', 'Every sale, discount and cancellation is recorded with the time and the name. In the evening, you get the report on WhatsApp, with what to check.'],
     ['Where do I start?', 'With what costs you the most. Take the assessment on this page, or describe your situation to us on WhatsApp. Often it’s the margin or order mistakes.'],
     ['Can my customers pay by card without a terminal?', 'Yes. The POS shows a QR code and the customer pays by card on his phone, through your own CMI account. The money lands in your bank account. Amplify takes no commission: only your bank’s fees apply.'],
     ['Does it work for a café or a snack bar?', 'Yes. The POS handles the counter, tables, takeaway and delivery. The marketing adapts to your neighbourhood.'],
