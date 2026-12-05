@@ -65,6 +65,7 @@ const openSector = (current ?? sectors[0]).k;
 const links = [
   { k: 'pricing', label: tt('Tarifs'), href: ROUTES.pricing[lang] },
   ...(lang === 'fr' ? [{ k: 'blog', label: 'Blog', href: ROUTES.blog[lang] }] : []),
+  { k: 'about', label: tt('À propos'), href: ROUTES.about[lang] },
   { k: 'contact', label: t.nav.contact, href: ROUTES.contact[lang] },
 ];
 const activeProducts = !!current;

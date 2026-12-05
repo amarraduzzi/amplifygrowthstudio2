@@ -2,6 +2,9 @@
 
 > Cash register (POS), margin, stock and marketing systems for Moroccan businesses: restaurants, cafés, pâtisseries and bakeries, hair salons, spas, dry cleaners, corner shops (hanouts), garages, dental practices and real estate. Team based in Rabat, working on site in Rabat and Salé and by video call across Morocco. Website and software in French, Arabic and English.
 
+## About
+- [About Amplify](https://www.amplifygrowthstudio.com/a-propos/): a small team from the Netherlands, specialised in data, efficiency and marketing, settled in Morocco for family reasons. Background: running a café with a bakery, marketing management, an MBA (Morocco and United States), more than twenty years of training and coaching. Builds its own systems and sets them up on site.
+
 ## In short
 - Based in Rabat, Morocco. On-site installation in Rabat and Salé; elsewhere in Morocco, installation and training by video call.
 - The team installs the system with your products and prices and trains your staff in Arabic or French.

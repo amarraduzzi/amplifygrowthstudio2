@@ -1,0 +1,138 @@
+---
+// About: who is behind Amplify (without names, on purpose), why Morocco, where we come from,
+// how we work, the proof (clients and Google rating) and a short FAQ. Photos: public/images/about/.
+import { tr } from '../../i18n/t';
+import Base from '../../layouts/Base.astro';
+import WaButton from '../WaButton.astro';
+import LogoBand from '../LogoBand.astro';
+import Faq from '../Faq.astro';
+import { CONTACT } from '../../config';
+import { ROUTES, abs, type Lang } from '../../i18n/routes';
+import { faqSchema } from '../../lib/schema';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tt = tr(lang);
+const STYLE = 'text-transform:none;font-stretch:100%;line-height:1.4;letter-spacing:0;font-weight:600';
+const wa = tt('Bonjour, j’ai lu votre page À propos. J’aimerais parler de mon commerce.');
+const IMG = '/images/about/';
+
+const roots = [
+  ['Les données', 'Lire les chiffres d’un commerce, trouver où part l’argent, et le montrer sur un écran simple. C’est notre métier de base.'],
+  ['L’efficacité', 'Aux Pays-Bas, une affaire tourne avec peu de monde et peu de gaspillage : des processus clairs, les mêmes chaque jour. C’est ce que nous apportons.'],
+  ['Le marketing', 'Une expérience de responsable marketing, et un MBA entre le Maroc et les États-Unis. Ce qui compte pour nous : de vrais clients à table, pas des vues.'],
+  ['Le comptoir', 'L’un de nous a tenu son propre café avec boulangerie aux Pays-Bas. Le plan de production fait chaque soir, la caisse qui doit tomber juste : nous l’avons vécu.'],
+  ['Former les gens', 'Plus de vingt ans à former et à coacher. C’est pour ça que nous installons nous-mêmes et que nous formons votre équipe, en arabe ou en français.'],
+].map(([h, p]) => [tt(h), tt(p)]);
+
+const ways = [
+  ['Nous construisons nos propres systèmes', 'La caisse, les marges, le kridi, l’agenda, les dépôts : chaque métier a son système, fait par nous, en arabe et en français.'],
+  ['Nous venons chez vous', 'Sur place à Rabat et Salé. Ailleurs au Maroc, nous installons et formons votre équipe en appel vidéo.'],
+  ['Vos chiffres, pas nos promesses', 'Nous ne vous promettons pas un montant. Nous vous montrons le vôtre, chaque soir.'],
+  ['De vrais clients, pas des vues', 'Notre marketing se mesure en clients qui reviennent, pas en likes.'],
+  ['Des prix clairs, sans engagement', 'Tous nos prix sont en dirhams sur le site. Vous arrêtez quand vous voulez, et vous gardez vos données.'],
+].map(([h, p]) => [tt(h), tt(p)]);
+
+const faq = [
+  ['Qui est derrière Amplify Growth Studio ?', 'Une petite équipe venue des Pays-Bas, spécialisée en données, en efficacité et en marketing, installée au Maroc pour des raisons de famille. Nous construisons nous-mêmes nos systèmes et nous les installons chez nos clients.'],
+  ['Pourquoi une équipe néerlandaise au Maroc ?', 'La famille nous a amenés ici. Et nous pensons que les commerces marocains peuvent gagner beaucoup en efficacité, avec des outils simples et quelqu’un qui les installe.'],
+  ['Où êtes-vous basés ?', 'À Rabat. Nous travaillons avec des commerces dans tout le Maroc.'],
+  ['Parlez-vous arabe ?', 'Oui. Nos systèmes sont en arabe et en français, et nous formons votre équipe dans la langue qu’elle préfère.'],
+].map(([q, a]) => [tt(q), tt(a)]);
+
+const description = tt('Une équipe venue des Pays-Bas, experte en données, en efficacité et en marketing. La famille nous a amenés au Maroc. Nous y construisons les systèmes qui aident les commerces à gagner plus.');
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'AboutPage', name: tt('À propos d’Amplify Growth Studio'), url: abs(ROUTES.about[lang]), description, inLanguage: lang, about: { '@id': abs('/#business') } },
+  faqSchema(faq),
+].filter(Boolean) as Record<string, unknown>[];
+---
+<Base lang={lang} page="about" title={tt('À propos d’Amplify | Équipe de données, d’efficacité et de marketing au Maroc')} description={description} wa={wa} schema={schema}>
+  <!-- hero -->
+  <section class="mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 md:pt-14">
+    <h1 class="fade-up inline-flex w-fit items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-sm font-semibold ring-1 ring-line" style={STYLE}><span class="size-2 shrink-0 rounded-full bg-green" aria-hidden="true"></span>{tt('À propos d’Amplify Growth Studio')}</h1>
+    <p class="display mt-5 text-[clamp(3rem,7vw,6rem)]">
+      <span class="block overflow-hidden pb-[0.04em]"><span class="rise inline-block" style="--d:80ms">{tt('Des Pays-Bas')}</span></span>
+      <span class="block overflow-hidden pb-[0.04em]"><span class="rise inline-block text-green-deep" style="--d:220ms">{tt('à votre comptoir.')}</span></span>
+    </p>
+    <div class="mt-8 grid items-end gap-8 lg:grid-cols-[1fr_1.15fr]">
+      <div>
+        <p class="fade-up max-w-xl text-lg text-muted md:text-xl" style="--d:320ms">{tt('Nous sommes une petite équipe venue des Pays-Bas. Notre métier : les données, l’efficacité et le marketing. Des liens de famille nous ont amenés au Maroc, et nous y sommes restés pour construire les systèmes qui aident les commerces marocains à gagner plus avec ce qu’ils ont déjà.')}</p>
+        <WaButton text={wa} label={tt('Parlons de votre commerce')} where="about-hero" class="fade-up mt-8 px-7 text-lg" />
+      </div>
+      <img onerror="this.style.display='none'" src={`${IMG}about-1-hero.jpg`} alt={tt('Un comptoir où une tasse bleue de Delft et un verre de thé à la menthe se rencontrent, avec un carnet de chiffres en dirhams')} width="1600" height="900" class="fade-up aspect-[16/9] w-full rounded-[2rem] object-cover" style="--d:400ms" fetchpriority="high" />
+    </div>
+  </section>
+
+  <!-- why Morocco -->
+  <section class="border-y border-line bg-paper">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:py-24 lg:grid-cols-[0.85fr_1fr]">
+      <img onerror="this.style.display='none'" src={`${IMG}about-2-maroc.jpg`} alt={tt('Une rue commerçante marocaine au coucher du soleil : un hanout, une terrasse de café, un pressing et un barbier')} width="1200" height="1500" loading="lazy" class="aspect-[4/5] w-full rounded-[2rem] object-cover" />
+      <div>
+        <p class="text-sm font-bold uppercase tracking-widest text-green-deep">{tt('Pourquoi le Maroc')}</p>
+        <h2 class="mt-3 text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]">{tt('Ce n’est pas un marché choisi sur une carte.')}</h2>
+        <p class="mt-6 text-lg text-muted">{tt('C’est la famille qui nous a amenés ici. En restant, nous avons vu des commerces pleins de clients, de savoir-faire et d’énergie. Et souvent, de l’argent qui part sans que personne ne le voie : un kridi qui ne rentre pas, une marge que personne ne calcule, un rendez-vous oublié, un stock qui disparaît.')}</p>
+        <p class="mt-5 border-s-4 border-green ps-5 text-xl font-semibold">{tt('Nous pensons que le Maroc peut gagner énormément en efficacité, dans tous les métiers. Pas avec des machines compliquées, mais avec des outils simples, dans la langue du commerçant, et quelqu’un qui vient les installer.')}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- where we come from -->
+  <section class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:py-24 lg:grid-cols-[1fr_0.8fr]">
+    <div>
+      <p class="text-sm font-bold uppercase tracking-widest text-green-deep">{tt('D’où nous venons')}</p>
+      <h2 class="mt-3 text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]">{tt('Des chiffres, et du terrain.')}</h2>
+      <p class="mt-5 max-w-lg text-lg text-muted">{tt('Avant Amplify, nous avons travaillé des deux côtés du comptoir.')}</p>
+      <ol class="mt-8 border-t-2 border-navy">
+        {roots.map(([h, p], i) => (
+          <li class="grid grid-cols-[3rem_1fr] gap-4 border-b border-line py-5">
+            <span class="display text-3xl text-green-deep tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3 class="text-xl font-bold normal-case tracking-normal [font-stretch:100%]" style="text-transform:none;font-stretch:100%;letter-spacing:0;line-height:1.3">{h}</h3><p class="mt-1 text-muted">{p}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <img onerror="this.style.display='none'" src={`${IMG}about-3-boulangerie.jpg`} alt={tt('Les mains d’un boulanger façonnent la pâte à l’aube, le plan de production du lendemain accroché au mur')} width="1200" height="1500" loading="lazy" class="aspect-[4/5] w-full self-start rounded-[2rem] object-cover lg:sticky lg:top-24" />
+  </section>
+
+  <!-- the motif: Delft meets zellige -->
+  <img onerror="this.style.display='none'" src={`${IMG}about-5-motif.jpg`} alt={tt('Des carreaux bleus de Delft et un zellige vert marocain qui se rejoignent')} width="2100" height="900" loading="lazy" class="block aspect-[21/9] max-h-80 w-full object-cover" />
+
+  <!-- how we work -->
+  <section class="bg-navy text-white">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:py-24 lg:grid-cols-[1fr_1fr]">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-widest text-green">{tt('Comment nous travaillons')}</p>
+        <h2 class="mt-3 text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]">{tt('Cinq choses qui ne changent pas.')}</h2>
+        <img onerror="this.style.display='none'" src={`${IMG}about-4-installation.jpg`} alt={tt('Deux mains sur une tablette de caisse au comptoir d’un café marocain : l’installation et la formation sur place')} width="1500" height="1000" loading="lazy" class="mt-8 aspect-[3/2] w-full rounded-[2rem] object-cover" />
+      </div>
+      <ol class="border-t border-white/20">
+        {ways.map(([h, p], i) => (
+          <li class="border-b border-white/20 py-6">
+            <h3 class="flex items-baseline gap-4 text-2xl font-bold" style="text-transform:none;font-stretch:100%;letter-spacing:0;line-height:1.25"><span class="display text-green tabular-nums">{String(i + 1).padStart(2, '0')}</span>{h}</h3>
+            <p class="mt-2 ps-[3.25rem] text-white/75">{p}{i === 4 && <> <a href={ROUTES.pricing[lang]} class="font-semibold text-green underline underline-offset-4">{tt('Voir les tarifs')}</a></>}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- proof -->
+  <LogoBand />
+  <section class="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
+    <a href={CONTACT.googleProfileUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-4 rounded-2xl px-4 py-3 ring-1 ring-line hover:ring-green">
+      <span class="grid size-11 place-items-center rounded-xl bg-paper font-black text-[#4285F4]">G</span>
+      <span><span class="flex items-center gap-2 font-bold"><span class="display text-3xl">{CONTACT.googleRating}</span><span class="text-[#F5B301]">★★★★★</span><span class="text-muted font-semibold">{tt('sur Google')}</span></span><span class="block text-sm text-green-deep underline underline-offset-4">{tt('Lire les avis')}</span></span>
+    </a>
+  </section>
+
+  <!-- faq -->
+  <div><Faq lang={lang} items={faq} wa={wa} /></div>
+
+  <!-- final -->
+  <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+    <div class="border-t-2 border-navy pt-10">
+      <h2 class="max-w-3xl text-[2.6rem] leading-[0.95] sm:text-6xl sm:leading-[0.9]">{tt('Venez voir ce que vos chiffres racontent.')}</h2>
+      <p class="mt-5 max-w-xl text-lg text-muted">{tt('Un message sur WhatsApp suffit. Nous passons, nous regardons votre commerce avec vous, et le diagnostic est gratuit.')}</p>
+      <WaButton text={wa} label={tt('Parlons de votre commerce')} where="about-final" class="mt-8 px-8 text-lg" />
+    </div>
+  </section>
+</Base>
