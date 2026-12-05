@@ -64,11 +64,11 @@ const schema = [serviceSchema('Amplify Garage', description, abs(ROUTES.garage[l
   <section class="relative">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-10 pt-8 sm:px-6 md:pt-14 lg:grid-cols-[1fr_1.1fr] lg:gap-12 lg:pb-14">
       <div>
-        <p class="fade-up inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-sm font-semibold ring-1 ring-line"><span class="size-2 rounded-full bg-green"></span>Garages et ateliers</p>
-        <h1 class="mt-5 text-[clamp(2.8rem,5.8vw,5rem)]">
+        <h1 class="fade-up inline-flex w-fit items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-sm font-semibold ring-1 ring-line" style="text-transform:none;font-stretch:100%;line-height:1.4;letter-spacing:0;font-weight:600"><span class="size-2 shrink-0 rounded-full bg-green" aria-hidden="true"></span>Logiciel pour garage à Rabat et Salé</h1>
+        <p class="display mt-5 text-[clamp(2.8rem,5.8vw,5rem)]">
           <span class="block overflow-hidden pb-[0.04em]"><span class="rise inline-block" style="--d:80ms">Chaque voiture suivie.</span></span>
           <span class="block overflow-hidden pb-[0.04em]"><span class="rise relative inline-block text-green-deep" style="--d:200ms">Chaque devis accepté.<span class="draw absolute inset-x-0 -bottom-[0.01em] h-[0.06em] origin-left rounded-full bg-green rtl:origin-right" style="--d:700ms" aria-hidden="true"></span></span></span>
-        </h1>
+        </p>
         <p class="fade-up mt-5 max-w-xl text-lg text-muted md:text-xl" style="--d:300ms">Un ordre de réparation par voiture, le devis envoyé sur WhatsApp et accepté depuis le téléphone du client. À l’atelier, plus de promesse oubliée, et les clients de la vidange reviennent au bon moment.</p>
         <div class="fade-up mt-7 flex flex-wrap items-center gap-3" style="--d:400ms">
           <WaButton text={wa} label={tt('Demander une démo')} where="garage-hero" class="px-7 text-lg" />

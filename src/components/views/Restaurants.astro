@@ -35,11 +35,11 @@ const TYPE_IMG = { resto: 'metier-restaurant', cafe: 'metier-cafe', snack: 'meti
   <!-- hero: the question, a real room, and the four ways in -->
   <section class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-8 sm:px-6 md:pt-14 lg:grid-cols-[1fr_1.05fr] lg:gap-12" data-rshero>
     <div>
-      <p class="fade-up inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-sm font-semibold ring-1 ring-line"><span class="size-2 rounded-full bg-green"></span>{c.hero.kicker}</p>
-      <h1 class="mt-5 text-[clamp(3rem,6.2vw,5.4rem)]">
+      <h1 class="fade-up inline-flex w-fit items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-sm font-semibold ring-1 ring-line" style="text-transform:none;font-stretch:100%;line-height:1.4;letter-spacing:0;font-weight:600"><span class="size-2 shrink-0 rounded-full bg-green" aria-hidden="true"></span>{c.hero.kicker}</h1>
+      <p class="display mt-5 text-[clamp(3rem,6.2vw,5.4rem)]">
         <span class="block overflow-hidden pb-[0.04em]"><span class="rise inline-block" style="--d:80ms">{tt('Par où')}</span></span>
         <span class="block overflow-hidden pb-[0.04em]"><span class="rise inline-block text-green-deep" style="--d:200ms">{tt('commencer ?')}</span></span>
-      </h1>
+      </p>
       <p class="fade-up mt-5 max-w-xl text-lg text-muted md:text-xl" style="--d:300ms">{tt('Caisse, marges, site ou clients : chaque restaurant a un premier problème. Dites-nous le vôtre en 10 secondes, nous vous montrons par quel outil commencer et ce que ça coûte.')}</p>
       <div class="fade-up mt-7 flex flex-wrap items-center gap-3" style="--d:400ms">
         <a href="#diagnostic" class="inline-flex min-h-12 items-center gap-2 rounded-full bg-green px-7 text-lg font-semibold text-navy hover:bg-[#04A859]">{c.hero.cta}<span aria-hidden="true">↓</span></a>

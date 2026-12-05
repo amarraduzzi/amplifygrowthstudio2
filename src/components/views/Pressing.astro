@@ -69,12 +69,12 @@ const clients = [
 const faq = [
   ['Mes clients doivent-ils installer une application ?', 'Non. Ils scannent le QR du ticket ou ouvrent le lien reçu sur WhatsApp. Rien à installer, rien à créer.'],
   [tt('Mes clients peuvent-ils payer par carte sans terminal ?'), tt('Oui. La caisse affiche un QR code et le client paie par carte sur son téléphone, par votre propre compte CMI. L’argent arrive sur votre compte bancaire. Amplify ne prend aucune commission : seuls les frais de votre banque s’appliquent.')],
-  ['Il me faut quel matériel ?', 'Une tablette ou un ordinateur, et une imprimante de tickets. Les étiquettes sortent de la même imprimante. Nous vous conseillons si vous n’avez rien.'],
+  ['Quel matériel faut-il pour mon pressing ?', 'Une tablette ou un ordinateur, et une imprimante de tickets. Les étiquettes sortent de la même imprimante. Nous vous conseillons si vous n’avez rien.'],
   ['Et le linge au kilo ?', 'Oui. Un article au kilo : la caisse demande le poids et calcule le prix. Le sac compte comme une pièce.'],
   ['Les photos sont-elles visibles par le client ?', 'Non. Elles restent au pressing : à la caisse et dans votre espace gérant. Le client voit seulement l’état de son dépôt.'],
   ['Je travaille avec des hôtels ou des restaurants.', 'Oui, avec un compte professionnel : leurs dépôts partent sur compte, avec leurs propres tarifs si vous le voulez, et vous leur faites une facture numérotée à la fin du mois.'],
   ['Mes clients restent-ils à moi ?', 'Oui. Il n’y a pas de place de marché : la page de suivi ne montre que votre pressing, jamais un concurrent.'],
-  ['Qui installe tout ?', 'Nous. Votre liste de prix, votre équipe et votre imprimante, et nous montrons tout à votre équipe. C’est offert.'],
+  ['Qui installe le logiciel dans mon pressing ?', 'Nous. Votre liste de prix, votre équipe et votre imprimante, et nous montrons tout à votre équipe. C’est offert.'],
   ['Puis-je proposer un crédit prépayé ?', 'Oui, c’est une option. Le client recharge son compte à la caisse et reçoit un bonus par tranche que vous fixez. Rien ne change tant que vous ne l’activez pas.'],
   ['Je change de système : je perds mes clients ?', 'Non. Vous importez votre liste de clients et l’historique de vos dépôts depuis un fichier CSV ou Excel. Rien d’existant n’est modifié, et chaque import s’annule.'],
   ['Le WhatsApp « prêt » part-il tout seul ?', 'Par défaut, vous l’envoyez en un geste depuis la caisse. En option, avec votre propre numéro WhatsApp Business, il part tout seul. Meta facture directement votre pressing.'],
@@ -89,11 +89,11 @@ const schema = [serviceSchema('Amplify Pressing', description, abs(ROUTES.pressi
   <section class="relative">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-10 pt-8 sm:px-6 md:pt-14 lg:grid-cols-[1fr_1.1fr] lg:gap-12 lg:pb-14">
       <div>
-        <p class="fade-up inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-sm font-semibold ring-1 ring-line"><span class="size-2 rounded-full bg-green"></span>Pressings et blanchisseries</p>
-        <h1 class="mt-5 text-[clamp(2.8rem,5.8vw,5rem)]">
+        <h1 class="fade-up inline-flex w-fit items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-sm font-semibold ring-1 ring-line" style="text-transform:none;font-stretch:100%;line-height:1.4;letter-spacing:0;font-weight:600"><span class="size-2 shrink-0 rounded-full bg-green" aria-hidden="true"></span>Logiciel pour pressing à Rabat et Salé</h1>
+        <p class="display mt-5 text-[clamp(2.8rem,5.8vw,5rem)]">
           <span class="block overflow-hidden pb-[0.04em]"><span class="rise inline-block" style="--d:80ms">Chaque pièce retrouvée.</span></span>
           <span class="block overflow-hidden pb-[0.04em]"><span class="rise relative inline-block text-green-deep" style="--d:200ms">Chaque client prévenu.<span class="draw absolute inset-x-0 -bottom-[0.01em] h-[0.06em] origin-left rounded-full bg-green rtl:origin-right" style="--d:700ms" aria-hidden="true"></span></span></span>
-        </h1>
+        </p>
         <p class="fade-up mt-5 max-w-xl text-lg text-muted md:text-xl" style="--d:300ms">Un numéro et une étiquette par pièce, les taches en photo au dépôt, un WhatsApp quand c’est prêt. Le client suit son linge avec le QR de son ticket, et ne vous appelle plus pour demander.</p>
         <div class="fade-up mt-7 flex flex-wrap items-center gap-3" style="--d:400ms">
           <WaButton text={wa} label={tt('Demander une démo')} where="pressing-hero" class="px-7 text-lg" />

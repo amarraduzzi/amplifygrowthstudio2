@@ -174,6 +174,15 @@ export const homeEn: Record<string, string> = {
   "Rendez-vous, kridi et rappels WhatsApp": "Appointments, credit book and WhatsApp reminders",
   "L’agenda et la file d’attente des salons, le kridi des hanouts, les rappels vidange des garages. Le client reçoit le bon message au bon moment.": "The agenda and queue for salons, the credit book for corner shops, oil change reminders for garages. The client gets the right message at the right time.",
   "Amplify fait les systèmes de gestion des commerces marocains : restaurants et cafés, pâtisseries, salons et spas, pressings, hanouts, garages, hôtels, immobilier, dentistes et médecins. Une équipe basée à Rabat, qui travaille dans tout le Maroc.": "Amplify builds management systems for Moroccan businesses: restaurants and cafés, pastry shops, salons and spas, dry cleaners, corner shops, garages, hotels, real estate, dentists and doctors. A team based in Rabat, working across Morocco.",
+  // Sector pages, search update (Dec 2026)
+  "Logiciel pour pressing à Rabat et Salé": "Dry cleaning software in Rabat and Salé",
+  "Agenda et caisse pour salon de coiffure à Rabat": "Booking and till for hair salons in Rabat",
+  "Logiciel pour spa et hammam à Rabat": "Spa and hammam software in Rabat",
+  "Logiciel pour garage à Rabat et Salé": "Garage software in Rabat and Salé",
+  "Application kridi et caisse pour hanout": "Credit book and till app for corner shops",
+  "Quel matériel faut-il pour mon pressing ?": "What equipment do I need for my dry cleaner?",
+  "Qui installe le logiciel dans mon pressing ?": "Who installs the software in my dry cleaner?",
+  "Qui installe le système dans mon salon ?": "Who installs the system in my salon?",
 };
 
 export const homeAr: Record<string, string> = {
@@ -355,4 +364,13 @@ export const homeAr: Record<string, string> = {
   "Rendez-vous, kridi et rappels WhatsApp": "المواعيد والكريدي والتذكير عبر واتساب",
   "L’agenda et la file d’attente des salons, le kridi des hanouts, les rappels vidange des garages. Le client reçoit le bon message au bon moment.": "الأجندة وطابور الانتظار للصالونات، الكريدي للحوانيت، تذكير الفيدونج للكراجات. الزبون يتوصل بالرسالة المناسبة في الوقت المناسب.",
   "Amplify fait les systèmes de gestion des commerces marocains : restaurants et cafés, pâtisseries, salons et spas, pressings, hanouts, garages, hôtels, immobilier, dentistes et médecins. Une équipe basée à Rabat, qui travaille dans tout le Maroc.": "Amplify يصنع أنظمة التسيير للمحلات المغربية: المطاعم والمقاهي، محلات الحلويات، الصالونات والسبا، المصبنات، الحوانيت، الكراجات، الفنادق، العقار، أطباء الأسنان والأطباء. فريق مقره الرباط، يعمل في كل المغرب.",
+  // Sector pages, search update (Dec 2026)
+  "Logiciel pour pressing à Rabat et Salé": "برنامج للمصبنات في الرباط وسلا",
+  "Agenda et caisse pour salon de coiffure à Rabat": "أجندة وكاشير لصالونات الحلاقة في الرباط",
+  "Logiciel pour spa et hammam à Rabat": "برنامج للسبا والحمام في الرباط",
+  "Logiciel pour garage à Rabat et Salé": "برنامج للكراجات في الرباط وسلا",
+  "Application kridi et caisse pour hanout": "تطبيق الكريدي والكاشير للحانوت",
+  "Quel matériel faut-il pour mon pressing ?": "ما المعدات اللازمة لمصبنتي؟",
+  "Qui installe le logiciel dans mon pressing ?": "من يركّب البرنامج في مصبنتي؟",
+  "Qui installe le système dans mon salon ?": "من يركّب النظام في صالوني؟",
 };
